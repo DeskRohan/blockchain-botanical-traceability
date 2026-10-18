@@ -2,19 +2,31 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { apiService } from '../services/api.js';
 import { firebaseService } from '../services/firebaseService.js';
+import { blockchainService, BlockchainTxStatus } from '../services/blockchainService.js';
+import { BlockchainTxModal } from '../components/BlockchainTxModal.js';
 import { MapView } from '../components/MapView.js';
-import { Leaf, Navigation, Upload, CheckCircle2, AlertCircle, ArrowLeft, Sparkles, MapPin } from 'lucide-react';
+import { Leaf, Navigation, Upload, CheckCircle2, AlertCircle, ArrowLeft, Sparkles, MapPin, ShieldCheck, Zap } from 'lucide-react';
 
 interface NewBatchScreenProps {
   onNavigate: (screen: string) => void;
   onBatchCreated: (batchId: string) => void;
 }
 
+const AYURVEDIC_HERBS = [
+  { name: 'Ashwagandha', species: 'Withania somnifera' },
+  { name: 'Tulsi', species: 'Ocimum sanctum' },
+  { name: 'Brahmi', species: 'Bacopa monnieri' },
+  { name: 'Neem', species: 'Azadirachta indica' },
+  { name: 'Giloy', species: 'Tinospora cordifolia' },
+  { name: 'Amla', species: 'Phyllanthus emblica' },
+  { name: 'Turmeric', species: 'Curcuma longa' }
+];
+
 export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBatchCreated }) => {
   const { user } = useAuth();
 
-  const [herbName, setHerbName] = useState('');
-  const [species, setSpecies] = useState('');
+  const [herbName, setHerbName] = useState(AYURVEDIC_HERBS[0].name);
+  const [species, setSpecies] = useState(AYURVEDIC_HERBS[0].species);
   const [collectionDate, setCollectionDate] = useState(
     new Date().toISOString().split('T')[0]
   );
@@ -30,6 +42,12 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
   const [isDetectingGps, setIsDetectingGps] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Blockchain MetaMask Option
+  const [registerOnChain, setRegisterOnChain] = useState(true);
+  const [showTxModal, setShowTxModal] = useState(false);
+  const [txStatus, setTxStatus] = useState<BlockchainTxStatus>({ step: 'IDLE' });
+  const [createdBatchId, setCreatedBatchId] = useState<string | null>(null);
 
   // Generate preview batch ID on mount
   useEffect(() => {
@@ -94,6 +112,26 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
     setIsSubmitting(true);
 
     try {
+      let onChainTxHash: string | undefined = undefined;
+
+      // 1. Create on-chain batch record if selected and MetaMask available
+      if (registerOnChain && blockchainService.isMetaMaskInstalled()) {
+        setShowTxModal(true);
+        try {
+          const blockchainRes = await blockchainService.createBatchOnChain(
+            generatedBatchId,
+            (status) => setTxStatus(status)
+          );
+          onChainTxHash = blockchainRes.txHash;
+        } catch (chainErr: any) {
+          console.warn('On-chain creation error:', chainErr);
+          // If user rejects MetaMask, cancel the submission
+          setIsSubmitting(false);
+          return;
+        }
+      }
+
+      // 2. Save batch details to Firebase Firestore
       const res = await apiService.createBatch({
         herbName,
         species,
@@ -104,21 +142,33 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
         imageUrl: imagePreview || imageUrl || 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
       });
 
+      // If we got a real on-chain transaction, mirror it in the batch
+      if (onChainTxHash) {
+        res.batch.creationTxHash = onChainTxHash;
+        if (res.batch.recordHashes && res.batch.recordHashes.length > 0) {
+          res.batch.recordHashes[0].txHash = onChainTxHash;
+        }
+      }
+
       // Trigger rich botanical notification
       try {
         await firebaseService.createNotification({
           userId: user.userId,
           title: '🌿 Herb Batch Registered Successfully!',
-          message: `Batch ${res.batch.batchId} (${res.batch.herbName} - ${res.batch.species}) has been geo-tagged at ${res.batch.latitude.toFixed(4)}°N, ${res.batch.longitude.toFixed(4)}°E and sealed in audit logs.`,
+          message: `Batch ${res.batch.batchId} (${res.batch.herbName} - ${res.batch.species}) has been registered on-chain and sealed in audit logs.`,
           type: 'BATCH_CREATED',
         });
       } catch (e) {
         console.warn('Batch notification trigger warning:', e);
       }
 
-      onBatchCreated(res.batch.batchId);
+      setCreatedBatchId(res.batch.batchId);
+
+      if (!registerOnChain) {
+        onBatchCreated(res.batch.batchId);
+      }
     } catch (err: any) {
-      setError(err.message || 'Failed to create batch in Firebase Firestore.');
+      setError(err.message || 'Failed to create batch.');
     } finally {
       setIsSubmitting(false);
     }
@@ -176,27 +226,32 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
               <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
                 Herb Name *
               </label>
-              <input
-                type="text"
+              <select
                 required
                 value={herbName}
-                onChange={(e) => setHerbName(e.target.value)}
-                placeholder="e.g. Ashwagandha"
+                onChange={(e) => {
+                  const selectedName = e.target.value;
+                  const herb = AYURVEDIC_HERBS.find(h => h.name === selectedName);
+                  setHerbName(selectedName);
+                  if (herb) setSpecies(herb.species);
+                }}
                 className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none"
-              />
+              >
+                {AYURVEDIC_HERBS.map(h => (
+                  <option key={h.name} value={h.name}>{h.name}</option>
+                ))}
+              </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                Botanical Species *
+                Botanical Species (Auto-filled) *
               </label>
               <input
                 type="text"
-                required
+                readOnly
                 value={species}
-                onChange={(e) => setSpecies(e.target.value)}
-                placeholder="e.g. Withania somnifera"
-                className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none italic font-serif"
+                className="w-full px-4 py-3 rounded-xl bg-botani-bg/50 border border-botani-border text-sm text-botani-muted outline-none italic font-serif cursor-not-allowed"
               />
             </div>
           </div>
@@ -334,6 +389,48 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
           </div>
         </div>
 
+        {/* Card 4: Ethereum Sepolia Blockchain Registration */}
+        <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-botani-green/15 border border-botani-green/30 text-botani-green flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-serif text-lg font-bold text-botani-text flex items-center gap-2">
+                  <span>Ethereum Sepolia Testnet Registration</span>
+                  <span className="px-2 py-0.5 rounded-full bg-botani-green text-white text-[10px] font-sans font-bold uppercase tracking-wider">
+                    Free Web3
+                  </span>
+                </h3>
+                <p className="text-xs text-botani-muted">
+                  Issue this batch directly to the smart contract on Ethereum Sepolia for cryptographic proof of origin.
+                </p>
+              </div>
+            </div>
+
+            <label className="relative inline-flex items-center cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                checked={registerOnChain}
+                onChange={(e) => setRegisterOnChain(e.target.checked)}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-botani-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-botani-green"></div>
+            </label>
+          </div>
+
+          {registerOnChain && (
+            <div className="p-3.5 rounded-xl bg-botani-bg border border-botani-border text-xs text-botani-muted flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-botani-green" />
+                <span>Requires MetaMask confirmation • 0 real money needed (Uses Sepolia testnet ETH)</span>
+              </div>
+              <span className="text-[10px] font-mono text-botani-green font-bold uppercase">Sepolia ID: {generatedBatchId}</span>
+            </div>
+          )}
+        </div>
+
         {/* Form Action Submit */}
         <div className="flex items-center justify-end gap-4 pt-4">
           <button
@@ -350,11 +447,29 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
             className="px-8 py-3.5 rounded-full bg-botani-green hover:bg-botani-green-dark text-white font-medium text-sm shadow-elevated flex items-center gap-2 transition-all disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" />
-            <span>{isSubmitting ? 'Saving to Firebase...' : 'Generate & Save Batch'}</span>
+            <span>{isSubmitting ? 'Registering...' : 'Register Batch on Sepolia'}</span>
           </button>
         </div>
 
       </form>
+
+      {/* Real-time Blockchain Transaction Modal */}
+      <BlockchainTxModal
+        isOpen={showTxModal}
+        status={txStatus}
+        title="Registering Batch on Sepolia Blockchain"
+        onClose={() => {
+          setShowTxModal(false);
+          if (createdBatchId) {
+            onBatchCreated(createdBatchId);
+          }
+        }}
+        onSuccessDone={() => {
+          if (createdBatchId) {
+            onBatchCreated(createdBatchId);
+          }
+        }}
+      />
     </div>
   );
 };

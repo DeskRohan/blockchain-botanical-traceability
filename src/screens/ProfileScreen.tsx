@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { firebaseService } from '../services/firebaseService.js';
-import { Leaf, ShieldCheck, Clock, AlertTriangle, Upload, ArrowLeft, CheckCircle2, FileText, Sparkles } from 'lucide-react';
+import { blockchainService } from '../services/blockchainService.js';
+import { SEPOLIA_CONFIG, getContractAddress, setContractAddress, getExplorerAddressUrl } from '../config/blockchain.js';
+import { Leaf, ShieldCheck, Clock, AlertTriangle, Upload, ArrowLeft, CheckCircle2, FileText, Sparkles, Wallet, ExternalLink, RefreshCw, Droplets, Check, Copy } from 'lucide-react';
 
 interface ProfileScreenProps {
   onNavigate: (screen: string) => void;
@@ -18,6 +20,50 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  // Web3 State
+  const [connectedMetaMask, setConnectedMetaMask] = useState<string | null>(null);
+  const [sepoliaBalance, setSepoliaBalance] = useState<string>('0.00');
+  const [customContract, setCustomContract] = useState<string>(getContractAddress());
+  const [contractSavedMsg, setContractSavedMsg] = useState(false);
+  const [walletCopied, setWalletCopied] = useState(false);
+
+  useEffect(() => {
+    blockchainService.getConnectedAccount().then((addr) => {
+      if (addr) {
+        setConnectedMetaMask(addr);
+        blockchainService.getSepoliaBalance(addr).then((b) => setSepoliaBalance(parseFloat(b).toFixed(4)));
+      }
+    });
+  }, []);
+
+  const handleConnectAndBindWallet = async () => {
+    try {
+      const addr = await blockchainService.connectWallet();
+      setConnectedMetaMask(addr);
+      const bal = await blockchainService.getSepoliaBalance(addr);
+      setSepoliaBalance(parseFloat(bal).toFixed(4));
+
+      if (user) {
+        const updatedUser = { ...user, walletAddress: addr };
+        setUserDirectly(updatedUser);
+        localStorage.setItem('farmsgo_user', JSON.stringify(updatedUser));
+        setSuccessMsg('MetaMask wallet successfully linked to your profile!');
+      }
+    } catch (err: any) {
+      setError(err.message || 'Could not connect MetaMask wallet.');
+    }
+  };
+
+  const handleSaveContractAddress = () => {
+    if (customContract.startsWith('0x') && customContract.length === 42) {
+      setContractAddress(customContract);
+      setContractSavedMsg(true);
+      setTimeout(() => setContractSavedMsg(false), 2500);
+    } else {
+      alert('Please enter a valid 42-character Ethereum address (0x...)');
+    }
+  };
 
   if (!user) {
     return (
@@ -60,14 +106,30 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
     }
   };
 
+  const isFarmer = user.role === 'Farmer' || user.role === 'Wild Collector';
+  const kycLabel = isFarmer ? 'Aadhaar Number (12 Digits) *' : 'PAN Card Number (10 Alphanumeric) *';
+  const kycPlaceholder = isFarmer ? 'e.g. 123456789012' : 'e.g. ABCDE1234F';
+
   const handleSubmitKyc = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setSuccessMsg(null);
 
     if (!kisanId) {
-      setError('Please provide your Kisan Card / Aadhaar / Forest Permit ID Number.');
+      setError(`Please provide your ${isFarmer ? 'Aadhaar Number' : 'PAN Card Number'}.`);
       return;
+    }
+
+    if (isFarmer) {
+      if (!/^\d{12}$/.test(kisanId)) {
+        setError('Aadhaar Number must be exactly 12 digits.');
+        return;
+      }
+    } else {
+      if (!/^[a-zA-Z0-9]{10}$/.test(kisanId)) {
+        setError('PAN Card Number must be exactly 10 alphanumeric characters.');
+        return;
+      }
     }
 
     if (!idDocumentUrl && !idDocPreview) {
@@ -82,13 +144,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         userId: user.userId,
         kisanId,
         idDocumentUrl: idDocPreview || idDocumentUrl,
-        landDocumentUrl,
+        landDocumentUrl: landDocumentUrl || undefined,
       });
 
       setUserDirectly(updatedUser);
-      setSuccessMsg('e-KYC Application Submitted Successfully! Your documents are currently under manual review.');
+      setSuccessMsg('Your e-KYC documents have been submitted successfully and are under review.');
     } catch (err: any) {
-      setError(err.message || 'Failed to submit e-KYC documents to Firestore.');
+      setError(err.message || 'Failed to submit e-KYC documentation.');
     } finally {
       setIsSubmitting(false);
     }
@@ -97,7 +159,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-6 py-10 space-y-8">
       
-      {/* Top Bar */}
+      {/* Top Navigation */}
       <div className="flex items-center justify-between">
         <button
           onClick={() => onNavigate('dashboard')}
@@ -109,27 +171,23 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-wider">
           <Leaf className="w-3.5 h-3.5" />
-          <span>Collector Profile & Verification</span>
+          <span>Profile & Web3 Security</span>
         </div>
       </div>
 
-      {/* User Overview Card */}
-      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-elevated flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      {/* User Information Header Card */}
+      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-botani-green/10 border border-botani-green/30 text-botani-green flex items-center justify-center text-2xl font-bold font-serif">
+          <div className="w-16 h-16 rounded-2xl bg-botani-green/15 text-botani-green border border-botani-green/30 flex items-center justify-center font-serif text-2xl font-bold">
             {user.name.charAt(0)}
           </div>
-          <div className="space-y-1">
-            <h1 className="text-3xl font-serif font-bold text-botani-text flex items-center gap-2">
-              <span>{user.name}</span>
-              {status === 'APPROVED' && <ShieldCheck className="w-6 h-6 text-botani-green" />}
-            </h1>
-            <div className="text-xs text-botani-muted flex flex-wrap items-center gap-3">
-              <span>Role: <strong className="text-botani-text">{user.role}</strong></span>
+          <div>
+            <h1 className="text-2xl font-serif font-bold text-botani-text">{user.name}</h1>
+            <div className="text-xs text-botani-muted flex items-center gap-2 mt-0.5">
+              <span>{user.email}</span>
               <span>•</span>
-              <span>Email: <strong className="text-botani-text">{user.email}</strong></span>
-              <span>•</span>
-              <span>Phone: <strong className="text-botani-text">{user.phone}</strong></span>
+              <span className="font-semibold text-botani-text">{user.role}</span>
+              {user.organization && <span>• {user.organization}</span>}
             </div>
           </div>
         </div>
@@ -139,7 +197,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           {status === 'APPROVED' && (
             <div className="px-4 py-2 rounded-full bg-botani-green/15 border border-botani-green/30 text-botani-green text-xs font-bold flex items-center gap-2">
               <ShieldCheck className="w-4 h-4" />
-              <span>VERIFIED COLLECTOR</span>
+              <span>VERIFIED STAKEHOLDER</span>
             </div>
           )}
           {status === 'UNDER_REVIEW' && (
@@ -160,6 +218,126 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               <span>KYC NOT SUBMITTED</span>
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Web3 & Ethereum Sepolia Testnet Card */}
+      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+        <div className="border-b border-botani-border pb-4 flex items-center justify-between">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-botani-text flex items-center gap-2">
+              <Wallet className="w-6 h-6 text-botani-green" />
+              <span>Ethereum Sepolia Testnet Wallet</span>
+            </h2>
+            <p className="text-xs text-botani-muted mt-1">
+              Link your MetaMask browser extension for signing on-chain ownership transfers and cryptographic proofs.
+            </p>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-botani-green/10 text-botani-green border border-botani-green/20 text-xs font-mono font-bold">
+            Sepolia Testnet (100% Free)
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Linked Wallet Info */}
+          <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-botani-muted">
+                Profile Public Wallet Address
+              </span>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(user.walletAddress || connectedMetaMask || '');
+                  setWalletCopied(true);
+                  setTimeout(() => setWalletCopied(false), 2000);
+                }}
+                className="p-1 rounded text-botani-muted hover:text-botani-text"
+              >
+                {walletCopied ? <Check className="w-3.5 h-3.5 text-botani-green" /> : <Copy className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+            
+            <div className="font-mono text-xs text-botani-text font-semibold break-all bg-botani-surface p-3 rounded-xl border border-botani-border">
+              {user.walletAddress || connectedMetaMask || 'No wallet connected yet'}
+            </div>
+
+            <div className="flex items-center justify-between text-xs pt-1">
+              <span className="text-botani-muted">Testnet Balance:</span>
+              <span className="font-bold text-botani-green font-mono">{sepoliaBalance} SEP ETH</span>
+            </div>
+
+            <button
+              onClick={handleConnectAndBindWallet}
+              className="w-full py-2.5 rounded-xl bg-botani-green hover:bg-botani-green-dark text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2"
+            >
+              <Wallet className="w-3.5 h-3.5" />
+              <span>{connectedMetaMask ? 'Sync / Switch MetaMask Account' : 'Connect & Link MetaMask'}</span>
+            </button>
+          </div>
+
+          {/* Smart Contract Info */}
+          <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+            <div className="text-xs font-bold uppercase tracking-wider text-botani-muted">
+              Deployed Smart Contract Address
+            </div>
+            
+            <input
+              type="text"
+              value={customContract}
+              onChange={(e) => setCustomContract(e.target.value.trim())}
+              placeholder="0x..."
+              className="w-full font-mono text-xs p-3 rounded-xl bg-botani-surface border border-botani-border focus:border-botani-green text-botani-text outline-none"
+            />
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleSaveContractAddress}
+                className="py-2 px-4 rounded-xl bg-botani-text hover:bg-black text-white text-xs font-medium transition-colors"
+              >
+                {contractSavedMsg ? '✓ Saved' : 'Update Contract Address'}
+              </button>
+              
+              <a
+                href={getExplorerAddressUrl(customContract)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 px-3 rounded-xl border border-botani-border hover:bg-botani-surface text-xs font-medium text-botani-muted hover:text-botani-text flex items-center gap-1.5 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Etherscan</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Free Faucets Guide */}
+        <div className="p-5 rounded-2xl bg-botani-green/5 border border-botani-green/20 space-y-3">
+          <div className="flex items-center gap-2 text-sm font-bold text-botani-text">
+            <Droplets className="w-4 h-4 text-botani-green" />
+            <span>Need Free Sepolia Testnet ETH?</span>
+          </div>
+          <p className="text-xs text-botani-muted">
+            You don't need real money. Use these 100% free testnet faucets to get Sepolia ETH for signing batch transactions:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            {SEPOLIA_CONFIG.faucets.map((faucet, idx) => (
+              <a
+                key={idx}
+                href={faucet.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-xl bg-botani-surface border border-botani-border hover:border-botani-green/40 flex items-center justify-between group transition-all"
+              >
+                <div>
+                  <div className="text-xs font-bold text-botani-text group-hover:text-botani-green transition-colors">
+                    {faucet.name}
+                  </div>
+                  <div className="text-[10px] text-botani-muted">{faucet.note}</div>
+                </div>
+                <ExternalLink className="w-3.5 h-3.5 text-botani-muted group-hover:text-botani-green shrink-0" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -243,39 +421,39 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         )}
 
         {successMsg && (
-          <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-sm flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-botani-green" />
+          <div className="p-4 rounded-xl bg-botani-green/10 border border-botani-green/30 text-botani-green text-sm flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmitKyc} className="space-y-6">
-          
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-              Kisan Credit Card ID / Aadhaar / Forest Harvest Permit Number *
-            </label>
-            <input
-              type="text"
-              required
-              disabled={status === 'APPROVED' || status === 'UNDER_REVIEW'}
-              value={kisanId}
-              onChange={(e) => setKisanId(e.target.value)}
-              placeholder="e.g. KCC-9874-2026-IND"
-              className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none font-mono disabled:opacity-60"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             
-            {/* ID Document Photo */}
+            {/* ID Number */}
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted">
+                {kycLabel}
+              </label>
+              <input
+                type="text"
+                required
+                disabled={status === 'APPROVED' || status === 'UNDER_REVIEW'}
+                value={kisanId}
+                onChange={(e) => setKisanId(e.target.value.trim())}
+                placeholder={kycPlaceholder}
+                className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none disabled:opacity-60"
+              />
+            </div>
+
+            {/* Document Upload / View */}
             <div className="space-y-2">
               <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted">
                 Government ID Card Image *
               </label>
               
               {status !== 'APPROVED' && status !== 'UNDER_REVIEW' ? (
-                <div className="relative border-2 border-dashed border-botani-border hover:border-botani-green p-6 rounded-2xl text-center bg-botani-bg transition-colors cursor-pointer group">
+                <div className="relative border-2 border-dashed border-botani-border hover:border-botani-green p-4 rounded-2xl text-center bg-botani-bg transition-colors cursor-pointer group">
                   <input
                     type="file"
                     accept="image/*"
@@ -295,7 +473,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               )}
             </div>
 
-            {/* Additional Land / Harvest Permit Document (Optional) */}
+            {/* Land URL */}
             <div className="space-y-2">
               <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted">
                 Land Certificate / Harvest License URL (Optional)
@@ -308,11 +486,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
                 placeholder="https://... (Optional Land record image link)"
                 className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none text-xs disabled:opacity-60"
               />
-              <div className="text-[11px] text-botani-muted pt-1">
-                Optional: attach organic farming certification or forest collector quota document.
-              </div>
             </div>
-
           </div>
 
           {status !== 'APPROVED' && status !== 'UNDER_REVIEW' && (
@@ -327,10 +501,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               </button>
             </div>
           )}
-
         </form>
       </div>
-
     </div>
   );
 };

@@ -357,7 +357,9 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-botani-border">
                   <div>
-                    <span className="text-botani-muted">Kisan / Permit ID: </span>
+                    <span className="text-botani-muted">
+                      {u.role === 'Farmer' || u.role === 'Wild Collector' ? 'Aadhaar Number' : 'PAN Card Number'}:{' '}
+                    </span>
                     <span className="font-mono font-semibold text-botani-text">{u.kisanId || 'Not provided'}</span>
                   </div>
                   <div>

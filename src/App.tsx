@@ -8,21 +8,32 @@ import { NewBatchScreen } from './screens/NewBatchScreen.js';
 import { BatchDetailsScreen } from './screens/BatchDetailsScreen.js';
 import { ProfileScreen } from './screens/ProfileScreen.js';
 import { KycAdminPanel } from './screens/KycAdminPanel.js';
+import { SystemAdminDashboard } from './screens/SystemAdminDashboard.js';
 import { KycAdminLoginScreen } from './screens/KycAdminLoginScreen.js';
+import { CollectionCenterDashboard } from './screens/CollectionCenterDashboard.js';
+import { LaboratoryDashboard } from './screens/LaboratoryDashboard.js';
+import { BlockchainVerificationScreen } from './screens/BlockchainVerificationScreen.js';
+import { LandingScreen } from './screens/LandingScreen.js';
 
 const MainContent: React.FC = () => {
   const { user, isAuthenticated } = useAuth();
-  const [currentScreen, setCurrentScreen] = useState<string>('dashboard');
+  const [currentScreen, setCurrentScreen] = useState<string>(() => {
+    const token = localStorage.getItem('farmsgo_token');
+    return token ? 'dashboard' : 'landing';
+  });
   const [selectedBatchId, setSelectedBatchId] = useState<string | null>(null);
   const [isKycUrl, setIsKycUrl] = useState(false);
 
-  // Check URL pathname for /kyc route (e.g. http://localhost:9600/kyc)
+  // Check URL pathname for /kyc or /verify route
   useEffect(() => {
     const checkPath = () => {
       const path = window.location.pathname.toLowerCase();
       if (path === '/kyc' || path.startsWith('/kyc')) {
         setIsKycUrl(true);
         setCurrentScreen('kyc-admin');
+      } else if (path === '/verify' || path.startsWith('/verify')) {
+        setIsKycUrl(false);
+        setCurrentScreen('verify');
       } else {
         setIsKycUrl(false);
       }
@@ -33,12 +44,17 @@ const MainContent: React.FC = () => {
     return () => window.removeEventListener('popstate', checkPath);
   }, []);
 
+  // Removed forced redirection from landing to dashboard so users can view the beautiful landing page.
+
   const handleNavigate = (screen: string) => {
     if (screen === 'kyc-admin') {
       window.history.pushState({}, '', '/kyc');
       setIsKycUrl(true);
+    } else if (screen === 'verify') {
+      window.history.pushState({}, '', '/verify');
+      setIsKycUrl(false);
     } else {
-      if (window.location.pathname.toLowerCase().startsWith('/kyc')) {
+      if (window.location.pathname.toLowerCase().startsWith('/kyc') || window.location.pathname.toLowerCase().startsWith('/verify')) {
         window.history.pushState({}, '', '/');
       }
       setIsKycUrl(false);
@@ -47,6 +63,17 @@ const MainContent: React.FC = () => {
     if (screen !== 'batch-details') {
       setSelectedBatchId(null);
     }
+  };
+
+  const getBackgroundImage = () => {
+    if (currentScreen === 'landing' || currentScreen === 'verify' || currentScreen === 'login' || currentScreen === 'register') {
+      return '/bg_global.jpg';
+    }
+    if (user?.role === 'Farmer' || user?.role === 'Wild Collector') return '/bg_farmer.jpg';
+    if (user?.role === 'Collection Center') return '/bg_collector.jpg';
+    if (user?.role === 'Laboratory') return '/bg_lab.jpg';
+    if (user?.role === 'KYC Admin' || user?.role === 'System Admin') return '/bg_admin.jpg';
+    return '/bg_global.jpg';
   };
 
   const handleSelectBatch = (batchId: string) => {
@@ -64,10 +91,14 @@ const MainContent: React.FC = () => {
     const isAuthorizedAdmin = isAuthenticated && user && (user.email === 'kyc@farmsgo.in' || user.role === 'KYC Admin');
 
     return (
-      <div className="min-h-screen bg-botani-bg text-botani-text flex flex-col font-sans">
+      <div className="min-h-screen bg-botani-bg text-botani-text flex flex-col font-sans relative">
+        <div 
+          className="fixed inset-0 z-0 opacity-50 bg-cover bg-center bg-no-repeat pointer-events-none mix-blend-darken transition-all duration-1000" 
+          style={{ backgroundImage: `url('/bg_admin.jpg')` }} 
+        />
         <Header currentScreen={currentScreen} onNavigate={handleNavigate} />
 
-        <main className="flex-grow pb-16">
+        <main className="flex-grow pb-16 relative z-10">
           {isAuthorizedAdmin ? (
             <KycAdminPanel onNavigate={handleNavigate} />
           ) : (
@@ -86,25 +117,56 @@ const MainContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-botani-bg text-botani-text flex flex-col font-sans">
+    <div className="min-h-screen bg-botani-bg text-botani-text flex flex-col font-sans relative">
+      {currentScreen !== 'landing' && (
+        <div 
+          className="fixed inset-0 z-0 opacity-50 bg-cover bg-center bg-no-repeat pointer-events-none mix-blend-darken transition-all duration-1000" 
+          style={{ backgroundImage: `url(${getBackgroundImage()})` }} 
+        />
+      )}
       <Header currentScreen={currentScreen} onNavigate={handleNavigate} />
 
-      <main className="flex-grow pb-16">
-        {!isAuthenticated ? (
-          currentScreen === 'register' ? (
+      <main className="flex-grow pb-16 relative z-10">
+        {!isAuthenticated && currentScreen !== 'verify' ? (
+          currentScreen === 'landing' ? (
+            <LandingScreen onNavigate={handleNavigate} />
+          ) : currentScreen === 'register' ? (
             <RegisterScreen onNavigate={handleNavigate} />
           ) : (
             <LoginScreen onNavigate={handleNavigate} />
           )
+        ) : currentScreen === 'verify' ? (
+          <BlockchainVerificationScreen onNavigate={handleNavigate} />
+        ) : user?.role === 'System Admin' || user?.email === 'admin@farmsgo.in' ? (
+          <SystemAdminDashboard onNavigate={handleNavigate} />
         ) : user?.role === 'KYC Admin' || user?.email === 'kyc@farmsgo.in' ? (
           <KycAdminPanel onNavigate={handleNavigate} />
         ) : (
           <>
+            {currentScreen === 'landing' && (
+              <LandingScreen onNavigate={handleNavigate} />
+            )}
             {(currentScreen === 'dashboard' || currentScreen === 'kyc-admin') && (
-              <FarmerDashboard
-                onNavigate={handleNavigate}
-                onSelectBatch={handleSelectBatch}
-              />
+              <>
+                {(!user?.role || user?.role === 'Farmer' || user?.role === 'Wild Collector') && (
+                  <FarmerDashboard
+                    onNavigate={handleNavigate}
+                    onSelectBatch={handleSelectBatch}
+                  />
+                )}
+                {user?.role === 'Collection Center' && (
+                  <CollectionCenterDashboard
+                    onNavigate={handleNavigate}
+                    onSelectBatch={handleSelectBatch}
+                  />
+                )}
+                {user?.role === 'Laboratory' && (
+                  <LaboratoryDashboard
+                    onNavigate={handleNavigate}
+                    onSelectBatch={handleSelectBatch}
+                  />
+                )}
+              </>
             )}
 
             {currentScreen === 'new-batch' && (
@@ -135,7 +197,7 @@ const MainContent: React.FC = () => {
             <span className="font-serif font-semibold text-botani-text text-sm">FarmsGo</span> • Blockchain-Based Botanical Traceability
           </div>
           <div>
-            Module 1 — User, Herb Collection & e-KYC Verification Management
+            Multi-Stakeholder Custody & Blockchain Verification
           </div>
         </div>
       </footer>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { NotificationCenter } from './NotificationCenter.js';
+import { WalletConnectButton } from './WalletConnectButton.js';
 import { Leaf, LogOut, User as UserIcon, MapPin, PlusCircle, ShieldCheck, Clock, ShieldAlert, CheckCircle2, Lock } from 'lucide-react';
 
 interface HeaderProps {
@@ -20,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
         
         {/* Brand Logo */}
         <div 
-          onClick={() => onNavigate(isKycAdmin ? 'kyc-admin' : 'dashboard')}
+          onClick={() => onNavigate('landing')}
           className="flex items-center gap-3 cursor-pointer group"
         >
           <div className="w-10 h-10 rounded-xl bg-botani-green/10 border border-botani-green/30 flex items-center justify-center text-botani-green group-hover:bg-botani-green group-hover:text-white transition-all">
@@ -36,13 +37,16 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
               )}
             </div>
             <div className="text-[11px] uppercase tracking-widest text-botani-muted font-medium">
-              {isKycAdmin ? 'Government & Collector Audit Unit' : 'Ayurvedic Traceability • Module 1'}
+              {isKycAdmin ? 'Government & Collector Audit Unit' : 'Ayurvedic Traceability'}
             </div>
           </div>
         </div>
 
         {/* Action Controls & Navigation */}
-        <div className="flex items-center gap-3 md:gap-5">
+        <div className="flex items-center gap-3 md:gap-4">
+          {/* Ethereum Sepolia / MetaMask Wallet Button */}
+          <WalletConnectButton />
+
           {isAuthenticated && user ? (
             isKycAdmin ? (
               /* DEDICATED KYC OFFICER HEADER */
@@ -84,17 +88,19 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
                   <span className="hidden sm:inline">Batches</span>
                 </button>
 
-                <button
-                  onClick={() => onNavigate('new-batch')}
-                  className={`px-3.5 py-2 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1.5 ${
-                    currentScreen === 'new-batch'
-                      ? 'bg-botani-green text-white shadow-sm'
-                      : 'bg-botani-text text-white hover:bg-botani-green-dark shadow-card'
-                  }`}
-                >
-                  <PlusCircle className="w-4 h-4" />
-                  <span>Register Batch</span>
-                </button>
+                {(!user.role || user.role === 'Farmer' || user.role === 'Wild Collector') && (
+                  <button
+                    onClick={() => onNavigate('new-batch')}
+                    className={`px-3.5 py-2 text-xs md:text-sm font-medium rounded-full transition-all flex items-center gap-1.5 ${
+                      currentScreen === 'new-batch'
+                        ? 'bg-botani-green text-white shadow-sm'
+                        : 'bg-botani-text text-white hover:bg-botani-green-dark shadow-card'
+                    }`}
+                  >
+                    <PlusCircle className="w-4 h-4" />
+                    <span>Register Batch</span>
+                  </button>
+                )}
 
                 <button
                   onClick={() => onNavigate('profile')}
@@ -145,16 +151,24 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
           ) : (
             <div className="flex items-center gap-3">
               <button
+                onClick={() => onNavigate('verify')}
+                className="hidden sm:flex px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#4A6741] bg-[#F4F1E1] border border-[#EAE4D3] hover:bg-[#EAE4D3] rounded-full transition-colors items-center gap-2"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Public Verifier
+              </button>
+              <div className="hidden sm:block w-px h-6 bg-[#EAE4D3] mx-1"></div>
+              <button
                 onClick={() => onNavigate('login')}
-                className="px-5 py-2.5 text-sm font-medium text-botani-text hover:text-botani-green transition-colors"
+                className="px-5 py-2.5 text-sm font-bold text-[#2C3F2B] hover:text-[#4A6741] transition-colors"
               >
                 Sign In
               </button>
               <button
                 onClick={() => onNavigate('register')}
-                className="px-6 py-2.5 text-sm font-medium text-white bg-botani-text hover:bg-botani-green-dark rounded-full shadow-card transition-all"
+                className="px-6 py-2.5 text-sm font-medium text-white bg-[#3B5336] hover:bg-[#2C3F2B] rounded-full shadow-lg transition-all flex items-center gap-2"
               >
-                Register
+                Register <Leaf className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
@@ -164,3 +178,4 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
     </header>
   );
 };
+

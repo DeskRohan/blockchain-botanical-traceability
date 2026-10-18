@@ -1,0 +1,137 @@
+import React, { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext.js';
+import { HerbBatch } from '../types/index.js';
+import { apiService } from '../services/api.js';
+import { FlaskConical, RefreshCw, Inbox, ArrowRight, ShieldCheck, CheckCircle2, ListChecks, ArrowUpRight } from 'lucide-react';
+
+interface LaboratoryDashboardProps {
+  onNavigate: (screen: string) => void;
+  onSelectBatch: (batchId: string) => void;
+}
+
+export const LaboratoryDashboard: React.FC<LaboratoryDashboardProps> = ({ onNavigate, onSelectBatch }) => {
+  const { user } = useAuth();
+  const [batches, setBatches] = useState<HerbBatch[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchBatches = async () => {
+    if (!user?.userId) return;
+    setLoading(true);
+    try {
+      const res = await apiService.getBatchesByUserId(user.userId);
+      setBatches(res.batches || []);
+    } catch (err) {
+      console.error('Failed to load lab batches:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBatches();
+  }, [user]);
+
+  const pendingBatches = batches.filter(b => b.pendingOwnerId === user?.userId && (b.transferStatus === 'PENDING_ACCEPTANCE' || b.transferStatus === 'WAITING_FOR_RESPONSE'));
+  const ownedBatches = batches.filter(b => b.pendingOwnerId !== user?.userId);
+
+  return (
+    <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 space-y-10">
+      <div className="bg-botani-surface p-8 md:p-10 rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 text-xs font-semibold uppercase tracking-wider">
+            <FlaskConical className="w-3.5 h-3.5" />
+            <span>Quality Testing Laboratory Portal</span>
+          </div>
+          <h1 className="text-4xl font-serif font-bold text-botani-text">
+            Welcome, {user?.organization || user?.name}
+          </h1>
+          <p className="text-botani-muted text-sm leading-relaxed flex items-center gap-2">
+            <span>Role: <strong className="text-botani-text">Laboratory</strong></span>
+            <span>•</span>
+            <span className="flex items-center gap-1 font-semibold text-botani-green">
+              <ShieldCheck className="w-4 h-4" /> KYC Verified
+            </span>
+          </p>
+        </div>
+
+        <button
+          onClick={fetchBatches}
+          className="p-3 rounded-full bg-botani-bg border border-botani-border text-botani-muted hover:text-botani-green transition-colors shrink-0"
+        >
+          <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
+        </button>
+      </div>
+
+      <div className="space-y-6">
+        <h2 className="text-xl font-serif font-bold text-botani-text flex items-center gap-2">
+          <Inbox className="w-5 h-5 text-indigo-600" />
+          <span>Incoming Lab Samples Pending Reception</span>
+        </h2>
+        {pendingBatches.length === 0 ? (
+          <div className="p-8 rounded-2xl border border-dashed border-botani-border text-center text-botani-muted">
+            No incoming samples pending your acceptance.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pendingBatches.map(batch => (
+              <div key={batch.batchId} onClick={() => onSelectBatch(batch.batchId)} className="bg-botani-surface p-6 rounded-2xl border border-indigo-500/30 shadow-sm hover:shadow-md cursor-pointer transition-all relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-botani-text">{batch.herbName}</h3>
+                    <div className="text-xs text-botani-muted font-mono">{batch.batchId}</div>
+                  </div>
+                  <span className="px-2 py-1 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold uppercase tracking-wider">Pending Test</span>
+                </div>
+                <div className="text-sm text-botani-muted mb-4">
+                  From: <strong className="text-botani-text">{batch.currentOwnerName}</strong>
+                </div>
+                <div className="text-xs font-semibold text-indigo-600 flex items-center justify-between">
+                  <span>Review & Accept on Blockchain</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-6">
+        <h2 className="text-xl font-serif font-bold text-botani-text flex items-center gap-2">
+          <ListChecks className="w-5 h-5 text-botani-green" />
+          <span>Lab Inventory & Processed Certificates (CoA)</span>
+        </h2>
+        {ownedBatches.length === 0 ? (
+          <div className="p-8 rounded-2xl border border-dashed border-botani-border text-center text-botani-muted">
+            You do not own any batches currently.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ownedBatches.map(batch => (
+              <div key={batch.batchId} onClick={() => onSelectBatch(batch.batchId)} className="group bg-botani-surface p-6 rounded-2xl border border-botani-border shadow-sm hover:border-botani-green/50 cursor-pointer transition-all">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-botani-text group-hover:text-botani-green transition-colors">{batch.herbName}</h3>
+                    <div className="text-xs text-botani-muted font-mono">{batch.batchId}</div>
+                  </div>
+                  {batch.labRecord ? (
+                    <CheckCircle2 className="w-5 h-5 text-botani-green" />
+                  ) : (
+                    <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse mt-1.5 mr-1.5" title="Requires Lab Testing"></span>
+                  )}
+                </div>
+                <div className="text-sm text-botani-muted mb-4">
+                  Status: <strong className="text-botani-text">{batch.status}</strong>
+                </div>
+                <div className="text-xs font-semibold text-botani-green flex items-center justify-between">
+                  <span>{batch.labRecord ? 'View Certificate of Analysis' : 'Run Chemical Assay'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
