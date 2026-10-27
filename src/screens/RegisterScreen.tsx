@@ -101,22 +101,22 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 sm:px-6 py-10">
+    <div className="min-h-[calc(100dvh-5rem)] flex items-center justify-center px-3.5 sm:px-6 py-6 sm:py-10">
       <div className="w-full max-w-2xl">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-medium uppercase tracking-widest mb-3">
             <Leaf className="w-3.5 h-3.5" />
             <span>FarmsGo Stakeholder Onboarding</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-botani-text">Stakeholder Registration</h1>
-          <p className="text-botani-muted text-sm mt-2 max-w-md mx-auto">
+          <h1 className="text-2xl sm:text-4xl font-serif font-bold text-botani-text">Stakeholder Registration</h1>
+          <p className="text-botani-muted text-xs sm:text-sm mt-2 max-w-md mx-auto">
             Register your entity to participate in dynamic decentralized Ashwagandha batch custody and cryptographic verification.
           </p>
         </div>
 
         {/* Card Form */}
-        <div className="bg-botani-surface p-6 sm:p-8 rounded-3xl border border-botani-border shadow-elevated">
+        <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated">
           {error && (
             <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3">
               <AlertCircle className="w-5 h-5 shrink-0" />
@@ -229,6 +229,8 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
                 <option value="Wild Collector">Wild Collector</option>
                 <option value="Collection Center">Collection Center</option>
                 <option value="Laboratory">Testing Laboratory</option>
+                <option value="Manufacturer">Ayurvedic Medicine Manufacturer</option>
+                <option value="Quality Assurance Officer">Quality Assurance (QA) Officer</option>
               </select>
             </div>
 

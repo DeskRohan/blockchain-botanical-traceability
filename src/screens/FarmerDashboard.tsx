@@ -10,19 +10,37 @@ interface FarmerDashboardProps {
 }
 
 export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ onNavigate, onSelectBatch }) => {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [batches, setBatches] = useState<HerbBatch[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState<'all' | 'mine'>('all');
   const [showKycPrompt, setShowKycPrompt] = useState(false);
 
-  const status = user?.verificationStatus || 'NOT_SUBMITTED';
+  // Compute effective verification status reconciling Firestore profile with persistent KYC approvals
+  let effectiveStatus = user?.verificationStatus || 'NOT_SUBMITTED';
+  let effectiveRemarks = user?.verificationRemarks;
+  try {
+    const kycMapRaw = localStorage.getItem('farmsgo_kyc_statuses') || '{}';
+    const kycMap = JSON.parse(kycMapRaw);
+    const override =
+      (user?.userId && kycMap[user.userId]) ||
+      (user?.email && kycMap[user.email.trim().toLowerCase()]);
+    if (override?.verificationStatus) {
+      effectiveStatus = override.verificationStatus;
+      effectiveRemarks = override.verificationRemarks || effectiveRemarks;
+    }
+  } catch (e) {}
+
+  const status = effectiveStatus;
 
   const fetchBatches = async () => {
     if (!user?.userId) return;
     setLoading(true);
     try {
+      if (refreshUser) {
+        refreshUser().catch(() => {});
+      }
       // Fetch ONLY batches registered by this specific farmer/collector per PRD spec GET /batches/user/:userId
       const res = await apiService.getBatchesByUserId(user.userId);
       setBatches(res.batches || []);
@@ -35,7 +53,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ onNavigate, on
 
   useEffect(() => {
     fetchBatches();
-  }, [user]);
+    if (refreshUser) {
+      refreshUser().catch(() => {});
+    }
+  }, [user?.userId]);
 
   const handleRegisterBatchClick = () => {
     if (status === 'APPROVED') {
@@ -55,32 +76,32 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ onNavigate, on
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 md:px-12 py-6 sm:py-10 space-y-6 sm:space-y-10">
       
       {/* Top Verification Alert Banner if unverified */}
       {status !== 'APPROVED' && (
-        <div className={`p-6 rounded-3xl border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
+        <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
           status === 'UNDER_REVIEW'
             ? 'bg-amber-500/10 border-amber-500/30 text-amber-950'
             : status === 'REJECTED'
             ? 'bg-red-500/10 border-red-500/30 text-red-950'
             : 'bg-botani-surface border-botani-border text-botani-text'
         }`}>
-          <div className="flex items-center gap-4">
-            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4">
+            <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 ${
               status === 'UNDER_REVIEW' ? 'bg-amber-100 text-amber-800' : 'bg-botani-bg text-botani-muted'
             }`}>
-              {status === 'UNDER_REVIEW' ? <Clock className="w-6 h-6 animate-spin" /> : <ShieldAlert className="w-6 h-6 text-botani-green" />}
+              {status === 'UNDER_REVIEW' ? <Clock className="w-5 h-5 sm:w-6 sm:h-6 animate-spin" /> : <ShieldAlert className="w-5 h-5 sm:w-6 sm:h-6 text-botani-green" />}
             </div>
             <div className="space-y-0.5">
-              <h4 className="font-serif font-bold text-lg text-botani-text">
+              <h4 className="font-serif font-bold text-base sm:text-lg text-botani-text">
                 {status === 'UNDER_REVIEW'
                   ? 'e-KYC Application Under Manual Review'
                   : status === 'REJECTED'
                   ? 'e-KYC Verification Action Required'
                   : 'Farmer / Collector e-KYC Verification Required'}
               </h4>
-              <p className="text-xs text-botani-muted">
+              <p className="text-xs text-botani-muted leading-relaxed">
                 {status === 'UNDER_REVIEW'
                   ? 'Your identity documents are under review by Quality Admins. You will be notified once approved.'
                   : status === 'REJECTED'
@@ -92,7 +113,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ onNavigate, on
 
           <button
             onClick={() => onNavigate('profile')}
-            className="px-6 py-2.5 rounded-full bg-botani-text hover:bg-botani-green-dark text-white font-medium text-xs shadow-card flex items-center gap-2 transition-all shrink-0"
+            className="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-full bg-botani-text hover:bg-botani-green-dark text-white font-medium text-xs shadow-card flex items-center justify-center gap-2 transition-all shrink-0 touch-target"
           >
             <span>{status === 'UNDER_REVIEW' ? 'View Status' : 'Complete e-KYC'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -101,16 +122,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ onNavigate, on
       )}
 
       {/* Top Welcome Card */}
-      <div className="bg-botani-surface p-8 md:p-10 rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-wider">
             <Leaf className="w-3.5 h-3.5" />
             <span>Collector Portal • Source Origin</span>
           </div>
-          <h1 className="text-4xl font-serif font-bold text-botani-text">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-botani-text">
             Welcome, {user?.name || 'Botanical Collector'}
           </h1>
-          <p className="text-botani-muted text-sm leading-relaxed flex items-center gap-2">
+          <p className="text-botani-muted text-xs sm:text-sm leading-relaxed flex flex-wrap items-center gap-2">
             <span>Role: <strong className="text-botani-green">{user?.role || 'Farmer'}</strong></span>
             <span>•</span>
             <span className="flex items-center gap-1 font-semibold text-botani-text">
@@ -127,16 +148,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ onNavigate, on
 
         <button
           onClick={handleRegisterBatchClick}
-          className="px-6 py-4 rounded-full bg-botani-text hover:bg-botani-green-dark text-white font-medium text-sm shadow-elevated flex items-center gap-2.5 transition-all group shrink-0"
+          className="w-full sm:w-auto px-5 sm:px-6 py-3.5 sm:py-4 rounded-full bg-botani-text hover:bg-botani-green-dark text-white font-medium text-xs sm:text-sm shadow-elevated flex items-center justify-center gap-2.5 transition-all group shrink-0 touch-target"
         >
-          <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
+          <Plus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform" />
           <span>Register New Batch</span>
         </button>
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="bg-botani-surface p-6 rounded-2xl border border-botani-border shadow-sm flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div className="bg-botani-surface p-4 sm:p-6 rounded-2xl border border-botani-border shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs uppercase tracking-wider text-botani-muted font-medium">Total Batches</div>
             <div className="text-3xl font-serif font-bold text-botani-text mt-1">{batches.length}</div>

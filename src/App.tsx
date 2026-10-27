@@ -12,6 +12,8 @@ import { SystemAdminDashboard } from './screens/SystemAdminDashboard.js';
 import { KycAdminLoginScreen } from './screens/KycAdminLoginScreen.js';
 import { CollectionCenterDashboard } from './screens/CollectionCenterDashboard.js';
 import { LaboratoryDashboard } from './screens/LaboratoryDashboard.js';
+import { ManufacturerDashboard } from './screens/ManufacturerDashboard.js';
+import { QualityAssuranceDashboard } from './screens/QualityAssuranceDashboard.js';
 import { BlockchainVerificationScreen } from './screens/BlockchainVerificationScreen.js';
 import { LandingScreen } from './screens/LandingScreen.js';
 
@@ -34,6 +36,9 @@ const MainContent: React.FC = () => {
       } else if (path === '/verify' || path.startsWith('/verify')) {
         setIsKycUrl(false);
         setCurrentScreen('verify');
+      } else if (path === '/admin' || path.startsWith('/admin')) {
+        setIsKycUrl(false);
+        setCurrentScreen('dashboard');
       } else {
         setIsKycUrl(false);
       }
@@ -44,17 +49,30 @@ const MainContent: React.FC = () => {
     return () => window.removeEventListener('popstate', checkPath);
   }, []);
 
-  // Removed forced redirection from landing to dashboard so users can view the beautiful landing page.
-
   const handleNavigate = (screen: string) => {
     if (screen === 'kyc-admin') {
       window.history.pushState({}, '', '/kyc');
       setIsKycUrl(true);
-    } else if (screen === 'verify') {
-      window.history.pushState({}, '', '/verify');
+    } else if (screen === 'verify' || screen === 'verify-scan') {
+      if (screen === 'verify-scan') {
+        window.history.pushState({}, '', '/verify?scan=true');
+      } else if (!window.location.pathname.toLowerCase().startsWith('/verify')) {
+        window.history.pushState({}, '', '/verify');
+      }
       setIsKycUrl(false);
+      setCurrentScreen('verify');
+      return;
+    } else if (screen === 'admin') {
+      window.history.pushState({}, '', '/admin');
+      setIsKycUrl(false);
+      setCurrentScreen('dashboard');
+      return;
     } else {
-      if (window.location.pathname.toLowerCase().startsWith('/kyc') || window.location.pathname.toLowerCase().startsWith('/verify')) {
+      if (
+        window.location.pathname.toLowerCase().startsWith('/kyc') ||
+        window.location.pathname.toLowerCase().startsWith('/verify') ||
+        window.location.pathname.toLowerCase().startsWith('/admin')
+      ) {
         window.history.pushState({}, '', '/');
       }
       setIsKycUrl(false);
@@ -72,6 +90,8 @@ const MainContent: React.FC = () => {
     if (user?.role === 'Farmer' || user?.role === 'Wild Collector') return '/bg_farmer.jpg';
     if (user?.role === 'Collection Center') return '/bg_collector.jpg';
     if (user?.role === 'Laboratory') return '/bg_lab.jpg';
+    if (user?.role === 'Manufacturer') return '/bg_lab.jpg';
+    if (user?.role === 'Quality Assurance Officer') return '/bg_admin.jpg';
     if (user?.role === 'KYC Admin' || user?.role === 'System Admin') return '/bg_admin.jpg';
     return '/bg_global.jpg';
   };
@@ -106,8 +126,8 @@ const MainContent: React.FC = () => {
           )}
         </main>
 
-        <footer className="bg-botani-surface border-t border-botani-border py-8 px-6 text-center text-xs text-botani-muted">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <footer className="bg-botani-surface border-t border-botani-border py-6 sm:py-8 px-4 sm:px-6 text-center text-xs text-botani-muted safe-bottom">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4">
             <div><span className="font-serif font-semibold text-botani-text">FarmsGo</span> • KYC Admin Verification Portal</div>
             <div>Authorized Admin Access • kyc@farmsgo.in</div>
           </div>
@@ -166,6 +186,18 @@ const MainContent: React.FC = () => {
                     onSelectBatch={handleSelectBatch}
                   />
                 )}
+                {user?.role === 'Manufacturer' && (
+                  <ManufacturerDashboard
+                    onNavigate={handleNavigate}
+                    onSelectBatch={handleSelectBatch}
+                  />
+                )}
+                {user?.role === 'Quality Assurance Officer' && (
+                  <QualityAssuranceDashboard
+                    onNavigate={handleNavigate}
+                    onSelectBatch={handleSelectBatch}
+                  />
+                )}
               </>
             )}
 
@@ -191,8 +223,8 @@ const MainContent: React.FC = () => {
       </main>
 
       {/* Editorial Footer matching design spec */}
-      <footer className="bg-botani-surface border-t border-botani-border py-8 px-6 md:px-12 text-center text-xs text-botani-muted">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="bg-botani-surface border-t border-botani-border py-6 sm:py-8 px-4 sm:px-6 md:px-12 text-center text-xs text-botani-muted safe-bottom">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <div>
             <span className="font-serif font-semibold text-botani-text text-sm">FarmsGo</span> • Blockchain-Based Botanical Traceability
           </div>

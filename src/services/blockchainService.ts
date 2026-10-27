@@ -329,7 +329,18 @@ class BlockchainService {
    */
   public async storeRecordHashOnChain(
     batchId: string,
-    recordType: 'CREATION' | 'COLLECTION' | 'LABORATORY',
+    recordType:
+      | 'CREATION'
+      | 'COLLECTION'
+      | 'LABORATORY'
+      | 'RAW_MATERIAL_QUALITY'
+      | 'QUALITY_INSPECTION'
+      | 'MANUFACTURING_CREATED'
+      | 'MANUFACTURING_STEP'
+      | 'RAW_MATERIAL_CONSUMPTION'
+      | 'FINISHED_PRODUCT_CREATED'
+      | 'FINISHED_PRODUCT_QUALITY'
+      | string,
     recordHashHex: string,
     onProgress?: (status: BlockchainTxStatus) => void
   ): Promise<{ txHash: string; blockNumber: number }> {
@@ -343,6 +354,22 @@ class BlockchainService {
       }
 
       const contract = await this.getContract(true);
+
+      // Check if batch exists on-chain; if not, create it first so the caller is registered owner
+      try {
+        const batchInfo = await contract.getBatch(batchId);
+        if (!batchInfo.exists) {
+          onProgress?.({ step: 'PROMPTING_METAMASK' });
+          const createTx = await contract.createBatch(batchId);
+          await createTx.wait(1);
+        }
+      } catch (checkErr) {
+        try {
+          const createTx = await contract.createBatch(batchId);
+          await createTx.wait(1);
+        } catch (createErr) {}
+      }
+
       const tx = await contract.storeRecordHash(batchId, recordType, formattedHash);
       onProgress?.({ step: 'PENDING_CONFIRMATION', txHash: tx.hash });
 

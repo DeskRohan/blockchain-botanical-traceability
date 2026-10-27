@@ -102,10 +102,11 @@ export const WalletConnectButton: React.FC = () => {
         href="https://metamask.io/download/"
         target="_blank"
         rel="noopener noreferrer"
-        className="px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold hover:bg-amber-500/20 transition-all flex items-center gap-1.5"
+        className="px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold hover:bg-amber-500/20 transition-all flex items-center gap-1.5 shrink-0"
       >
-        <Wallet className="w-3.5 h-3.5" />
-        <span>Install MetaMask</span>
+        <Wallet className="w-3.5 h-3.5 shrink-0" />
+        <span className="hidden xs:inline sm:inline">Install MetaMask</span>
+        <span className="xs:hidden sm:hidden">Wallet</span>
       </a>
     );
   }
@@ -115,33 +116,41 @@ export const WalletConnectButton: React.FC = () => {
       <button
         onClick={handleConnect}
         disabled={isConnecting}
-        className="px-3.5 py-1.5 rounded-full bg-botani-green/10 border border-botani-green/30 hover:bg-botani-green hover:text-white text-botani-green text-xs font-semibold transition-all flex items-center gap-2 shadow-sm"
+        className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-botani-green/10 border border-botani-green/30 hover:bg-botani-green hover:text-white text-botani-green text-xs font-semibold transition-all flex items-center gap-1.5 sm:gap-2 shadow-sm shrink-0"
       >
-        <Wallet className="w-3.5 h-3.5" />
-        <span>{isConnecting ? 'Connecting...' : 'Connect MetaMask'}</span>
+        <Wallet className="w-3.5 h-3.5 shrink-0" />
+        <span>{isConnecting ? 'Connecting...' : 'MetaMask'}</span>
       </button>
     );
   }
 
-  const truncated = `${account.substring(0, 6)}...${account.substring(account.length - 4)}`;
+  const truncated = `${account.substring(0, 4)}...${account.substring(account.length - 3)}`;
 
   return (
     <div className="relative">
       <button
         onClick={() => setShowMenu(!showMenu)}
-        className="px-3 py-1.5 rounded-full bg-botani-surface border border-botani-border hover:border-botani-green/50 text-xs text-botani-text font-medium flex items-center gap-2 transition-all shadow-sm"
+        className="px-2.5 sm:px-3 py-1.5 rounded-full bg-botani-surface border border-botani-border hover:border-botani-green/50 text-xs text-botani-text font-medium flex items-center gap-1.5 sm:gap-2 transition-all shadow-sm shrink-0"
       >
-        <span className={`w-2 h-2 rounded-full ${isSepolia ? 'bg-botani-green animate-pulse' : 'bg-red-500'}`}></span>
-        <span className="font-mono">{truncated}</span>
+        <span className={`w-2 h-2 rounded-full shrink-0 ${isSepolia ? 'bg-botani-green animate-pulse' : 'bg-red-500'}`}></span>
+        <span className="font-mono text-[11px] sm:text-xs">{truncated}</span>
         <span className="hidden md:inline px-1.5 py-0.5 rounded bg-botani-bg text-[10px] text-botani-muted font-bold">
           {balance} SEP
         </span>
-        <ChevronDown className="w-3.5 h-3.5 text-botani-muted" />
+        <ChevronDown className="w-3.5 h-3.5 text-botani-muted shrink-0" />
       </button>
+
+      {/* Backdrop overlay on mobile */}
+      {showMenu && (
+        <div
+          className="fixed inset-0 z-40 bg-black/20 sm:bg-transparent"
+          onClick={() => setShowMenu(false)}
+        />
+      )}
 
       {/* Dropdown Menu */}
       {showMenu && (
-        <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-botani-surface border border-botani-border shadow-2xl p-4 z-50 space-y-3">
+        <div className="fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:right-0 sm:mt-2 sm:w-72 max-w-sm mx-auto sm:mx-0 rounded-2xl bg-botani-surface border border-botani-border shadow-2xl p-4 z-50 space-y-3 animate-fadeIn">
           <div className="flex items-center justify-between border-b border-botani-border pb-3">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-botani-green/15 text-botani-green flex items-center justify-center font-bold text-xs">

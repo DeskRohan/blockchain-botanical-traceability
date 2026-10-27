@@ -8,6 +8,8 @@ A decentralized and verifiable botanical supply chain traceability system design
 
 **BotaniChain** ensures transparency, authenticity, and quality assurance in the botanical and herbal product supply chain. By recording geo-tagged herb collection events, processing stages, quality test results, and batch transfers onto an immutable ledger, BotaniChain prevents adulteration and establishes verifiable proof of origin.
 
+> 📖 **Comprehensive Project Report**: For a complete, deep-dive academic and technical report covering all 4 modules, smart contracts, cryptographic reconciliation, and system architecture, see [PROJECT_DOCUMENTATION_REPORT.md](file:///c:/Users/simpl/OneDrive/Documents/battleFeild/blockchain-botanical-traceability/PROJECT_DOCUMENTATION_REPORT.md).
+
 ---
 
 ## 🚀 Features

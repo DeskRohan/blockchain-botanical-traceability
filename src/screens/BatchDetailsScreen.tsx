@@ -8,7 +8,7 @@ import { BlockchainTxModal } from '../components/BlockchainTxModal.js';
 import { computeCanonicalSha256 } from '../services/cryptoUtils.js';
 import { getExplorerTxUrl } from '../config/blockchain.js';
 import { MapView } from '../components/MapView.js';
-import { ArrowLeft, MapPin, Calendar, UserCheck, ShieldCheck, Tag, Copy, Check, Clock, ExternalLink, ArrowRight, Zap, Beaker, Leaf, X, CheckCircle2, ShieldAlert, Building2, FlaskConical } from 'lucide-react';
+import { ArrowLeft, MapPin, Calendar, UserCheck, ShieldCheck, Tag, Copy, Check, Clock, ExternalLink, ArrowRight, Zap, Beaker, Leaf, X, CheckCircle2, ShieldAlert, Building2, FlaskConical, Factory } from 'lucide-react';
 
 interface BatchDetailsScreenProps {
   batchId: string;
@@ -30,7 +30,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
   // Transfer State
   const [showTransferModal, setShowTransferModal] = useState(false);
-  const [transferRole, setTransferRole] = useState<'Collection Center' | 'Laboratory'>('Collection Center');
+  const [transferRole, setTransferRole] = useState<'Collection Center' | 'Laboratory' | 'Manufacturer'>('Collection Center');
   const [availableStakeholders, setAvailableStakeholders] = useState<User[]>([]);
   const [selectedStakeholderId, setSelectedStakeholderId] = useState<string>('');
   const [recipientEmail, setRecipientEmail] = useState('');
@@ -197,9 +197,10 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
         }
       }
 
-      // 2. Update Firestore
-      await firebaseService.acceptTransfer(batch.batchId, user, realTxHash);
-      fetchDetail();
+      // 2. Update Firestore and state immediately
+      const updated = await firebaseService.acceptTransfer(batch.batchId, user, realTxHash);
+      setBatch(updated);
+      await fetchDetail();
     } catch (err: any) {
       alert(err.message || 'Failed to accept transfer');
     } finally {
@@ -383,32 +384,37 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
   const isCurrentOwner = user?.userId === batch.currentOwnerId;
   const isPendingOwner = user?.userId === batch.pendingOwnerId && (batch.transferStatus === 'PENDING_ACCEPTANCE' || batch.transferStatus === 'WAITING_FOR_RESPONSE');
   
-  const canTransfer = isCurrentOwner && (user?.role === 'Farmer' || user?.role === 'Wild Collector' || user?.role === 'Collection Center');
+  const canTransfer =
+    isCurrentOwner &&
+    (user?.role === 'Farmer' ||
+      user?.role === 'Wild Collector' ||
+      user?.role === 'Collection Center' ||
+      user?.role === 'Laboratory');
   const needsCollectionRecord = isCurrentOwner && user?.role === 'Collection Center' && !batch.collectionRecord;
   const needsLabRecord = isCurrentOwner && user?.role === 'Laboratory' && !batch.labRecord;
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+    <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
       
       {/* Top Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <button
           onClick={() => onNavigate('dashboard')}
-          className="inline-flex items-center gap-2 text-sm text-botani-muted hover:text-botani-text transition-colors"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-botani-muted hover:text-botani-text transition-colors touch-target"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           <span>Back to Dashboard</span>
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="bg-botani-surface px-4 py-1.5 rounded-full border border-botani-border text-xs font-bold tracking-wider text-botani-green flex items-center gap-2 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="bg-botani-surface px-3 sm:px-4 py-1.5 rounded-full border border-botani-border text-[11px] sm:text-xs font-bold tracking-wider text-botani-green flex items-center gap-1.5 sm:gap-2 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-botani-green animate-pulse"></span>
             <span>STATUS: {batch.status}</span>
           </div>
 
           <button
             onClick={handleCopyId}
-            className="px-3.5 py-1.5 rounded-full bg-botani-surface border border-botani-border text-xs text-botani-muted hover:text-botani-text flex items-center gap-1.5 transition-colors"
+            className="px-3 sm:px-3.5 py-1.5 rounded-full bg-botani-surface border border-botani-border text-xs text-botani-muted hover:text-botani-text flex items-center gap-1.5 transition-colors touch-target"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-botani-green" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied ID' : 'Copy ID'}</span>
@@ -417,40 +423,40 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
       </div>
 
       {/* Main Hero Card */}
-      <div className="bg-botani-surface p-8 md:p-10 rounded-3xl border border-botani-border shadow-elevated grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
         
         {/* Left Info */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-5 sm:space-y-6">
           <div>
-            <div className="font-mono text-xs uppercase tracking-widest text-botani-muted mb-1">
+            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-botani-muted mb-1 break-anywhere">
               Batch Provenance Record • {batch.batchId}
             </div>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-botani-text">
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold text-botani-text">
               {batch.herbName}
             </h1>
-            <p className="text-lg font-serif italic text-botani-muted mt-1">
+            <p className="text-base sm:text-lg font-serif italic text-botani-muted mt-1">
               Species: {batch.species}
             </p>
           </div>
 
-          <div className="flex items-center gap-4 py-4 border-y border-botani-border">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 py-4 border-y border-botani-border">
             <div className="flex-1">
               <div className="text-xs text-botani-muted uppercase tracking-wider mb-1 font-semibold">Current Custodian Owner</div>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bold text-botani-text text-lg">{batch.currentOwnerName || 'Unknown'}</div>
+                  <div className="font-bold text-botani-text text-base sm:text-lg">{batch.currentOwnerName || 'Unknown'}</div>
                   <div className="text-xs text-botani-muted">{batch.currentOwnerRole} • {batch.currentOwnerOrg}</div>
                 </div>
               </div>
             </div>
             
             {(batch.transferStatus === 'PENDING_ACCEPTANCE' || batch.transferStatus === 'WAITING_FOR_RESPONSE') && (
-              <div className="flex-1 pl-4 border-l border-botani-border">
+              <div className="w-full sm:w-auto sm:flex-1 pt-3 sm:pt-0 sm:pl-4 border-t sm:border-t-0 sm:border-l border-botani-border">
                 <div className="text-xs text-amber-600 uppercase tracking-wider mb-1 font-semibold animate-pulse">Waiting for Response From</div>
-                <div className="font-medium text-botani-text">{batch.pendingOwnerId}</div>
+                <div className="font-medium text-botani-text text-xs sm:text-sm break-anywhere">{batch.pendingOwnerId}</div>
               </div>
             )}
           </div>
@@ -482,7 +488,13 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
               {canTransfer && !isPendingOwner && (
                 <button
                   onClick={() => {
-                    setTransferRole(user?.role === 'Collection Center' ? 'Laboratory' : 'Collection Center');
+                    const defaultRole =
+                      user?.role === 'Laboratory'
+                        ? 'Manufacturer'
+                        : user?.role === 'Collection Center'
+                        ? 'Laboratory'
+                        : 'Collection Center';
+                    setTransferRole(defaultRole as any);
                     setShowTransferModal(true);
                   }}
                   className="px-6 py-2.5 bg-botani-text hover:bg-black text-white rounded-full font-medium text-sm transition-colors shadow-card flex items-center gap-2"
@@ -608,9 +620,15 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                   Status: <span className={trf.status === 'ACCEPTED' ? 'text-teal-600' : 'text-amber-600'}>{trf.status}</span>
                 </div>
                 {trf.txHash && (
-                  <div className="font-mono text-[10px] text-teal-600 mt-1 flex items-center gap-1">
+                  <a
+                    href={getExplorerTxUrl(trf.txHash)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[10px] text-teal-600 hover:text-teal-700 hover:underline mt-1 inline-flex items-center gap-1"
+                  >
                     <Zap className="w-3 h-3" /> Tx: {trf.txHash.substring(0, 16)}...
-                  </div>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
                 )}
               </div>
             ))}
@@ -634,14 +652,43 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                 <div className="text-xs text-botani-muted mt-0.5">Test: {batch.labRecord.testName} • Result: {batch.labRecord.testResult}</div>
               </div>
             )}
+
+            {batch.qaInspection && (
+              <div className="relative z-10">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-blue-500 flex items-center justify-center">
+                  <ShieldCheck className="w-3 h-3 text-blue-600" />
+                </div>
+                <div className="text-sm font-semibold text-botani-text">Raw-Material QA Inspection</div>
+                <div className="text-xs text-botani-muted mt-0.5">
+                  Decision: <strong className="text-botani-text">{batch.qaInspection.decision}</strong> • By {batch.qaInspection.inspectorName}
+                </div>
+                {batch.qaInspection.recordHash && (
+                  <div className="font-mono text-[10px] text-blue-600 mt-1 flex items-center gap-1">
+                    <Zap className="w-3 h-3" /> QA Proof: {batch.qaInspection.recordHash.substring(0, 16)}...
+                  </div>
+                )}
+              </div>
+            )}
+
+            {batch.consumedByMfgBatches && batch.consumedByMfgBatches.length > 0 && (
+              <div className="relative z-10">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-emerald-500 flex items-center justify-center">
+                  <Factory className="w-3 h-3 text-emerald-600" />
+                </div>
+                <div className="text-sm font-semibold text-botani-text">Consumed in Manufacturing</div>
+                <div className="text-xs text-botani-muted mt-0.5">
+                  Linked Mfg Batches: {batch.consumedByMfgBatches.join(', ')}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* Modals */}
       {showTransferModal && (
-        <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-lg w-full rounded-3xl border border-botani-border p-8 shadow-elevated space-y-5">
+        <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 z-[200] animate-fadeIn">
+          <div className="bg-botani-surface max-w-lg w-full rounded-2xl sm:rounded-3xl border border-botani-border p-5 sm:p-8 shadow-elevated space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Initiate Custody Transfer</h3>
@@ -659,9 +706,34 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                 <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
                   Target Recipient Role
                 </label>
-                <div className="p-3 bg-botani-bg border border-botani-border rounded-xl text-sm font-medium flex items-center gap-2">
-                  {transferRole === 'Collection Center' ? <Building2 className="w-4 h-4 text-amber-600" /> : <FlaskConical className="w-4 h-4 text-indigo-600" />}
-                  <span>{transferRole}</span>
+                <div className="flex gap-2">
+                  {(user?.role === 'Collection Center'
+                    ? ['Laboratory', 'Manufacturer']
+                    : user?.role === 'Laboratory'
+                    ? ['Manufacturer']
+                    : ['Collection Center']
+                  ).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => {
+                        setTransferRole(r as any);
+                        setSelectedStakeholderId('');
+                        setRecipientUser(null);
+                        setRecipientError(null);
+                      }}
+                      className={`flex-1 py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                        transferRole === r
+                          ? 'bg-botani-green text-white border-botani-green shadow-sm'
+                          : 'bg-botani-bg border-botani-border text-botani-muted hover:text-botani-text'
+                      }`}
+                    >
+                      {r === 'Collection Center' && <Building2 className="w-3.5 h-3.5" />}
+                      {r === 'Laboratory' && <FlaskConical className="w-3.5 h-3.5" />}
+                      {r === 'Manufacturer' && <Factory className="w-3.5 h-3.5" />}
+                      <span>{r}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -771,8 +843,8 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
       )}
 
       {showRecordModal && (
-        <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-md w-full rounded-3xl border border-botani-border p-8 shadow-elevated">
+        <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 z-[200] animate-fadeIn">
+          <div className="bg-botani-surface max-w-md w-full rounded-2xl sm:rounded-3xl border border-botani-border p-5 sm:p-8 shadow-elevated max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <h3 className="font-serif text-2xl font-bold text-botani-text mb-2">
               {user?.role === 'Collection Center' ? 'Add Collection Intake Record' : 'Issue Quality Assay & CoA'}
             </h3>

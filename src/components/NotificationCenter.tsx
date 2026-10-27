@@ -78,9 +78,17 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ userId, 
         )}
       </button>
 
+      {/* Backdrop overlay on mobile */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/20 sm:bg-transparent"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+
       {/* Notifications Dropdown Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-botani-surface border border-botani-border rounded-3xl shadow-elevated z-[100] overflow-hidden">
+        <div className="fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:right-0 sm:mt-3 sm:w-96 max-w-sm mx-auto sm:mx-0 max-h-[80dvh] bg-botani-surface border border-botani-border rounded-3xl shadow-elevated z-50 flex flex-col overflow-hidden animate-fadeIn">
           
           {/* Header */}
           <div className="px-5 py-4 bg-botani-bg/80 border-b border-botani-border flex items-center justify-between">

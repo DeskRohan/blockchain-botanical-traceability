@@ -165,7 +165,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
     });
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
       
       {/* Top Officer Title Banner */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-botani-border">
@@ -174,7 +174,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
             <Award className="w-3.5 h-3.5" />
             <span>Official Identity & Permit Audit Dashboard</span>
           </div>
-          <h1 className="text-4xl font-serif font-bold text-botani-text">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-botani-text">
             Collector Verification Management
           </h1>
           <p className="text-botani-muted text-sm mt-1">
@@ -486,8 +486,8 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
 
       {/* High-Resolution Document Inspection Modal */}
       {selectedDocUser && (
-        <div className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-sm flex items-center justify-center p-6">
-          <div className="bg-botani-surface border border-botani-border rounded-3xl max-w-2xl w-full p-8 space-y-6 relative overflow-hidden shadow-elevated">
+        <div className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 animate-fadeIn">
+          <div className="bg-botani-surface border border-botani-border rounded-3xl max-w-2xl w-full p-5 sm:p-8 space-y-5 sm:space-y-6 relative max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-elevated">
             
             <button
               onClick={() => setSelectedDocUser(null)}

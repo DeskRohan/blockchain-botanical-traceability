@@ -85,9 +85,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   try {
     const kycMapRaw = localStorage.getItem('farmsgo_kyc_statuses') || '{}';
     const kycMap = JSON.parse(kycMapRaw);
-    if (kycMap[user.userId]) {
-      effectiveStatus = kycMap[user.userId].verificationStatus;
-      effectiveRemarks = kycMap[user.userId].verificationRemarks;
+    const override = kycMap[user.userId] || (user.email && kycMap[user.email.trim().toLowerCase()]);
+    if (override) {
+      effectiveStatus = override.verificationStatus || effectiveStatus;
+      effectiveRemarks = override.verificationRemarks || effectiveRemarks;
     }
   } catch (e) {}
 
@@ -157,27 +158,27 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-10 space-y-8">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
       
       {/* Top Navigation */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <button
           onClick={() => onNavigate('dashboard')}
-          className="inline-flex items-center gap-2 text-sm text-botani-muted hover:text-botani-text transition-colors"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-botani-muted hover:text-botani-text transition-colors touch-target"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           <span>Back to Dashboard</span>
         </button>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-[10px] sm:text-xs font-semibold uppercase tracking-wider shrink-0">
           <Leaf className="w-3.5 h-3.5" />
-          <span>Profile & Web3 Security</span>
+          <span>Profile & Web3</span>
         </div>
       </div>
 
       {/* User Information Header Card */}
-      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex items-center gap-4">
+      <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="w-16 h-16 rounded-2xl bg-botani-green/15 text-botani-green border border-botani-green/30 flex items-center justify-center font-serif text-2xl font-bold">
             {user.name.charAt(0)}
           </div>

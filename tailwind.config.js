@@ -5,23 +5,62 @@ export default {
     extend: {
       colors: {
         botani: {
-          bg: '#F6F1E7',
-          surface: '#FBF8F2',
-          text: '#1E1E1B',
-          muted: '#5B5B55',
-          green: '#5E7C5A',
-          'green-dark': '#3F5C3B',
-          border: '#E4DDD0',
-          success: '#4F7A4F',
+          bg: '#F7F3E8',         // Warm ivory
+          surface: '#FFFEFA',    // Soft white
+          parchment: '#EDE4D1',  // Parchment
+          text: '#292D28',       // Charcoal
+          muted: '#77786E',      // Muted stone
+          forest: '#263D2C',     // Deep forest
+          green: '#496B45',      // Botanical green
+          'green-dark': '#263D2C', // Deep forest
+          sage: '#A5B59A',       // Sage
+          terracotta: '#B96D4A', // Terracotta
+          gold: '#C5A15B',       // Muted gold
+          border: '#EDE4D1',     // Parchment
+          'border-subtle': '#F0E9DA',
+          success: '#496B45',
         },
+        forest: {
+          DEFAULT: '#263D2C',
+          dark: '#1C2E21',
+          light: '#35523D',
+        },
+        sage: {
+          DEFAULT: '#A5B59A',
+          light: '#D3DDD0',
+          subtle: '#E8EFE5',
+        },
+        ivory: '#F7F3E8',
+        parchment: {
+          DEFAULT: '#EDE4D1',
+          light: '#F4ECE0',
+          dark: '#E0D4BD',
+        },
+        terracotta: {
+          DEFAULT: '#B96D4A',
+          dark: '#9B5738',
+          light: '#CF8563',
+        },
+        gold: {
+          DEFAULT: '#C5A15B',
+          dark: '#A68443',
+          light: '#D9BC7D',
+        },
+        charcoal: '#292D28',
+        stone: {
+          DEFAULT: '#77786E',
+          muted: '#8E9086',
+        },
+        'soft-white': '#FFFEFA',
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        serif: ['Lora', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 4px 20px -2px rgba(30, 30, 27, 0.05)',
-        elevated: '0 12px 32px -4px rgba(30, 30, 27, 0.08)',
+        card: '0 2px 12px -2px rgba(41, 45, 40, 0.04), 0 1px 3px 0 rgba(41, 45, 40, 0.02)',
+        elevated: '0 8px 28px -4px rgba(41, 45, 40, 0.08), 0 2px 8px -2px rgba(41, 45, 40, 0.04)',
+        parchment: '0 4px 16px -2px rgba(185, 109, 74, 0.06)',
       },
       borderRadius: {
         '2xl': '1rem',

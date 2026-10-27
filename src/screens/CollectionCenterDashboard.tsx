@@ -31,62 +31,87 @@ export const CollectionCenterDashboard: React.FC<CollectionCenterDashboardProps>
     fetchBatches();
   }, [user]);
 
-  const pendingBatches = batches.filter(b => b.pendingOwnerId === user?.userId && (b.transferStatus === 'PENDING_ACCEPTANCE' || b.transferStatus === 'WAITING_FOR_RESPONSE'));
-  const ownedBatches = batches.filter(b => b.pendingOwnerId !== user?.userId);
+  const isBatchPending = (b: HerbBatch) => {
+    const isTargetPending =
+      b.pendingOwnerId === user?.userId ||
+      Boolean(user?.walletAddress && b.pendingOwnerWallet && b.pendingOwnerWallet.toLowerCase() === user.walletAddress.toLowerCase());
+    const isStatusPending =
+      b.transferStatus === 'PENDING_ACCEPTANCE' ||
+      b.transferStatus === 'WAITING_FOR_RESPONSE';
+    return isTargetPending && isStatusPending && b.currentOwnerId !== user?.userId && b.transferStatus !== 'ACCEPTED';
+  };
+
+  const isBatchOwned = (b: HerbBatch) => {
+    if (isBatchPending(b)) return false;
+    const isDirectOwner =
+      b.currentOwnerId === user?.userId ||
+      Boolean(user?.walletAddress && b.currentOwnerWallet && b.currentOwnerWallet.toLowerCase() === user.walletAddress.toLowerCase());
+    const isAcceptedRecipient =
+      b.transferStatus === 'ACCEPTED' &&
+      (b.currentOwnerId === user?.userId ||
+        (b.transfers && b.transfers.some(t => t.toUserId === user?.userId && t.status === 'ACCEPTED')));
+    const isLocationMatch =
+      b.status === 'AT_COLLECTION_CENTER' &&
+      Boolean(b.participantIds?.includes(user?.userId || ''));
+    return isDirectOwner || isAcceptedRecipient || isLocationMatch;
+  };
+
+  const pendingBatches = batches.filter(isBatchPending);
+  const ownedBatches = batches.filter(isBatchOwned);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 space-y-10">
-      <div className="bg-botani-surface p-8 md:p-10 rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 md:px-12 py-6 sm:py-10 space-y-6 sm:space-y-10">
+      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta/10 border border-terracotta/20 text-terracotta text-xs font-semibold uppercase tracking-wider">
             <Building2 className="w-3.5 h-3.5" />
-            <span>Collection Center Portal</span>
+            <span>Collection Center Regional Portal</span>
           </div>
-          <h1 className="text-4xl font-serif font-bold text-botani-text">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-forest">
             Welcome, {user?.organization || user?.name}
           </h1>
-          <p className="text-botani-muted text-sm leading-relaxed flex items-center gap-2">
-            <span>Role: <strong className="text-botani-text">Collection Center</strong></span>
+          <p className="text-stone text-sm leading-relaxed flex items-center gap-2">
+            <span>Role: <strong className="text-forest">Collection Center</strong></span>
             <span>•</span>
             <span className="flex items-center gap-1 font-semibold text-botani-green">
-              <ShieldCheck className="w-4 h-4" /> KYC Verified
+              <ShieldCheck className="w-4 h-4" /> KYC Verified Node
             </span>
           </p>
         </div>
 
         <button
           onClick={fetchBatches}
-          className="p-3 rounded-full bg-botani-bg border border-botani-border text-botani-muted hover:text-botani-green transition-colors shrink-0"
+          className="p-3 rounded-full bg-ivory border border-parchment text-stone hover:text-forest transition-colors shrink-0 shadow-card touch-target"
         >
           <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-xl font-serif font-bold text-botani-text flex items-center gap-2">
-          <Inbox className="w-5 h-5 text-amber-600" />
-          <span>Incoming Pending Transfers</span>
+        <h2 className="text-xl font-serif font-bold text-forest flex items-center gap-2">
+          <Inbox className="w-5 h-5 text-terracotta" />
+          <span>Incoming Batch Transfers Pending Receipt</span>
         </h2>
         {pendingBatches.length === 0 ? (
-          <div className="p-8 rounded-2xl border border-dashed border-botani-border text-center text-botani-muted">
+          <div className="p-8 rounded-2xl border border-dashed border-parchment text-center text-stone bg-soft-white/60">
             No incoming batches pending your acceptance.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {pendingBatches.map(batch => (
-              <div key={batch.batchId} onClick={() => onSelectBatch(batch.batchId)} className="bg-botani-surface p-6 rounded-2xl border border-amber-500/30 shadow-sm hover:shadow-md cursor-pointer transition-all relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+              <div key={batch.batchId} onClick={() => onSelectBatch(batch.batchId)} className="bg-soft-white p-6 rounded-2xl border border-parchment shadow-card hover:border-botani-green/50 cursor-pointer transition-all relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-1 h-full bg-terracotta"></div>
                 <div className="flex justify-between items-start mb-4">
                   <div>
-                    <h3 className="font-serif font-bold text-lg text-botani-text">{batch.herbName}</h3>
-                    <div className="text-xs text-botani-muted font-mono">{batch.batchId}</div>
+                    <h3 className="font-serif font-bold text-lg text-forest">{batch.herbName}</h3>
+                    <div className="text-xs text-stone font-mono">{batch.batchId}</div>
                   </div>
-                  <span className="px-2 py-1 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Pending</span>
+                  <span className="px-2.5 py-1 rounded-full bg-parchment/80 text-forest text-[10px] font-bold uppercase tracking-wider border border-parchment">Pending Acceptance</span>
                 </div>
-                <div className="text-sm text-botani-muted mb-4">
-                  From: <strong className="text-botani-text">{batch.currentOwnerName}</strong>
+                <div className="text-sm text-stone mb-4">
+                  From: <strong className="text-forest">{batch.currentOwnerName}</strong>
                 </div>
-                <div className="text-xs font-semibold text-amber-600 flex items-center justify-between">
+                <div className="text-xs font-semibold text-terracotta flex items-center justify-between">
                   <span>Review & Accept on Blockchain</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>

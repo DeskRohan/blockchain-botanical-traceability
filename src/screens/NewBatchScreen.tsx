@@ -175,29 +175,29 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-10 space-y-8">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
       
       {/* Top Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <button
           onClick={() => onNavigate('dashboard')}
-          className="inline-flex items-center gap-2 text-sm text-botani-muted hover:text-botani-text transition-colors"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-botani-muted hover:text-botani-text transition-colors touch-target"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           <span>Back to Dashboard</span>
         </button>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-[10px] sm:text-xs font-semibold uppercase tracking-wider shrink-0">
           <Leaf className="w-3.5 h-3.5" />
-          <span>New Batch Registration</span>
+          <span>Batch Registration</span>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <h1 className="text-4xl font-serif font-bold text-botani-text">
+      <div className="space-y-1.5 sm:space-y-2">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-botani-text">
           Register Botanical Harvest
         </h1>
-        <p className="text-botani-muted text-sm">
+        <p className="text-botani-muted text-xs sm:text-sm">
           Issue a verified, geo-tagged source origin record for your harvested Ayurvedic medicinal plants.
         </p>
       </div>
@@ -210,12 +210,12 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
       )}
 
       {/* Main Registration Form */}
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
         
         {/* Card 1: Batch Identification */}
-        <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-botani-border">
-            <h2 className="font-serif text-2xl font-bold text-botani-text">1. Botanical Identity</h2>
+        <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-card space-y-5 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-4 border-b border-botani-border">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-botani-text">1. Botanical Identity</h2>
             <div className="bg-botani-bg px-3 py-1 rounded-lg border border-botani-border font-mono text-xs font-semibold text-botani-green">
               Auto ID: {generatedBatchId}
             </div>
@@ -271,20 +271,20 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({ onNavigate, onBa
         </div>
 
         {/* Card 2: Geo-Tagging GPS & Interactive Map */}
-        <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-botani-border">
-            <h2 className="font-serif text-2xl font-bold text-botani-text flex items-center gap-2">
+        <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-card space-y-5 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-botani-border">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-botani-text flex items-center gap-2">
               <span>2. Geo-Tagging GPS Location</span>
-              <MapPin className="w-5 h-5 text-botani-green" />
+              <MapPin className="w-5 h-5 text-botani-green shrink-0" />
             </h2>
 
             <button
               type="button"
               onClick={handleDetectGPS}
               disabled={isDetectingGps}
-              className="px-4 py-2 rounded-full bg-botani-green/10 border border-botani-green/30 text-botani-green hover:bg-botani-green hover:text-white transition-all text-xs font-medium flex items-center gap-1.5 disabled:opacity-50"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-botani-green/10 border border-botani-green/30 text-botani-green hover:bg-botani-green hover:text-white transition-all text-xs font-medium flex items-center justify-center gap-1.5 disabled:opacity-50 touch-target"
             >
-              <Navigation className={`w-3.5 h-3.5 ${isDetectingGps ? 'animate-spin' : ''}`} />
+              <Navigation className={`w-3.5 h-3.5 shrink-0 ${isDetectingGps ? 'animate-spin' : ''}`} />
               <span>{isDetectingGps ? 'Detecting Location...' : 'Use Browser GPS'}</span>
             </button>
           </div>
