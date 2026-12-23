@@ -105,16 +105,28 @@ export const WalletConnectButton: React.FC = () => {
   };
 
   if (!isMetaMaskAvailable) {
+    const isMobile =
+      typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const currentDappPath =
+      typeof window !== 'undefined'
+        ? `${window.location.host}${window.location.pathname}${window.location.search}`
+        : '';
+    const href = isMobile
+      ? `https://metamask.app.link/dapp/${currentDappPath}`
+      : 'https://metamask.io/download/';
+
     return (
       <a
-        href="https://metamask.io/download/"
-        target="_blank"
+        href={href}
+        target={isMobile ? '_self' : '_blank'}
         rel="noopener noreferrer"
-        className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#FFF7DC] border border-[#FFC220]/70 text-[#302D2B] text-xs font-semibold hover:bg-[#FFC220]/25 transition-colors flex items-center gap-1.5 shrink-0"
+        className="px-2.5 sm:px-3 py-1.5 rounded-md bg-[#FFF7DC] border border-[#FFC220]/70 text-[#302D2B] text-xs font-semibold hover:bg-[#FFC220]/25 transition-colors flex items-center gap-1.5 shrink-0"
       >
         <Wallet className="w-3.5 h-3.5 shrink-0 text-[#B45309]" />
-        <span className="hidden sm:inline">Install MetaMask</span>
-        <span className="sm:hidden">Wallet</span>
+        <span className="hidden sm:inline">
+          {isMobile ? 'Open in MetaMask' : 'Install MetaMask'}
+        </span>
+        <span className="sm:hidden">{isMobile ? 'MetaMask' : 'Wallet'}</span>
       </a>
     );
   }
