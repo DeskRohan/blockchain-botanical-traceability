@@ -2375,11 +2375,19 @@ batch.currentOwnerId = data.acceptingUserId;
   },
 
   async deleteBatchFullTrail(batchId: string): Promise<void> {
-    await deleteDoc(doc(db, 'batches', batchId)).catch(() => {});
+    await deleteDoc(doc(db, 'herbBatches', batchId)).catch(() => {});
     try {
-      const qBatches = query(collection(db, 'batches'), where('batchId', '==', batchId));
+      const qBatches = query(collection(db, 'herbBatches'), where('batchId', '==', batchId));
       const batchSnap = await getDocs(qBatches);
-      await Promise.all(batchSnap.docs.map((d) => deleteDoc(doc(db, 'batches', d.id))));
+      await Promise.all(batchSnap.docs.map((d) => deleteDoc(doc(db, 'herbBatches', d.id))));
+    } catch {
+      // Ignore
+    }
+    try {
+      const localRaw = localStorage.getItem('farmsgo_batches') || '[]';
+      const localBatches: HerbBatch[] = JSON.parse(localRaw);
+      const filtered = localBatches.filter((b) => b.batchId !== batchId);
+      localStorage.setItem('farmsgo_batches', JSON.stringify(filtered));
     } catch {
       // Ignore
     }
