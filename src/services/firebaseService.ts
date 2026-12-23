@@ -2375,7 +2375,14 @@ batch.currentOwnerId = data.acceptingUserId;
   },
 
   async deleteBatchFullTrail(batchId: string): Promise<void> {
-    await deleteDoc(doc(db, 'batches', batchId));
+    await deleteDoc(doc(db, 'batches', batchId)).catch(() => {});
+    try {
+      const qBatches = query(collection(db, 'batches'), where('batchId', '==', batchId));
+      const batchSnap = await getDocs(qBatches);
+      await Promise.all(batchSnap.docs.map((d) => deleteDoc(doc(db, 'batches', d.id))));
+    } catch {
+      // Ignore
+    }
     // Clean up any associated inspections, consumptions, or public verifications
     const collectionsToClean = [
       { col: 'quality_inspections', field: 'rawMaterialBatchId' },
