@@ -7,6 +7,7 @@ import { blockchainService, BlockchainTxStatus, OnChainBatchInfo } from '../serv
 import { BlockchainTxModal } from '../components/BlockchainTxModal.js';
 import { CollectionIntakeModal } from '../components/CollectionIntakeModal.js';
 import { computeCanonicalSha256 } from '../services/cryptoUtils.js';
+import { verifyBatchOnBlockchain, BatchVerificationResult } from '../services/blockchainExplorerService.js';
 import { getExplorerTxUrl } from '../config/blockchain.js';
 import { MapView } from '../components/MapView.js';
 import { ArrowLeft, MapPin, Calendar, UserCheck, ShieldCheck, Tag, Copy, Check, Clock, ExternalLink, ArrowRight, Zap, Beaker, Leaf, X, CheckCircle2, ShieldAlert, Building2, FlaskConical, Factory } from 'lucide-react';
@@ -43,6 +44,10 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
   // Accept Transfer State
   const [accepting, setAccepting] = useState(false);
   const [rejecting, setRejecting] = useState(false);
+
+  // Verify on Blockchain State
+  const [verifyingChain, setVerifyingChain] = useState(false);
+  const [chainVerifyResult, setChainVerifyResult] = useState<BatchVerificationResult | null>(null);
 
   // Add Record State
   const [showRecordModal, setShowRecordModal] = useState(false);
@@ -531,6 +536,59 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
               )}
             </div>
           )}
+
+          {/* Verify on Blockchain (Read-Only Integrity Check) */}
+          <div className="pt-2">
+            <button
+              type="button"
+              disabled={verifyingChain}
+              onClick={async () => {
+                setVerifyingChain(true);
+                try {
+                  const res = await verifyBatchOnBlockchain(batch);
+                  setChainVerifyResult(res);
+                } finally {
+                  setVerifyingChain(false);
+                }
+              }}
+              className="px-4 py-2 bg-white hover:bg-[#F7F4EE] text-[#2E6B4E] border border-[#2E6B4E]/30 rounded-md font-medium text-xs transition-colors inline-flex items-center gap-2 disabled:opacity-50"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>{verifyingChain ? 'Verifying on Blockchain...' : 'Verify on Blockchain'}</span>
+            </button>
+
+            {chainVerifyResult && (
+              <div
+                className={`mt-3 p-3.5 rounded-lg border text-xs space-y-1.5 ${
+                  chainVerifyResult.state === 'Verified'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : chainVerifyResult.state === 'Tampered'
+                    ? 'bg-red-50 border-red-200 text-red-900'
+                    : 'bg-amber-50 border-amber-200 text-amber-900'
+                }`}
+              >
+                <div className="font-semibold flex items-center gap-1.5">
+                  {chainVerifyResult.state === 'Verified' ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  ) : (
+                    <ShieldAlert className="w-4 h-4 text-red-600" />
+                  )}
+                  <span>Blockchain Integrity: {chainVerifyResult.state}</span>
+                </div>
+                <p>{chainVerifyResult.message}</p>
+                {chainVerifyResult.calculatedHash && (
+                  <div className="font-mono text-[11px] break-all opacity-80">
+                    Calculated: {chainVerifyResult.calculatedHash}
+                  </div>
+                )}
+                {chainVerifyResult.anchoredHash && (
+                  <div className="font-mono text-[11px] break-all opacity-80">
+                    Anchored: {chainVerifyResult.anchoredHash}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right Photo */}

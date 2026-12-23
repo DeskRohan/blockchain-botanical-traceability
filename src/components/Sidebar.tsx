@@ -15,6 +15,7 @@ import {
   Clock,
   ShieldAlert,
   Home,
+  Link2,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -192,6 +193,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </span>
                 )}
               </button>
+
+              {isSystemAdmin && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('blockchain-explorer')}
+                  title="Blockchain Explorer"
+                  className={navItemClass(currentScreen === 'blockchain-explorer')}
+                >
+                  <Link2 className="w-4 h-4 shrink-0" />
+                  {!collapsed && <span className="ml-2.5 truncate">Blockchain Explorer</span>}
+                </button>
+              )}
 
               {isFarmerOrCollector && (
                 <button

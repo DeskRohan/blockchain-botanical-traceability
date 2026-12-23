@@ -17,6 +17,7 @@ import { LaboratoryDashboard } from './screens/LaboratoryDashboard.js';
 import { ManufacturerDashboard } from './screens/ManufacturerDashboard.js';
 import { QualityAssuranceDashboard } from './screens/QualityAssuranceDashboard.js';
 import { BlockchainVerificationScreen } from './screens/BlockchainVerificationScreen.js';
+import { BlockchainExplorerScreen } from './screens/BlockchainExplorerScreen.js';
 import { LandingScreen } from './screens/LandingScreen.js';
 
 const MainContent: React.FC = () => {
@@ -39,6 +40,9 @@ const MainContent: React.FC = () => {
       } else if (path === '/verify' || path.startsWith('/verify')) {
         setIsKycUrl(false);
         setCurrentScreen('verify');
+      } else if (path === '/admin/blockchain-explorer' || path.startsWith('/admin/blockchain-explorer')) {
+        setIsKycUrl(false);
+        setCurrentScreen('blockchain-explorer');
       } else if (path === '/admin' || path.startsWith('/admin')) {
         setIsKycUrl(false);
         setCurrentScreen('dashboard');
@@ -64,6 +68,11 @@ const MainContent: React.FC = () => {
       }
       setIsKycUrl(false);
       setCurrentScreen('verify');
+      return;
+    } else if (screen === 'blockchain-explorer') {
+      window.history.pushState({}, '', '/admin/blockchain-explorer');
+      setIsKycUrl(false);
+      setCurrentScreen('blockchain-explorer');
       return;
     } else if (screen === 'admin') {
       window.history.pushState({}, '', '/admin');
@@ -177,7 +186,11 @@ const MainContent: React.FC = () => {
 
           <main className="flex-grow pb-16 fg-canvas-grid">
             {user?.role === 'System Admin' || user?.email === 'admin@farmsgo.in' ? (
-              <SystemAdminDashboard onNavigate={handleNavigate} />
+              currentScreen === 'blockchain-explorer' ? (
+                <BlockchainExplorerScreen onNavigate={handleNavigate} />
+              ) : (
+                <SystemAdminDashboard onNavigate={handleNavigate} />
+              )
             ) : user?.role === 'KYC Admin' || user?.email === 'kyc@farmsgo.in' ? (
               <KycAdminPanel onNavigate={handleNavigate} />
             ) : (

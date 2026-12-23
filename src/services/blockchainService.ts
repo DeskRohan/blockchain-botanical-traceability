@@ -1,4 +1,5 @@
 import { ethers } from 'ethers';
+import EthereumProvider from '@walletconnect/ethereum-provider';
 import { ASHWAGANDHA_TRACEABILITY_JSON_ABI } from '../config/contractAbi.js';
 import { SEPOLIA_CONFIG, getContractAddress, setContractAddress, normalizeAddress } from '../config/blockchain.js';
 
@@ -36,9 +37,45 @@ declare global {
 
 class BlockchainService {
   private fallbackProvider: ethers.JsonRpcProvider | null = null;
+  private wcProvider: any = null;
 
   constructor() {
     this.initFallbackProvider();
+  }
+
+  private getWalletConnectProjectId(): string {
+    const envId = (import.meta as any).env?.VITE_WALLETCONNECT_PROJECT_ID;
+    if (envId && String(envId).trim()) return String(envId).trim();
+    try {
+      const saved = localStorage.getItem('farmsgo_wc_project_id');
+      if (saved && saved.trim()) return saved.trim();
+    } catch {}
+    return '';
+  }
+
+  private async getOrInitWalletConnect(): Promise<any> {
+    if (this.wcProvider) return this.wcProvider;
+    const projectId = this.getWalletConnectProjectId();
+    if (!projectId) {
+      throw new Error(
+        'WalletConnect Project ID not configured. Add VITE_WALLETCONNECT_PROJECT_ID in .env (free from cloud.reown.com).'
+      );
+    }
+    this.wcProvider = await EthereumProvider.init({
+      projectId,
+      chains: [SEPOLIA_CONFIG.chainId],
+      showQrModal: true,
+      rpcMap: {
+        [SEPOLIA_CONFIG.chainId]: SEPOLIA_CONFIG.rpcUrls[0],
+      },
+      metadata: {
+        name: 'FarmsGo',
+        description: 'Blockchain-Based Herbal Supply Chain Traceability',
+        url: typeof window !== 'undefined' ? window.location.origin : 'https://farmsgo.in',
+        icons: [],
+      },
+    });
+    return this.wcProvider;
   }
 
   private initFallbackProvider(): ethers.JsonRpcProvider {
@@ -50,18 +87,21 @@ class BlockchainService {
   }
 
   /**
-   * Check if MetaMask or any EIP-1193 Web3 provider is present in the browser
+   * Check if MetaMask or WalletConnect provider is available
    */
   public isMetaMaskInstalled(): boolean {
-    return typeof window !== 'undefined' && Boolean(window.ethereum);
+    return (typeof window !== 'undefined' && Boolean(window.ethereum)) || Boolean(this.wcProvider);
   }
 
   /**
-   * Get Web3 BrowserProvider connected to MetaMask
+   * Get Web3 BrowserProvider connected to MetaMask or WalletConnect
    */
   public getBrowserProvider(): ethers.BrowserProvider | null {
-    if (this.isMetaMaskInstalled()) {
+    if (typeof window !== 'undefined' && window.ethereum) {
       return new ethers.BrowserProvider(window.ethereum);
+    }
+    if (this.wcProvider) {
+      return new ethers.BrowserProvider(this.wcProvider);
     }
     return null;
   }
@@ -78,43 +118,55 @@ class BlockchainService {
   }
 
   /**
-   * Connect MetaMask wallet and return active address
+   * Connect MetaMask (browser) or WalletConnect (mobile app / PWA) and return active address
    */
   public async connectWallet(): Promise<string> {
-    if (!this.isMetaMaskInstalled()) {
-      throw new Error('MetaMask is not installed. Please install MetaMask to interact with Ethereum Sepolia.');
+    if (typeof window !== 'undefined' && window.ethereum) {
+      try {
+        const accounts = await window.ethereum.request({
+          method: 'eth_requestAccounts',
+        });
+
+        if (!accounts || accounts.length === 0) {
+          throw new Error('No accounts authorized in MetaMask.');
+        }
+
+        await this.ensureSepoliaNetwork();
+        return normalizeAddress(accounts[0]);
+      } catch (err: any) {
+        if (err.code === 4001) {
+          throw new Error('MetaMask connection request was rejected by user.');
+        }
+        throw new Error(err.message || 'Failed to connect MetaMask wallet.');
+      }
     }
 
-    try {
-      const accounts = await window.ethereum.request({
-        method: 'eth_requestAccounts',
-      });
-
-      if (!accounts || accounts.length === 0) {
-        throw new Error('No accounts authorized in MetaMask.');
-      }
-
-      await this.ensureSepoliaNetwork();
-      return normalizeAddress(accounts[0]);
-    } catch (err: any) {
-      if (err.code === 4001) {
-        throw new Error('MetaMask connection request was rejected by user.');
-      }
-      throw new Error(err.message || 'Failed to connect MetaMask wallet.');
+    // Mobile PWA / APK fallback via WalletConnect v2
+    const wc = await this.getOrInitWalletConnect();
+    await wc.connect();
+    const accounts: string[] = wc.accounts || (await wc.request({ method: 'eth_accounts' }));
+    if (!accounts || accounts.length === 0) {
+      throw new Error('No accounts authorized via WalletConnect.');
     }
+    return normalizeAddress(accounts[0]);
   }
 
   /**
-   * Get the currently selected account in MetaMask without prompting
+   * Get the currently selected account without prompting
    */
   public async getConnectedAccount(): Promise<string | null> {
-    if (!this.isMetaMaskInstalled()) return null;
-    try {
-      const accounts = await window.ethereum.request({ method: 'eth_accounts' });
-      return accounts && accounts.length > 0 ? normalizeAddress(accounts[0]) : null;
-    } catch (e) {
-      return null;
+    if (typeof window !== 'undefined' && window.ethereum) {
+      try {
+        const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+        return accounts && accounts.length > 0 ? normalizeAddress(accounts[0]) : null;
+      } catch {
+        return null;
+      }
     }
+    if (this.wcProvider?.accounts?.length > 0) {
+      return normalizeAddress(this.wcProvider.accounts[0]);
+    }
+    return null;
   }
 
   /**
@@ -200,6 +252,36 @@ class BlockchainService {
     }
   }
 
+  private async tryBackendRelay(
+    method: string,
+    args: any[],
+    onProgress?: (status: BlockchainTxStatus) => void
+  ): Promise<{ txHash: string; blockNumber: number } | null> {
+    try {
+      const isLocalhost =
+        typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      const apiBase =
+        (import.meta as any).env?.VITE_API_URL || (isLocalhost ? 'http://localhost:5000' : '');
+      onProgress?.({ step: 'PENDING_CONFIRMATION' });
+      const res = await fetch(`${apiBase}/api/blockchain/relay`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ method, args }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.txHash) {
+        const result = { txHash: data.txHash, blockNumber: data.blockNumber || 0 };
+        onProgress?.({ step: 'CONFIRMED', txHash: result.txHash, blockNumber: result.blockNumber });
+        return result;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
   /**
    * 1. Register a new batch on the Sepolia smart contract
    */
@@ -207,6 +289,9 @@ class BlockchainService {
     batchId: string,
     onProgress?: (status: BlockchainTxStatus) => void
   ): Promise<{ txHash: string; blockNumber: number }> {
+    const relayed = await this.tryBackendRelay('createBatch', [batchId], onProgress);
+    if (relayed) return relayed;
+
     onProgress?.({ step: 'PROMPTING_METAMASK' });
 
     try {
@@ -238,6 +323,9 @@ class BlockchainService {
     receiverAddress: string,
     onProgress?: (status: BlockchainTxStatus) => void
   ): Promise<{ txHash: string; blockNumber: number }> {
+    const relayed = await this.tryBackendRelay('transferBatch', [batchId, receiverAddress], onProgress);
+    if (relayed) return relayed;
+
     onProgress?.({ step: 'PROMPTING_METAMASK' });
 
     try {
@@ -273,6 +361,9 @@ class BlockchainService {
     batchId: string,
     onProgress?: (status: BlockchainTxStatus) => void
   ): Promise<{ txHash: string; blockNumber: number }> {
+    const relayed = await this.tryBackendRelay('acceptTransfer', [batchId], onProgress);
+    if (relayed) return relayed;
+
     onProgress?.({ step: 'PROMPTING_METAMASK' });
 
     try {
@@ -302,6 +393,9 @@ class BlockchainService {
     batchId: string,
     onProgress?: (status: BlockchainTxStatus) => void
   ): Promise<{ txHash: string; blockNumber: number }> {
+    const relayed = await this.tryBackendRelay('rejectTransfer', [batchId], onProgress);
+    if (relayed) return relayed;
+
     onProgress?.({ step: 'PROMPTING_METAMASK' });
 
     try {
@@ -352,6 +446,15 @@ class BlockchainService {
       if (!formattedHash.startsWith('0x')) {
         formattedHash = '0x' + formattedHash;
       }
+
+      const relayed = await this.tryBackendRelay(
+        'storeRecordHash',
+        [batchId, recordType, formattedHash],
+        onProgress
+      );
+      if (relayed) return relayed;
+
+      onProgress?.({ step: 'PROMPTING_METAMASK' });
 
       const contract = await this.getContract(true);
 

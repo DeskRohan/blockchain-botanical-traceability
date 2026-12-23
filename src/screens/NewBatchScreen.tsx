@@ -181,6 +181,16 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (txStatus.step === 'CONFIRMED' && createdBatchId) {
+      const timer = setTimeout(() => {
+        setShowTxModal(false);
+        onBatchCreated(createdBatchId);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [txStatus.step, createdBatchId, onBatchCreated]);
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
       <div className="flex items-center justify-between gap-2">

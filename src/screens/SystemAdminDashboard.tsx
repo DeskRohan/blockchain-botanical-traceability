@@ -13,6 +13,7 @@ import { apiService } from '../services/api.js';
 import { blockchainService } from '../services/blockchainService.js';
 import { getContractAddress, getExplorerAddressUrl, getExplorerTxUrl } from '../config/blockchain.js';
 import { ProductQrLabelModal } from '../components/ProductQrLabelModal.js';
+import { BlockchainExplorerScreen } from './BlockchainExplorerScreen.js';
 import {
   Users,
   Box,
@@ -51,7 +52,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<
     'overview' | 'users' | 'oversight' | 'verifications' | 'audit' | 'blockchain'
-  >('overview');
+  >('users');
 
   // Core Data States
   const [loading, setLoading] = useState(true);
@@ -327,12 +328,8 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
         {[
-          { key: 'overview', label: 'Overview Metrics', icon: Activity },
-          { key: 'users', label: `Stakeholder Users (${users.length})`, icon: Users },
-          { key: 'oversight', label: `Traceability Batches (${batches.length + finishedProducts.length})`, icon: Box },
-          { key: 'verifications', label: `Public QR Codes (${publicVerifications.length})`, icon: QrCode },
-          { key: 'audit', label: `Audit Log (${auditLogs.length})`, icon: FileText },
-          { key: 'blockchain', label: 'Blockchain Reconciliation', icon: Zap },
+          { key: 'users', label: `Manage Users (${users.length})`, icon: Users },
+          { key: 'blockchain', label: 'Blockchain Explorer', icon: Zap },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -917,6 +914,9 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           {/* TAB 6: BLOCKCHAIN MONITORING & RECONCILIATION                  */}
           {/* ============================================================== */}
           {activeTab === 'blockchain' && (
+            <BlockchainExplorerScreen onNavigate={onNavigate} />
+          )}
+          {false && activeTab === 'blockchain' && (
             <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-botani-border pb-6">
                 <div>
