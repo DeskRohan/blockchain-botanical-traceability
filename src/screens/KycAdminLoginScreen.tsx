@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext.js';
-import { ShieldCheck, ArrowRight, AlertCircle, KeyRound, Lock } from 'lucide-react';
+import { ShieldCheck, ArrowRight, AlertCircle, KeyRound, Lock, Eye, EyeOff } from 'lucide-react';
 
 interface KycAdminLoginScreenProps {
   onLoginSuccess: () => void;
@@ -10,6 +10,7 @@ export const KycAdminLoginScreen: React.FC<KycAdminLoginScreenProps> = ({ onLogi
   const { login } = useAuth();
   const [email, setEmail] = useState('kyc@farmsgo.in');
   const [password, setPassword] = useState('123456');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -91,14 +92,24 @@ export const KycAdminLoginScreen: React.FC<KycAdminLoginScreenProps> = ({ onLogi
 
             <div>
               <label className="fg-label">Admin Password *</label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="123456"
-                className="fg-input px-3.5 py-2.5"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="123456"
+                  className="fg-input px-3.5 py-2.5 pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#66635C] hover:text-[#302D2B]"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
               <div className="text-[11px] text-[#0053E2] font-mono mt-1.5 flex items-center gap-1">
                 <KeyRound className="w-3 h-3" />
                 <span>Authorized Login: kyc@farmsgo.in / 123456</span>
