@@ -2374,6 +2374,25 @@ batch.currentOwnerId = data.acceptingUserId;
     await deleteDoc(doc(db, 'users', userId));
   },
 
+  async deleteBatchFullTrail(batchId: string): Promise<void> {
+    await deleteDoc(doc(db, 'batches', batchId));
+    // Clean up any associated inspections, consumptions, or public verifications
+    const collectionsToClean = [
+      { col: 'quality_inspections', field: 'rawMaterialBatchId' },
+      { col: 'material_consumptions', field: 'rawMaterialBatchId' },
+      { col: 'public_verifications', field: 'batchId' },
+    ];
+    for (const item of collectionsToClean) {
+      try {
+        const q = query(collection(db, item.col), where(item.field, '==', batchId));
+        const snap = await getDocs(q);
+        await Promise.all(snap.docs.map((d) => deleteDoc(doc(db, item.col, d.id))));
+      } catch {
+        // Ignore if collection or index is not present
+      }
+    }
+  },
+
   // ==========================================
   // MODULE 4: CONSUMER VERIFICATION & ADMIN DASHBOARD
   // ==========================================

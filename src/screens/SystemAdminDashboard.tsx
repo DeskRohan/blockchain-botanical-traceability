@@ -10,6 +10,7 @@ import {
   UserRole,
 } from '../types/index.js';
 import { apiService } from '../services/api.js';
+import { firebaseService } from '../services/firebaseService.js';
 import { blockchainService } from '../services/blockchainService.js';
 import { getContractAddress, getExplorerAddressUrl, getExplorerTxUrl } from '../config/blockchain.js';
 import { ProductQrLabelModal } from '../components/ProductQrLabelModal.js';
@@ -328,8 +329,9 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
         {[
-          { key: 'users', label: `Manage Users (${users.length})`, icon: Users },
-          { key: 'blockchain', label: 'Blockchain Explorer', icon: Zap },
+          { key: 'users', label: `1. Users (${users.length})`, icon: Users },
+          { key: 'oversight', label: `2. Batches (${batches.length + finishedProducts.length})`, icon: Box },
+          { key: 'blockchain', label: '3. Blockchain Explorer', icon: Zap },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -743,6 +745,27 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                             </span>
                           </td>
                           <td className="px-6 py-4 text-right space-x-2">
+                            <button
+                              onClick={async () => {
+                                if (
+                                  !window.confirm(
+                                    `Delete batch ${b.batchId} and its entire traceability trail?`
+                                  )
+                                ) {
+                                  return;
+                                }
+                                try {
+                                  await firebaseService.deleteBatchFullTrail(b.batchId);
+                                  setBatches((prev) => prev.filter((x) => x.batchId !== b.batchId));
+                                } catch (err: any) {
+                                  setError(err?.message || 'Failed to delete batch');
+                                }
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>Delete Full Trail</span>
+                            </button>
                             <button
                               onClick={() => {
                                 setCorrectionTarget(b);

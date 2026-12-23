@@ -37,7 +37,7 @@ export const WalletConnectButton: React.FC = () => {
       <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Backend Relayer Active" />
       <Wallet className="w-3.5 h-3.5 text-[#2E6B4E] shrink-0" />
       <span className="font-mono font-medium text-[#302D2B]">
-        {RELAYER_WALLET.slice(0, 6)}...{RELAYER_WALLET.slice(-4)}
+        {RELAYER_WALLET.slice(0, 4)}...{RELAYER_WALLET.slice(-4)}
       </span>
       <span className="text-[#66635C]">•</span>
       <span className="font-semibold text-[#2E6B4E]">{balance} SepoliaETH</span>
