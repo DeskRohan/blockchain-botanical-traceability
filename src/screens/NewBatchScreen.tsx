@@ -189,6 +189,7 @@ export const NewBatchScreen: React.FC<NewBatchScreenProps> = ({
       }, 3000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [txStatus.step, createdBatchId, onBatchCreated]);
 
   return (
