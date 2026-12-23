@@ -1,5 +1,13 @@
 import { ethers } from 'ethers';
-import { ASHWAGANDHA_TRACEABILITY_JSON_ABI } from '../../src/config/contractAbi.js';
+
+const RELAY_ABI = [
+  'function createBatch(string _batchId) external',
+  'function transferBatch(string _batchId, address _receiver) external',
+  'function acceptTransfer(string _batchId) external',
+  'function rejectTransfer(string _batchId) external',
+  'function storeRecordHash(string _batchId, string _recordType, bytes32 _recordHash) external',
+  'function getBatch(string _batchId) external view returns (string batchId, address creator, address currentOwner, address pendingOwner, uint8 transferStatus, uint256 createdAt, uint256 lastUpdatedAt, bool exists)',
+];
 
 const ALLOWED_RELAY_METHODS = new Set([
   'createBatch',
@@ -36,7 +44,7 @@ export default async function handler(req: any, res: any) {
     const wallet = new ethers.Wallet(privateKey, provider);
     const contract = new ethers.Contract(
       contractAddress,
-      ASHWAGANDHA_TRACEABILITY_JSON_ABI,
+      RELAY_ABI,
       wallet
     );
 
