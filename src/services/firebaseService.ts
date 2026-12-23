@@ -15,7 +15,12 @@ import {
   deleteDoc,
   deleteField,
 } from 'firebase/firestore';
-import { auth, db } from '../config/firebase.js';
+import {
+  ref,
+  uploadBytesResumable,
+  getDownloadURL,
+} from 'firebase/storage';
+import { auth, db, storage } from '../config/firebase.js';
 import {
   User,
   HerbBatch,
@@ -28,6 +33,7 @@ import {
   UserVerificationStatus,
   UserRole,
   CollectionRecord,
+  CollectionEvidenceFile,
   LabTestRecord,
   CustodyTransferEvent,
   BlockchainRecordHash,
@@ -1071,6 +1077,98 @@ export const firebaseService = {
     }
 
     return updatedBatch;
+  },
+
+  // Module 2: Upload real Collection Intake evidence to Firebase Storage
+  async uploadCollectionEvidence(
+    batchId: string,
+    intakeId: string,
+    category: CollectionEvidenceFile['category'],
+    file: File,
+    uploadedBy: string,
+    onProgress?: (percent: number) => void
+  ): Promise<CollectionEvidenceFile> {
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'application/pdf',
+    ];
+    if (!allowedTypes.includes(file.type)) {
+      throw new Error('Unsupported file type. Allowed: JPG, PNG, WEBP, PDF.');
+    }
+    const maxBytes = 10 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      throw new Error('File size exceeds 10 MB limit.');
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const storagePath = `collection_intake/${batchId}/${intakeId}/${Date.now()}_${safeName}`;
+    const storageRef = ref(storage, storagePath);
+
+    return new Promise((resolve, reject) => {
+      const uploadTask = uploadBytesResumable(storageRef, file, {
+        contentType: file.type,
+        customMetadata: {
+          batchId,
+          intakeId,
+          category,
+          uploadedBy,
+        },
+      });
+
+      uploadTask.on(
+        'state_changed',
+        (snapshot) => {
+          if (snapshot.totalBytes > 0 && onProgress) {
+            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+            onProgress(pct);
+          }
+        },
+        (error) => {
+          // Fallback to Data URL if Firebase Storage bucket/CORS is unavailable
+          console.warn('Firebase Storage unavailable, falling back to inline data URL:', error?.code);
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const dataUrl = reader.result as string;
+            if (onProgress) onProgress(100);
+            resolve({
+              id: `EV-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+              category,
+              fileName: file.name,
+              fileType: file.type,
+              fileSizeBytes: file.size,
+              downloadUrl: dataUrl,
+              storagePath: `inline/${batchId}/${intakeId}/${safeName}`,
+              uploadedAt: new Date().toISOString(),
+              uploadedBy,
+            });
+          };
+          reader.onerror = () => {
+            reject(new Error(error.message || 'Firebase Storage upload failed.'));
+          };
+          reader.readAsDataURL(file);
+        },
+        async () => {
+          try {
+            const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
+            resolve({
+              id: `EV-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+              category,
+              fileName: file.name,
+              fileType: file.type,
+              fileSizeBytes: file.size,
+              downloadUrl,
+              storagePath,
+              uploadedAt: new Date().toISOString(),
+              uploadedBy,
+            });
+          } catch (err: any) {
+            reject(new Error(err.message || 'Failed to retrieve download URL.'));
+          }
+        }
+      );
+    });
   },
 
   // Module 2: Save Physical Collection Record with Canonical SHA-256 Hash

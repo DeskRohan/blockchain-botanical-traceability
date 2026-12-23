@@ -5,6 +5,7 @@ import { apiService } from '../services/api.js';
 import { firebaseService } from '../services/firebaseService.js';
 import { blockchainService, BlockchainTxStatus, OnChainBatchInfo } from '../services/blockchainService.js';
 import { BlockchainTxModal } from '../components/BlockchainTxModal.js';
+import { CollectionIntakeModal } from '../components/CollectionIntakeModal.js';
 import { computeCanonicalSha256 } from '../services/cryptoUtils.js';
 import { getExplorerTxUrl } from '../config/blockchain.js';
 import { MapView } from '../components/MapView.js';
@@ -54,6 +55,11 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
   const [packaging, setPackaging] = useState('AIR_TIGHT');
   const [testResult, setTestResult] = useState('APPROVED');
   const [activeCompound, setActiveCompound] = useState('5.2');
+  const [labMoisture, setLabMoisture] = useState('7.4');
+  const [labPurity, setLabPurity] = useState('99.2');
+  const [labHeavyMetals, setLabHeavyMetals] = useState<'PASSED' | 'BELOW_DETECTION_LIMIT' | 'FAILED'>('PASSED');
+  const [labMicrobial, setLabMicrobial] = useState<'SAFE' | 'FAILED'>('SAFE');
+  const [labTestName, setLabTestName] = useState('High Performance Liquid Chromatography (HPLC) Botanical Assay');
 
   const fetchDetail = async () => {
     setLoading(true);
@@ -297,13 +303,13 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
           receivedQuantity: qty || '50',
           testingDate: new Date().toISOString(),
           labLocation: location || 'NABL Accredited Phytochemical Laboratory',
-          testName: 'High Performance Liquid Chromatography (HPLC) Botanical Assay',
-          moisturePercent: 7.4,
-          purityPercent: 99.2,
+          testName: labTestName,
+          moisturePercent: Number(labMoisture) || 7.4,
+          purityPercent: Number(labPurity) || 99.2,
           activeCompoundPercent: Number(activeCompound) || 5.2,
           activeCompoundName: 'Withanolides A & Withaferin A',
-          heavyMetalsStatus: 'PASSED' as const,
-          microbialContamination: 'SAFE' as const,
+          heavyMetalsStatus: labHeavyMetals,
+          microbialContamination: labMicrobial,
           testResult: testResult === 'APPROVED' ? ('APPROVED' as const) : ('REJECTED' as const),
           certNumber: `COA-${Date.now()}`,
           labWallet: user.walletAddress,
@@ -372,7 +378,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
         <p className="text-botani-muted text-sm">{error || 'Requested batch ID does not exist.'}</p>
         <button
           onClick={() => onNavigate('dashboard')}
-          className="px-6 py-2.5 rounded-full bg-botani-text text-white text-sm font-medium hover:bg-botani-green-dark transition-colors inline-flex items-center gap-2"
+          className="px-6 py-2.5 rounded-md bg-botani-text text-white text-sm font-medium hover:bg-botani-green-dark transition-colors inline-flex items-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Dashboard</span>
@@ -407,14 +413,14 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
         </button>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div className="bg-botani-surface px-3 sm:px-4 py-1.5 rounded-full border border-botani-border text-[11px] sm:text-xs font-bold tracking-wider text-botani-green flex items-center gap-1.5 sm:gap-2 shadow-sm">
+          <div className="bg-botani-surface px-3 sm:px-4 py-1.5 rounded-md border border-botani-border text-[11px] sm:text-xs font-bold tracking-wider text-botani-green flex items-center gap-1.5 sm:gap-2 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-botani-green animate-pulse"></span>
             <span>STATUS: {batch.status}</span>
           </div>
 
           <button
             onClick={handleCopyId}
-            className="px-3 sm:px-3.5 py-1.5 rounded-full bg-botani-surface border border-botani-border text-xs text-botani-muted hover:text-botani-text flex items-center gap-1.5 transition-colors touch-target"
+            className="px-3 sm:px-3.5 py-1.5 rounded-md bg-botani-surface border border-botani-border text-xs text-botani-muted hover:text-botani-text flex items-center gap-1.5 transition-colors touch-target"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-botani-green" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied ID' : 'Copy ID'}</span>
@@ -423,7 +429,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
       </div>
 
       {/* Main Hero Card */}
-      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
+      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-lg sm:rounded-lg border border-botani-border shadow-elevated grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
         
         {/* Left Info */}
         <div className="lg:col-span-2 space-y-5 sm:space-y-6">
@@ -443,7 +449,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
             <div className="flex-1">
               <div className="text-xs text-botani-muted uppercase tracking-wider mb-1 font-semibold">Current Custodian Owner</div>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-md bg-botani-green/10 border border-botani-green/20 text-botani-green flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -463,13 +469,13 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
           {/* Action Bar based on Role */}
           {(canTransfer || isPendingOwner || needsCollectionRecord || needsLabRecord) && (
-            <div className="p-4 bg-botani-bg rounded-2xl border border-botani-border shadow-inner flex flex-wrap items-center gap-4">
+            <div className="p-4 bg-botani-bg rounded-lg border border-botani-border shadow-inner flex flex-wrap items-center gap-4">
               {isPendingOwner && (
                 <>
                   <button
                     onClick={handleAcceptTransfer}
                     disabled={accepting || rejecting}
-                    className="px-6 py-2.5 bg-botani-green hover:bg-botani-green-dark text-white rounded-full font-medium text-sm transition-colors shadow-card flex items-center gap-2"
+                    className="px-6 py-2.5 bg-botani-green hover:bg-botani-green-dark text-white rounded-md font-medium text-sm transition-colors shadow-card flex items-center gap-2"
                   >
                     {accepting ? <Clock className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                     <span>Sign & Accept Custody</span>
@@ -477,7 +483,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                   <button
                     onClick={handleRejectTransfer}
                     disabled={accepting || rejecting}
-                    className="px-6 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-full font-medium text-sm transition-colors shadow-card flex items-center gap-2"
+                    className="px-6 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-md font-medium text-sm transition-colors shadow-card flex items-center gap-2"
                   >
                     {rejecting ? <Clock className="w-4 h-4 animate-spin" /> : <X className="w-4 h-4" />}
                     <span>Reject Batch</span>
@@ -497,7 +503,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                     setTransferRole(defaultRole as any);
                     setShowTransferModal(true);
                   }}
-                  className="px-6 py-2.5 bg-botani-text hover:bg-black text-white rounded-full font-medium text-sm transition-colors shadow-card flex items-center gap-2"
+                  className="px-6 py-2.5 bg-botani-text hover:bg-black text-white rounded-md font-medium text-sm transition-colors shadow-card flex items-center gap-2"
                 >
                   <ArrowRight className="w-4 h-4" />
                   <span>Initiate Blockchain Transfer</span>
@@ -507,7 +513,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
               {needsCollectionRecord && (
                 <button
                   onClick={() => setShowRecordModal(true)}
-                  className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-full font-medium text-sm transition-colors shadow-card flex items-center gap-2"
+                  className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-md font-medium text-sm transition-colors shadow-card flex items-center gap-2"
                 >
                   <Tag className="w-4 h-4" />
                   <span>Add Physical Collection Record</span>
@@ -517,7 +523,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
               {needsLabRecord && (
                 <button
                   onClick={() => setShowRecordModal(true)}
-                  className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium text-sm transition-colors shadow-card flex items-center gap-2"
+                  className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md font-medium text-sm transition-colors shadow-card flex items-center gap-2"
                 >
                   <Beaker className="w-4 h-4" />
                   <span>Run Quality Assay (Add CoA)</span>
@@ -528,7 +534,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
         </div>
 
         {/* Right Photo */}
-        <div className="relative h-64 lg:h-full min-h-[300px] rounded-2xl overflow-hidden border border-botani-border shadow-card bg-botani-bg">
+        <div className="relative h-64 lg:h-full min-h-[300px] rounded-lg overflow-hidden border border-botani-border shadow-card bg-botani-bg">
           <img
             src={batch.imageUrl}
             alt={batch.herbName}
@@ -549,7 +555,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Origin Data */}
-        <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+        <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
           <h2 className="font-serif text-2xl font-bold text-botani-text flex items-center gap-2 border-b border-botani-border pb-4">
             <Leaf className="w-5 h-5 text-botani-green" />
             <span>Origin Information</span>
@@ -585,7 +591,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
         </div>
 
         {/* Custody Timeline */}
-        <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+        <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
           <h2 className="font-serif text-2xl font-bold text-botani-text flex items-center gap-2 border-b border-botani-border pb-4">
             <Clock className="w-5 h-5 text-botani-green" />
             <span>Custody & Processing Timeline</span>
@@ -595,7 +601,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
             <div className="absolute left-[11px] top-4 bottom-4 w-0.5 bg-botani-border"></div>
 
             <div className="relative z-10">
-              <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-teal-100 border border-teal-500 text-teal-600 flex items-center justify-center">
+              <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-md bg-teal-100 border border-teal-500 text-teal-600 flex items-center justify-center">
                 <div className="w-2 h-2 rounded-full bg-teal-500"></div>
               </div>
               <div className="text-sm font-semibold text-botani-text">Batch Origin Created</div>
@@ -609,7 +615,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
             {(batch.transfers || []).map((trf, idx) => (
               <div key={idx} className="relative z-10">
-                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-botani-border flex items-center justify-center">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-md bg-white border border-botani-border flex items-center justify-center">
                   <CheckCircle2 className={`w-3.5 h-3.5 ${trf.status === 'ACCEPTED' ? 'text-teal-500' : 'text-amber-500'}`} />
                 </div>
                 <div className="text-sm font-semibold text-botani-text">Transfer to {trf.toRole}</div>
@@ -635,7 +641,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
             {batch.collectionRecord && (
               <div className="relative z-10">
-                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-amber-500 flex items-center justify-center">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-md bg-white border border-amber-500 flex items-center justify-center">
                   <Tag className="w-3 h-3 text-amber-600" />
                 </div>
                 <div className="text-sm font-semibold text-botani-text">Physical Collection Record Added</div>
@@ -645,7 +651,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
             {batch.labRecord && (
               <div className="relative z-10">
-                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-indigo-500 flex items-center justify-center">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-md bg-white border border-indigo-500 flex items-center justify-center">
                   <Beaker className="w-3 h-3 text-indigo-600" />
                 </div>
                 <div className="text-sm font-semibold text-botani-text">Laboratory CoA Issued</div>
@@ -655,7 +661,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
             {batch.qaInspection && (
               <div className="relative z-10">
-                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-blue-500 flex items-center justify-center">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-md bg-white border border-blue-500 flex items-center justify-center">
                   <ShieldCheck className="w-3 h-3 text-blue-600" />
                 </div>
                 <div className="text-sm font-semibold text-botani-text">Raw-Material QA Inspection</div>
@@ -672,7 +678,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
 
             {batch.consumedByMfgBatches && batch.consumedByMfgBatches.length > 0 && (
               <div className="relative z-10">
-                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-full bg-white border border-emerald-500 flex items-center justify-center">
+                <div className="absolute -left-[29px] top-1 w-5 h-5 rounded-md bg-white border border-emerald-500 flex items-center justify-center">
                   <Factory className="w-3 h-3 text-emerald-600" />
                 </div>
                 <div className="text-sm font-semibold text-botani-text">Consumed in Manufacturing</div>
@@ -688,11 +694,11 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
       {/* Modals */}
       {showTransferModal && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 z-[200] animate-fadeIn">
-          <div className="bg-botani-surface max-w-lg w-full rounded-2xl sm:rounded-3xl border border-botani-border p-5 sm:p-8 shadow-elevated space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
+          <div className="bg-botani-surface max-w-lg w-full rounded-lg sm:rounded-lg border border-botani-border p-5 sm:p-8 shadow-elevated space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Initiate Custody Transfer</h3>
-                <span className="px-2.5 py-1 rounded-full bg-botani-green/10 text-botani-green border border-botani-green/20 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-botani-green/10 text-botani-green border border-botani-green/20 text-xs font-semibold">
                   Ethereum Sepolia
                 </span>
               </div>
@@ -798,7 +804,7 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
               </div>
               
               {recipientUser && (
-                <div className="p-4 bg-botani-green/5 border border-botani-green/20 rounded-2xl space-y-2">
+                <div className="p-4 bg-botani-green/5 border border-botani-green/20 rounded-lg space-y-2">
                   <div className="text-xs font-bold uppercase tracking-wider text-botani-green flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Verified Stakeholder Profile</span>
@@ -824,14 +830,14 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                     setRecipientEmail('');
                     setSelectedStakeholderId('');
                   }}
-                  className="flex-1 py-3 rounded-full border border-botani-border text-botani-text font-medium text-xs hover:bg-botani-bg transition-colors"
+                  className="flex-1 py-3 rounded-md border border-botani-border text-botani-text font-medium text-xs hover:bg-botani-bg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={transferring || !recipientUser}
-                  className="flex-1 py-3 rounded-full bg-botani-text hover:bg-botani-green-dark text-white font-medium text-xs flex justify-center items-center gap-2 shadow-card transition-all disabled:opacity-50"
+                  className="flex-1 py-3 rounded-md bg-botani-text hover:bg-botani-green-dark text-white font-medium text-xs flex justify-center items-center gap-2 shadow-card transition-all disabled:opacity-50"
                 >
                   {transferring ? <Clock className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
                   <span>Sign Transfer with MetaMask</span>
@@ -842,9 +848,28 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
         </div>
       )}
 
-      {showRecordModal && (
+      {/* Collection Center Real-Data Intake Modal */}
+      {['Collection Center'].includes(user?.role || '') && batch && (
+        <CollectionIntakeModal
+          isOpen={showRecordModal}
+          batch={batch}
+          user={user!}
+          onClose={() => setShowRecordModal(false)}
+          onSuccess={() => {
+            fetchDetail();
+          }}
+          onTxProgress={(title, status, show) => {
+            setTxModalTitle(title);
+            setTxStatus(status);
+            setShowTxModal(show);
+          }}
+        />
+      )}
+
+      {/* Laboratory Record Modal */}
+      {showRecordModal && !['Collection Center'].includes(user?.role || '') && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 z-[200] animate-fadeIn">
-          <div className="bg-botani-surface max-w-md w-full rounded-2xl sm:rounded-3xl border border-botani-border p-5 sm:p-8 shadow-elevated max-h-[90dvh] overflow-y-auto custom-scrollbar">
+          <div className="bg-botani-surface max-w-md w-full rounded-lg sm:rounded-lg border border-botani-border p-5 sm:p-8 shadow-elevated max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <h3 className="font-serif text-2xl font-bold text-botani-text mb-2">
               {user?.role === 'Collection Center' ? 'Add Collection Intake Record' : 'Issue Quality Assay & CoA'}
             </h3>
@@ -928,24 +953,93 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
               )}
 
               {user?.role === 'Laboratory' && (
-                <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-semibold text-botani-text mb-1">Withanolides (%)</label>
-                    <input
-                      type="number"
-                      step="0.01"
-                      required
-                      value={activeCompound}
-                      onChange={(e) => setActiveCompound(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm outline-none transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-botani-text mb-1">Assay Result</label>
-                    <select value={testResult} onChange={(e) => setTestResult(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm outline-none transition-all">
-                      <option value="APPROVED">Pass / Approved</option>
-                      <option value="REJECTED">Fail / Rejected</option>
+                    <label className="fg-label">Test Method / Assay Protocol</label>
+                    <select
+                      value={labTestName}
+                      onChange={(e) => setLabTestName(e.target.value)}
+                      className="fg-input px-3 py-2"
+                    >
+                      <option value="High Performance Liquid Chromatography (HPLC) Botanical Assay">HPLC Botanical Assay</option>
+                      <option value="HPTLC Fingerprint & Marker Quantification">HPTLC Fingerprint &amp; Marker Quantification</option>
+                      <option value="ICP-MS Heavy Metals & Trace Element Screening">ICP-MS Heavy Metals Screening</option>
+                      <option value="USP/API Pharmacopoeial Moisture & Ash Analysis">Pharmacopoeial Moisture &amp; Ash Analysis</option>
+                      <option value="Total Aerobic Microbial & Fungal Count (TAMC/TYMC)">Microbial &amp; Fungal Count (TAMC/TYMC)</option>
                     </select>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="fg-label">Withanolides (%)</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        required
+                        value={activeCompound}
+                        onChange={(e) => setActiveCompound(e.target.value)}
+                        className="fg-input px-3 py-2 font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="fg-label">Moisture (%)</label>
+                      <input
+                        type="number"
+                        step="0.1"
+                        required
+                        value={labMoisture}
+                        onChange={(e) => setLabMoisture(e.target.value)}
+                        className="fg-input px-3 py-2 font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="fg-label">Purity (%)</label>
+                      <input
+                        type="number"
+                        step="0.1"
+                        required
+                        value={labPurity}
+                        onChange={(e) => setLabPurity(e.target.value)}
+                        className="fg-input px-3 py-2 font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="fg-label">Heavy Metals</label>
+                      <select
+                        value={labHeavyMetals}
+                        onChange={(e) => setLabHeavyMetals(e.target.value as any)}
+                        className="fg-input px-3 py-2"
+                      >
+                        <option value="PASSED">Passed (Within Limits)</option>
+                        <option value="BELOW_DETECTION_LIMIT">Below Detection Limit</option>
+                        <option value="FAILED">Failed (Exceeds Limit)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="fg-label">Microbial</label>
+                      <select
+                        value={labMicrobial}
+                        onChange={(e) => setLabMicrobial(e.target.value as any)}
+                        className="fg-input px-3 py-2"
+                      >
+                        <option value="SAFE">Safe (Compliant)</option>
+                        <option value="FAILED">Failed (Contaminated)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="fg-label">Assay Result</label>
+                      <select
+                        value={testResult}
+                        onChange={(e) => setTestResult(e.target.value)}
+                        className="fg-input px-3 py-2"
+                      >
+                        <option value="APPROVED">Pass / Approved</option>
+                        <option value="REJECTED">Fail / Rejected</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
               )}
@@ -954,14 +1048,14 @@ export const BatchDetailsScreen: React.FC<BatchDetailsScreenProps> = ({ batchId,
                 <button
                   type="button"
                   onClick={() => setShowRecordModal(false)}
-                  className="flex-1 py-2.5 rounded-full border border-botani-border text-botani-text font-medium text-xs hover:bg-botani-bg"
+                  className="flex-1 py-2.5 rounded-md border border-botani-border text-botani-text font-medium text-xs hover:bg-botani-bg"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingRecord}
-                  className={`flex-1 py-2.5 rounded-full text-white font-medium text-xs flex justify-center items-center gap-1.5 shadow-card ${
+                  className={`flex-1 py-2.5 rounded-md text-white font-medium text-xs flex justify-center items-center gap-1.5 shadow-card ${
                     user?.role === 'Collection Center' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-indigo-600 hover:bg-indigo-700'
                   }`}
                 >

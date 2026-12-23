@@ -69,7 +69,20 @@ export type BatchStatus =
   | 'CONSUMED'
   | 'PARTIALLY_CONSUMED';
 
+export interface CollectionEvidenceFile {
+  id: string;
+  category: 'HERB_PHOTO' | 'WEIGHING_PHOTO' | 'PACKAGING_PHOTO' | 'WEIGHING_SLIP' | 'SUPPLIER_DOC';
+  fileName: string;
+  fileType: string;
+  fileSizeBytes: number;
+  downloadUrl: string;
+  storagePath: string;
+  uploadedAt: string;
+  uploadedBy: string;
+}
+
 export interface CollectionRecord {
+  // Core canonical fields (preserved for 100% SHA-256 & Sepolia compatibility)
   collectionQuantity: string;
   collectionDate: string;
   collectionLocation: string;
@@ -82,6 +95,75 @@ export interface CollectionRecord {
   txHash?: string;
   blockNumber?: number;
   recordedAt: string;
+
+  // Extended real-world Collection Intake fields (backward-compatible)
+  intakeId?: string;
+  herbDetails?: {
+    herbName: string;
+    botanicalName: string;
+    plantPart: 'Root' | 'Leaf' | 'Stem' | 'Flower' | 'Seed' | 'Bark' | 'Other';
+    varietyOrGrade?: string;
+    harvestDate: string;
+    sourceFarmId?: string;
+  };
+  supplierDetails?: {
+    supplierId: string;
+    supplierName: string;
+    supplierType: string;
+    contactNumber?: string;
+    farmAddress?: string;
+    farmLocation?: string;
+    verificationStatus?: string;
+  };
+  weighingDetails?: {
+    grossWeight: number;
+    tareWeight: number;
+    netQuantity: number;
+    unit: 'kg' | 'g' | 'quintal' | 'ton';
+    bagCount: number;
+    weighingMethod: string;
+    weighingSlipRef?: string;
+  };
+  centerDetails?: {
+    centerId: string;
+    centerName: string;
+    actualLocation: string;
+    gpsCoordinates?: {
+      latitude: number;
+      longitude: number;
+    };
+    receivedAt: string;
+    receivedById: string;
+    receivedByName: string;
+  };
+  inspectionDetails?: {
+    visualCondition: 'EXCELLENT' | 'GOOD' | 'FAIR' | 'POOR' | 'NOT_ASSESSED';
+    moistureCondition: string;
+    moistureMeasuredPercent?: number;
+    visibleContamination: 'NONE' | 'MINOR' | 'SEVERE' | 'NOT_ASSESSED';
+    foreignMatter: 'NONE' | 'TRACE' | 'EXCESSIVE' | 'NOT_ASSESSED';
+    pestOrFungalSigns: 'NONE' | 'SUSPECTED' | 'CONFIRMED' | 'NOT_ASSESSED';
+    odourAndAppearance: string;
+    inspectionRemarks?: string;
+  };
+  packagingDetails?: {
+    packagingType: string;
+    packagingMaterial: string;
+    packagingCondition: 'AIR_TIGHT' | 'MOISTURE_PROOF' | 'STANDARD_BAG' | 'REQUIRING_REPACK';
+    sealStatus: 'SEALED' | 'UNSEALED' | 'TAMPERED';
+    storageConditions: string;
+    storageLocationRef?: string;
+  };
+  evidenceFiles?: CollectionEvidenceFile[];
+  intakeDecision?: {
+    status: 'ACCEPTED' | 'REJECTED' | 'PENDING_INSPECTION';
+    acceptedQuantity: number;
+    rejectedQuantity: number;
+    rejectionReason?: string;
+    reviewedById: string;
+    reviewedByName: string;
+    reviewedAt: string;
+  };
 }
 
 export interface LabTestRecord {

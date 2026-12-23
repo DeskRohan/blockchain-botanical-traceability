@@ -1,18 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { UserRole } from '../types/index.js';
-import {
-  Leaf,
-  ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  Sprout,
-  Compass,
-  Building2,
-  FlaskConical,
-  Wallet,
-  Building,
-} from 'lucide-react';
+import { Leaf, ArrowRight, AlertCircle, Wallet, Building, ShieldCheck } from 'lucide-react';
 
 interface RegisterScreenProps {
   onNavigate: (screen: string) => void;
@@ -56,7 +45,6 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
       return;
     }
 
-    // Client-side email domain validation
     if (!email.trim().toLowerCase().endsWith('@farmsgo.in')) {
       setEmailFieldError('Email address must end with @farmsgo.in (e.g. yourname@farmsgo.in)');
       setEmailShake(true);
@@ -101,69 +89,67 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="min-h-[calc(100dvh-5rem)] flex items-center justify-center px-3.5 sm:px-6 py-6 sm:py-10">
-      <div className="w-full max-w-2xl">
-        {/* Header */}
-        <div className="text-center mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-medium uppercase tracking-widest mb-3">
+    <div className="min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 sm:px-6 py-10">
+      <div className="w-full max-w-2xl space-y-6">
+        <div className="text-center space-y-2">
+          <div className="fg-eyebrow mx-auto">
             <Leaf className="w-3.5 h-3.5" />
             <span>FarmsGo Stakeholder Onboarding</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-serif font-bold text-botani-text">Stakeholder Registration</h1>
-          <p className="text-botani-muted text-xs sm:text-sm mt-2 max-w-md mx-auto">
-            Register your entity to participate in dynamic decentralized Ashwagandha batch custody and cryptographic verification.
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#302D2B]">
+            Stakeholder Registration
+          </h1>
+          <p className="text-[#66635C] text-sm max-w-lg mx-auto">
+            Register your entity to participate in decentralized botanical batch custody and
+            cryptographic verification.
           </p>
         </div>
 
-        {/* Card Form */}
-        <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated">
+        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-botani-border shadow-card">
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 shrink-0" />
+            <div
+              role="alert"
+              className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2.5"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Name & Organization */}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Group 1: Identity */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                  Authorized Signatory Name *
-                </label>
+                <label className="fg-label">Authorized Signatory Name *</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Ramesh Patel / Dr. Shruti"
-                  className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
+                  className="fg-input px-3.5 py-2.5"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                  Organization / Facility Name (Optional)
-                </label>
+                <label className="fg-label">Organization / Facility (Optional)</label>
                 <div className="relative">
                   <input
                     type="text"
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
-                    placeholder="e.g. Patel Organic Farms / GreenLabs"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
+                    placeholder="e.g. Patel Organic Farms"
+                    className="fg-input pl-9 pr-3.5 py-2.5"
                   />
-                  <Building className="w-4 h-4 text-botani-muted absolute left-3.5 top-3.5" />
+                  <Building className="w-4 h-4 text-[#827F77] absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
             </div>
 
-            {/* Email & Phone */}
+            {/* Group 2: Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                  Official Email Address (@farmsgo.in) *
-                </label>
+                <label className="fg-label">Official Email (@farmsgo.in) *</label>
                 <input
                   type="email"
                   required
@@ -173,24 +159,20 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
                     if (emailFieldError) setEmailFieldError(null);
                   }}
                   placeholder="stakeholder@farmsgo.in"
-                  className={`w-full px-4 py-3 rounded-xl bg-botani-bg border text-botani-text text-sm transition-all outline-none ${
-                    emailFieldError
-                      ? 'border-red-500 ring-2 ring-red-200'
-                      : 'border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green'
+                  className={`fg-input px-3.5 py-2.5 ${
+                    emailFieldError ? 'border-red-500 ring-2 ring-red-100' : ''
                   } ${emailShake ? 'animate-shake' : ''}`}
                 />
                 {emailFieldError && (
-                  <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
-                    <AlertCircle className="w-3.5 h-3.5" />
+                  <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{emailFieldError}</span>
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                  Mobile Phone Number *
-                </label>
+                <label className="fg-label">Mobile Phone Number *</label>
                 <input
                   type="tel"
                   required
@@ -200,84 +182,75 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
                     if (phoneFieldError) setPhoneFieldError(null);
                   }}
                   placeholder="+91 98765 43210"
-                  className={`w-full px-4 py-3 rounded-xl bg-botani-bg border text-botani-text text-sm transition-all outline-none ${
-                    phoneFieldError
-                      ? 'border-red-500 ring-2 ring-red-200'
-                      : 'border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green'
+                  className={`fg-input px-3.5 py-2.5 ${
+                    phoneFieldError ? 'border-red-500 ring-2 ring-red-100' : ''
                   } ${phoneShake ? 'animate-shake' : ''}`}
                 />
                 {phoneFieldError && (
-                  <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
-                    <AlertCircle className="w-3.5 h-3.5" />
+                  <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{phoneFieldError}</span>
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Role Selection Dropdown */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-2">
-                Select Your Supply-Chain Role *
-              </label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value as UserRole)}
-                className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
-              >
-                <option value="Farmer">Farmer / Cultivator</option>
-                <option value="Wild Collector">Wild Collector</option>
-                <option value="Collection Center">Collection Center</option>
-                <option value="Laboratory">Testing Laboratory</option>
-                <option value="Manufacturer">Ayurvedic Medicine Manufacturer</option>
-                <option value="Quality Assurance Officer">Quality Assurance (QA) Officer</option>
-              </select>
-            </div>
+            {/* Group 3: Role & Wallet */}
+            <div className="pt-4 border-t border-botani-border grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="fg-label">Supply-Chain Role *</label>
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as UserRole)}
+                  className="fg-input px-3.5 py-2.5"
+                >
+                  <option value="Farmer">Farmer / Cultivator</option>
+                  <option value="Wild Collector">Wild Collector</option>
+                  <option value="Collection Center">Collection Center</option>
+                  <option value="Laboratory">Testing Laboratory</option>
+                  <option value="Manufacturer">Ayurvedic Medicine Manufacturer</option>
+                  <option value="Quality Assurance Officer">Quality Assurance (QA) Officer</option>
+                </select>
+              </div>
 
-            {/* Wallet Address */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                Ethereum Sepolia Wallet Address (Optional)
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  value={walletAddress}
-                  onChange={(e) => setWalletAddress(e.target.value)}
-                  placeholder="0x... (Auto-generated if empty)"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-xs font-mono transition-all outline-none"
-                />
-                <Wallet className="w-4 h-4 text-botani-muted absolute left-3.5 top-3.5" />
+              <div>
+                <label className="fg-label">Ethereum Sepolia Wallet (Optional)</label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={walletAddress}
+                    onChange={(e) => setWalletAddress(e.target.value)}
+                    placeholder="0x... (Auto-generated if empty)"
+                    className="fg-input pl-9 pr-3.5 py-2.5 font-mono text-xs"
+                  />
+                  <Wallet className="w-4 h-4 text-[#827F77] absolute left-3 top-1/2 -translate-y-1/2" />
+                </div>
               </div>
             </div>
 
-            {/* Password & Confirm Password */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Group 4: Security */}
+            <div className="pt-4 border-t border-botani-border grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                  Account Password *
-                </label>
+                <label className="fg-label">Account Password *</label>
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 6 characters"
-                  className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
+                  className="fg-input px-3.5 py-2.5"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-1.5">
-                  Confirm Password *
-                </label>
+                <label className="fg-label">Confirm Password *</label>
                 <input
                   type="password"
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
+                  className="fg-input px-3.5 py-2.5"
                 />
               </div>
             </div>
@@ -285,23 +258,31 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate }) =>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 px-6 rounded-full bg-botani-green hover:bg-botani-green-dark text-white font-medium text-sm shadow-card flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-4"
+              className="w-full py-3 px-6 rounded-xl bg-[#0053E2] hover:bg-[#003EB0] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 mt-2 touch-target"
             >
-              <span>{isSubmitting ? 'Registering with Firebase...' : `Complete ${role} Registration`}</span>
+              <span>
+                {isSubmitting ? 'Registering with Firebase...' : `Complete ${role} Registration`}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
         </div>
 
-        {/* Footer link to Login */}
-        <div className="text-center mt-6 text-sm text-botani-muted">
-          Already have a registered stakeholder account?{' '}
-          <button
-            onClick={() => onNavigate('login')}
-            className="font-medium text-botani-green hover:underline"
-          >
-            Sign In Here
-          </button>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#66635C] px-1">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0053E2]" />
+            <span>e-KYC required before batch issuance</span>
+          </span>
+          <span>
+            Already registered?{' '}
+            <button
+              type="button"
+              onClick={() => onNavigate('login')}
+              className="font-semibold text-[#0053E2] hover:underline"
+            >
+              Sign In Here
+            </button>
+          </span>
         </div>
       </div>
     </div>

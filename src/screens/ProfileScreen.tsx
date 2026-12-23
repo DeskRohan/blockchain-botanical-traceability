@@ -71,7 +71,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         <h2 className="text-2xl font-serif font-bold text-botani-text">Authentication Required</h2>
         <button
           onClick={() => onNavigate('login')}
-          className="px-6 py-2.5 rounded-full bg-botani-text text-white text-sm font-medium hover:bg-botani-green-dark transition-colors"
+          className="px-6 py-2.5 rounded-md bg-botani-text text-white text-sm font-medium hover:bg-botani-green-dark transition-colors"
         >
           Sign In
         </button>
@@ -170,16 +170,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           <span>Back to Dashboard</span>
         </button>
 
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-[10px] sm:text-xs font-semibold uppercase tracking-wider shrink-0">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-md bg-botani-green/10 border border-botani-green/20 text-botani-green text-[10px] sm:text-xs font-semibold uppercase tracking-wider shrink-0">
           <Leaf className="w-3.5 h-3.5" />
           <span>Profile & Web3</span>
         </div>
       </div>
 
       {/* User Information Header Card */}
-      <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-botani-surface p-5 sm:p-8 rounded-lg sm:rounded-lg border border-botani-border shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-botani-green/15 text-botani-green border border-botani-green/30 flex items-center justify-center font-serif text-2xl font-bold">
+          <div className="w-16 h-16 rounded-lg bg-botani-green/15 text-botani-green border border-botani-green/30 flex items-center justify-center font-serif text-2xl font-bold">
             {user.name.charAt(0)}
           </div>
           <div>
@@ -196,25 +196,25 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         {/* Live Verification Pill */}
         <div className="shrink-0 flex flex-col items-end gap-2">
           {status === 'APPROVED' && (
-            <div className="px-4 py-2 rounded-full bg-botani-green/15 border border-botani-green/30 text-botani-green text-xs font-bold flex items-center gap-2">
+            <div className="px-4 py-2 rounded-md bg-botani-green/15 border border-botani-green/30 text-botani-green text-xs font-bold flex items-center gap-2">
               <ShieldCheck className="w-4 h-4" />
               <span>VERIFIED STAKEHOLDER</span>
             </div>
           )}
           {status === 'UNDER_REVIEW' && (
-            <div className="px-4 py-2 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold flex items-center gap-2">
+            <div className="px-4 py-2 rounded-md bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold flex items-center gap-2">
               <Clock className="w-4 h-4 animate-spin" />
               <span>KYC UNDER REVIEW</span>
             </div>
           )}
           {status === 'REJECTED' && (
-            <div className="px-4 py-2 rounded-full bg-red-100 border border-red-300 text-red-700 text-xs font-bold flex items-center gap-2">
+            <div className="px-4 py-2 rounded-md bg-red-100 border border-red-300 text-red-700 text-xs font-bold flex items-center gap-2">
               <AlertTriangle className="w-4 h-4" />
               <span>KYC ACTION REQUIRED</span>
             </div>
           )}
           {status === 'NOT_SUBMITTED' && (
-            <div className="px-4 py-2 rounded-full bg-botani-bg border border-botani-border text-botani-muted text-xs font-bold flex items-center gap-2">
+            <div className="px-4 py-2 rounded-md bg-botani-bg border border-botani-border text-botani-muted text-xs font-bold flex items-center gap-2">
               <FileText className="w-4 h-4" />
               <span>KYC NOT SUBMITTED</span>
             </div>
@@ -223,7 +223,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       </div>
 
       {/* Web3 & Ethereum Sepolia Testnet Card */}
-      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+      <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
         <div className="border-b border-botani-border pb-4 flex items-center justify-between">
           <div>
             <h2 className="font-serif text-2xl font-bold text-botani-text flex items-center gap-2">
@@ -234,14 +234,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               Link your MetaMask browser extension for signing on-chain ownership transfers and cryptographic proofs.
             </p>
           </div>
-          <span className="px-3 py-1 rounded-full bg-botani-green/10 text-botani-green border border-botani-green/20 text-xs font-mono font-bold">
+          <span className="px-3 py-1 rounded-md bg-botani-green/10 text-botani-green border border-botani-green/20 text-xs font-mono font-bold">
             Sepolia Testnet (100% Free)
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Linked Wallet Info */}
-          <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+          <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-botani-muted">
                 Profile Public Wallet Address
@@ -277,7 +277,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           </div>
 
           {/* Smart Contract Info */}
-          <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+          <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-3">
             <div className="text-xs font-bold uppercase tracking-wider text-botani-muted">
               Deployed Smart Contract Address
             </div>
@@ -312,7 +312,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         </div>
 
         {/* Free Faucets Guide */}
-        <div className="p-5 rounded-2xl bg-botani-green/5 border border-botani-green/20 space-y-3">
+        <div className="p-5 rounded-lg bg-botani-green/5 border border-botani-green/20 space-y-3">
           <div className="flex items-center gap-2 text-sm font-bold text-botani-text">
             <Droplets className="w-4 h-4 text-botani-green" />
             <span>Need Free Sepolia Testnet ETH?</span>
@@ -343,7 +343,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       </div>
 
       {/* Verification Timeline Status Card */}
-      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+      <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
         <div className="border-b border-botani-border pb-4">
           <h2 className="font-serif text-2xl font-bold text-botani-text flex items-center gap-2">
             <span>e-KYC Verification Status</span>
@@ -361,7 +361,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         {/* Step Progress Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           
-          <div className={`p-4 rounded-2xl border text-left space-y-1 ${
+          <div className={`p-4 rounded-lg border text-left space-y-1 ${
             status !== 'NOT_SUBMITTED' ? 'bg-botani-green/10 border-botani-green text-botani-text' : 'bg-botani-bg border-botani-border text-botani-muted'
           }`}>
             <div className="text-xs font-bold uppercase tracking-wider text-botani-green">Step 1</div>
@@ -369,7 +369,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
             <div className="text-[11px] opacity-80">Govt ID & Kisan Card Uploaded</div>
           </div>
 
-          <div className={`p-4 rounded-2xl border text-left space-y-1 ${
+          <div className={`p-4 rounded-lg border text-left space-y-1 ${
             status === 'UNDER_REVIEW' || status === 'APPROVED' ? 'bg-botani-green/10 border-botani-green text-botani-text' : 'bg-botani-bg border-botani-border text-botani-muted'
           }`}>
             <div className="text-xs font-bold uppercase tracking-wider text-botani-green">Step 2</div>
@@ -377,7 +377,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
             <div className="text-[11px] opacity-80">Manual verification by Quality Admin</div>
           </div>
 
-          <div className={`p-4 rounded-2xl border text-left space-y-1 ${
+          <div className={`p-4 rounded-lg border text-left space-y-1 ${
             status === 'APPROVED' ? 'bg-botani-green text-white border-botani-green' : 'bg-botani-bg border-botani-border text-botani-muted'
           }`}>
             <div className="text-xs font-bold uppercase tracking-wider opacity-90">Step 3</div>
@@ -404,7 +404,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       </div>
 
       {/* e-KYC Document Submission Form */}
-      <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+      <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
         <div className="border-b border-botani-border pb-4">
           <h2 className="font-serif text-2xl font-bold text-botani-text">
             {status === 'APPROVED' ? 'Verified Credentials' : 'Submit e-KYC Identification'}
@@ -454,7 +454,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               </label>
               
               {status !== 'APPROVED' && status !== 'UNDER_REVIEW' ? (
-                <div className="relative border-2 border-dashed border-botani-border hover:border-botani-green p-4 rounded-2xl text-center bg-botani-bg transition-colors cursor-pointer group">
+                <div className="relative border-2 border-dashed border-botani-border hover:border-botani-green p-4 rounded-lg text-center bg-botani-bg transition-colors cursor-pointer group">
                   <input
                     type="file"
                     accept="image/*"
@@ -468,7 +468,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               ) : null}
 
               {idDocPreview && (
-                <div className="h-40 rounded-2xl overflow-hidden border border-botani-border bg-botani-bg">
+                <div className="h-40 rounded-lg overflow-hidden border border-botani-border bg-botani-bg">
                   <img src={idDocPreview} alt="ID Document Preview" className="w-full h-full object-cover" />
                 </div>
               )}
@@ -495,7 +495,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-8 py-3.5 rounded-full bg-botani-green hover:bg-botani-green-dark text-white font-medium text-sm shadow-elevated flex items-center gap-2 transition-all disabled:opacity-50"
+                className="px-8 py-3.5 rounded-md bg-botani-green hover:bg-botani-green-dark text-white font-medium text-sm shadow-elevated flex items-center gap-2 transition-all disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isSubmitting ? 'Submitting e-KYC...' : 'Submit e-KYC Documents'}</span>

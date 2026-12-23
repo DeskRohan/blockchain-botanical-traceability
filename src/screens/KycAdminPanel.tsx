@@ -170,7 +170,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
       {/* Top Officer Title Banner */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-botani-border">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-wider mb-2">
             <Award className="w-3.5 h-3.5" />
             <span>Official Identity & Permit Audit Dashboard</span>
           </div>
@@ -184,7 +184,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
 
         <button
           onClick={fetchKycUsers}
-          className="px-5 py-2.5 rounded-full bg-botani-surface border border-botani-border text-botani-text text-xs font-semibold hover:border-botani-green transition-all flex items-center gap-2 shadow-sm"
+          className="px-5 py-2.5 rounded-md bg-botani-surface border border-botani-border text-botani-text text-xs font-semibold hover:border-botani-green transition-all flex items-center gap-2 shadow-sm"
         >
           <RefreshCw className={`w-4 h-4 text-botani-green ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Database</span>
@@ -194,42 +194,42 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
       {/* Verification Metrics Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
-        <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card flex items-center justify-between">
+        <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card flex items-center justify-between">
           <div>
             <div className="text-xs uppercase tracking-wider text-botani-muted font-semibold">Pending Review</div>
             <div className="text-3xl font-serif font-bold text-amber-600 mt-1">{pendingCount}</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center">
             <Clock className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card flex items-center justify-between">
+        <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card flex items-center justify-between">
           <div>
             <div className="text-xs uppercase tracking-wider text-botani-muted font-semibold">Verified Collectors</div>
             <div className="text-3xl font-serif font-bold text-botani-green mt-1">{approvedCount}</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-botani-green/10 border border-botani-green/30 text-botani-green flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-botani-green/10 border border-botani-green/30 text-botani-green flex items-center justify-center">
             <ShieldCheck className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card flex items-center justify-between">
+        <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card flex items-center justify-between">
           <div>
             <div className="text-xs uppercase tracking-wider text-botani-muted font-semibold">Rejected / Revoked</div>
             <div className="text-3xl font-serif font-bold text-red-600 mt-1">{rejectedCount}</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-red-50 border border-red-200 text-red-600 flex items-center justify-center">
             <XCircle className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card flex items-center justify-between">
+        <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card flex items-center justify-between">
           <div>
             <div className="text-xs uppercase tracking-wider text-botani-muted font-semibold">Approval Rate</div>
             <div className="text-3xl font-serif font-bold text-botani-text mt-1">{approvalRate}%</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-botani-bg border border-botani-border text-botani-text flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-botani-bg border border-botani-border text-botani-text flex items-center justify-center">
             <Percent className="w-6 h-6" />
           </div>
         </div>
@@ -300,7 +300,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search name, email, Kisan ID..."
-            className="w-full pl-11 pr-4 py-2.5 rounded-full bg-botani-surface border border-botani-border focus:border-botani-green text-xs text-botani-text outline-none"
+            className="w-full pl-11 pr-4 py-2.5 rounded-md bg-botani-surface border border-botani-border focus:border-botani-green text-xs text-botani-text outline-none"
           />
         </div>
 
@@ -313,7 +313,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
           <p className="text-sm font-medium">Fetching e-KYC applications from Firestore database...</p>
         </div>
       ) : filteredUsers.length === 0 ? (
-        <div className="bg-botani-surface border border-dashed border-botani-border p-12 rounded-3xl text-center space-y-4">
+        <div className="bg-botani-surface border border-dashed border-botani-border p-12 rounded-lg text-center space-y-4">
           <UserCheck className="w-12 h-12 text-botani-muted mx-auto opacity-50" />
           <h3 className="text-xl font-serif font-bold text-botani-text">No Matching Applicant Records</h3>
           <p className="text-sm text-botani-muted max-w-md mx-auto">
@@ -331,13 +331,13 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
           {filteredUsers.map((u) => (
             <div
               key={u.userId}
-              className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+              className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
             >
               
               {/* Applicant Profile & Metadata */}
               <div className="space-y-4 max-w-xl">
                 <div className="flex items-center gap-3">
-                  <div className="w-14 h-14 rounded-2xl bg-botani-green/10 border border-botani-green/30 text-botani-green flex items-center justify-center font-bold font-serif text-xl">
+                  <div className="w-14 h-14 rounded-lg bg-botani-green/10 border border-botani-green/30 text-botani-green flex items-center justify-center font-bold font-serif text-xl">
                     {u.name.charAt(0)}
                   </div>
                   <div>
@@ -375,19 +375,19 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-botani-muted">Verification Status:</span>
                     {u.verificationStatus === 'APPROVED' && (
-                      <span className="px-3 py-1 rounded-full bg-botani-green/15 text-botani-green text-xs font-bold flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-md bg-botani-green/15 text-botani-green text-xs font-bold flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>VERIFIED COLLECTOR</span>
                       </span>
                     )}
                     {u.verificationStatus === 'UNDER_REVIEW' && (
-                      <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
                         <span>UNDER REVIEW</span>
                       </span>
                     )}
                     {u.verificationStatus === 'REJECTED' && (
-                      <span className="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-md bg-red-100 text-red-700 text-xs font-bold flex items-center gap-1">
                         <XCircle className="w-3.5 h-3.5" />
                         <span>REJECTED / REVOKED</span>
                       </span>
@@ -408,7 +408,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                 {u.idDocumentUrl ? (
                   <div
                     onClick={() => setSelectedDocUser(u)}
-                    className="relative w-44 h-32 rounded-2xl overflow-hidden border border-botani-border bg-botani-bg cursor-pointer group shrink-0"
+                    className="relative w-44 h-32 rounded-lg overflow-hidden border border-botani-border bg-botani-bg cursor-pointer group shrink-0"
                     title="Click to Inspect Document Image"
                   >
                     <img src={u.idDocumentUrl} alt="Govt ID" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -418,7 +418,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="w-44 h-32 rounded-2xl border border-dashed border-botani-border bg-botani-bg flex items-center justify-center text-xs text-botani-muted shrink-0">
+                  <div className="w-44 h-32 rounded-lg border border-dashed border-botani-border bg-botani-bg flex items-center justify-center text-xs text-botani-muted shrink-0">
                     No document photo
                   </div>
                 )}
@@ -437,7 +437,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                       <button
                         onClick={() => handleRevokeVerification(u.userId)}
                         disabled={processingId === u.userId}
-                        className="w-full py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-medium text-xs shadow-card flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
+                        className="w-full py-2.5 px-4 rounded-md bg-red-600 hover:bg-red-700 text-white font-medium text-xs shadow-card flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
                       >
                         <UserX className="w-4 h-4" />
                         <span>{processingId === u.userId ? 'Revoking...' : 'Revoke Verification'}</span>
@@ -448,7 +448,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                       <button
                         onClick={() => handleApprove(u.userId)}
                         disabled={processingId === u.userId}
-                        className="w-full py-3 px-4 rounded-full bg-botani-green hover:bg-botani-green-dark text-white font-medium text-xs shadow-card flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                        className="w-full py-3 px-4 rounded-md bg-botani-green hover:bg-botani-green-dark text-white font-medium text-xs shadow-card flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                       >
                         <CheckCircle2 className="w-4 h-4" />
                         <span>{processingId === u.userId ? 'Approving...' : 'Approve Verification'}</span>
@@ -466,7 +466,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                           <button
                             onClick={() => handleReject(u.userId)}
                             disabled={processingId === u.userId}
-                            className="w-full py-2 px-4 rounded-full border border-red-300 text-red-700 hover:bg-red-50 font-medium text-xs flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
+                            className="w-full py-2 px-4 rounded-md border border-red-300 text-red-700 hover:bg-red-50 font-medium text-xs flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
                           >
                             <XCircle className="w-4 h-4" />
                             <span>Reject Application</span>
@@ -487,11 +487,11 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
       {/* High-Resolution Document Inspection Modal */}
       {selectedDocUser && (
         <div className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 animate-fadeIn">
-          <div className="bg-botani-surface border border-botani-border rounded-3xl max-w-2xl w-full p-5 sm:p-8 space-y-5 sm:space-y-6 relative max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-elevated">
+          <div className="bg-botani-surface border border-botani-border rounded-lg max-w-2xl w-full p-5 sm:p-8 space-y-5 sm:space-y-6 relative max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-elevated">
             
             <button
               onClick={() => setSelectedDocUser(null)}
-              className="absolute top-6 right-6 p-2 rounded-full text-botani-muted hover:text-botani-text hover:bg-botani-bg transition-colors"
+              className="absolute top-6 right-6 p-2 rounded-md text-botani-muted hover:text-botani-text hover:bg-botani-bg transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -507,7 +507,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
             </div>
 
             {/* High-res Document View */}
-            <div className="max-h-[350px] overflow-hidden rounded-2xl border border-botani-border bg-black/5 flex items-center justify-center">
+            <div className="max-h-[350px] overflow-hidden rounded-lg border border-botani-border bg-black/5 flex items-center justify-center">
               {selectedDocUser.idDocumentUrl ? (
                 <img
                   src={selectedDocUser.idDocumentUrl}
@@ -534,7 +534,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 onClick={() => setSelectedDocUser(null)}
-                className="px-5 py-2.5 rounded-full border border-botani-border text-xs font-semibold text-botani-muted hover:text-botani-text"
+                className="px-5 py-2.5 rounded-md border border-botani-border text-xs font-semibold text-botani-muted hover:text-botani-text"
               >
                 Close Preview
               </button>
@@ -543,7 +543,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                 <button
                   onClick={() => handleApprove(selectedDocUser.userId)}
                   disabled={processingId === selectedDocUser.userId}
-                  className="px-6 py-2.5 rounded-full bg-botani-green text-white text-xs font-semibold shadow-card hover:bg-botani-green-dark transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-md bg-botani-green text-white text-xs font-semibold shadow-card hover:bg-botani-green-dark transition-all flex items-center gap-2"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Approve Applicant</span>
@@ -552,7 +552,7 @@ export const KycAdminPanel: React.FC<KycAdminPanelProps> = () => {
                 <button
                   onClick={() => handleRevokeVerification(selectedDocUser.userId)}
                   disabled={processingId === selectedDocUser.userId}
-                  className="px-6 py-2.5 rounded-full bg-red-600 text-white text-xs font-semibold shadow-card hover:bg-red-700 transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-md bg-red-600 text-white text-xs font-semibold shadow-card hover:bg-red-700 transition-all flex items-center gap-2"
                 >
                   <UserX className="w-4 h-4" />
                   <span>Revoke Access</span>

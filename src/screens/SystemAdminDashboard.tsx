@@ -299,9 +299,9 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
   return (
     <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Top Header Card */}
-      <div className="bg-botani-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-botani-surface p-5 sm:p-8 rounded-lg sm:rounded-lg border border-botani-border shadow-elevated flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 text-botani-green text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-botani-green/10 text-botani-green text-xs font-bold uppercase tracking-wider">
             <Globe className="w-3.5 h-3.5" />
             <span>Central Governance & Regulatory Oversight</span>
           </div>
@@ -317,7 +317,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           <button
             onClick={fetchData}
             title="Refresh All Records"
-            className="p-3 rounded-full bg-botani-bg border border-botani-border text-botani-muted hover:text-botani-green transition-colors"
+            className="p-3 rounded-md bg-botani-bg border border-botani-border text-botani-muted hover:text-botani-green transition-colors"
           >
             <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -340,7 +340,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key as any)}
-              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-md text-xs md:text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
                 isActive
                   ? 'bg-botani-text text-white shadow-md'
                   : 'bg-botani-surface text-botani-muted hover:text-botani-text hover:bg-botani-bg border border-botani-border'
@@ -356,11 +356,11 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
       {/* Main Content Area */}
       {loading ? (
         <div className="py-24 text-center text-botani-muted flex flex-col items-center justify-center">
-          <div className="w-10 h-10 rounded-full border-2 border-botani-green border-t-transparent animate-spin mb-4" />
+          <div className="w-10 h-10 rounded-md border-2 border-botani-green border-t-transparent animate-spin mb-4" />
           <p className="text-sm font-medium">Synchronizing with Firebase database & Ethereum Sepolia node...</p>
         </div>
       ) : error ? (
-        <div className="p-6 rounded-2xl bg-red-50 border border-red-200 text-red-700 flex items-center gap-3">
+        <div className="p-6 rounded-lg bg-red-50 border border-red-200 text-red-700 flex items-center gap-3">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <span className="text-sm">{error}</span>
         </div>
@@ -373,7 +373,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
             <div className="space-y-8">
               {/* Stat Cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-                <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-sm space-y-1">
+                <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-sm space-y-1">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-botani-muted flex items-center justify-between">
                     <span>Registered Users</span>
                     <Users className="w-4 h-4 text-botani-green" />
@@ -384,7 +384,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                   </div>
                 </div>
 
-                <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-sm space-y-1">
+                <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-sm space-y-1">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-botani-muted flex items-center justify-between">
                     <span>Harvested Raw Herbs</span>
                     <Box className="w-4 h-4 text-botani-green" />
@@ -395,7 +395,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                   </div>
                 </div>
 
-                <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-sm space-y-1">
+                <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-sm space-y-1">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-botani-muted flex items-center justify-between">
                     <span>Finished Formulations</span>
                     <Factory className="w-4 h-4 text-terracotta" />
@@ -406,7 +406,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                   </div>
                 </div>
 
-                <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-sm space-y-1">
+                <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-sm space-y-1">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-botani-muted flex items-center justify-between">
                     <span>Active QR Codes</span>
                     <QrCode className="w-4 h-4 text-botani-green" />
@@ -420,7 +420,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
 
               {/* Stakeholder Role Distribution & Anchoring Status */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-sm space-y-4">
+                <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-sm space-y-4">
                   <h3 className="font-serif text-lg font-bold text-botani-text flex items-center gap-2">
                     <Users className="w-4 h-4 text-botani-green" />
                     <span>Stakeholders by Supply Chain Role</span>
@@ -444,9 +444,9 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                             <span className="font-medium">{role}</span>
                             <span className="font-bold">{count} ({percent}%)</span>
                           </div>
-                          <div className="h-2 w-full bg-botani-bg rounded-full overflow-hidden">
+                          <div className="h-2 w-full bg-botani-bg rounded-md overflow-hidden">
                             <div
-                              className="h-full bg-botani-green rounded-full transition-all"
+                              className="h-full bg-botani-green rounded-md transition-all"
                               style={{ width: `${percent}%` }}
                             />
                           </div>
@@ -456,7 +456,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                   </div>
                 </div>
 
-                <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-3">
                     <h3 className="font-serif text-lg font-bold text-botani-text flex items-center gap-2">
                       <Zap className="w-4 h-4 text-botani-green" />
@@ -466,7 +466,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                       Cryptographic anchors registered on Ethereum Sepolia Testnet contract.
                     </p>
 
-                    <div className="p-4 bg-botani-bg rounded-2xl border border-botani-border space-y-2 text-xs">
+                    <div className="p-4 bg-botani-bg rounded-lg border border-botani-border space-y-2 text-xs">
                       <div className="flex justify-between">
                         <span className="text-botani-muted">Smart Contract:</span>
                         <a
@@ -506,7 +506,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           {/* TAB 2: USER & ROLE MANAGEMENT WITH LAST-ADMIN SAFEGUARD       */}
           {/* ============================================================== */}
           {activeTab === 'users' && (
-            <div className="bg-botani-surface rounded-3xl border border-botani-border shadow-card overflow-hidden space-y-4 p-6">
+            <div className="bg-botani-surface rounded-lg border border-botani-border shadow-card overflow-hidden space-y-4 p-6">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-serif font-bold text-botani-text">User & Role Management</h2>
@@ -573,11 +573,11 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                         </td>
                         <td className="px-6 py-4">
                           {u.isSuspended ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-500/10 text-red-700 text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-red-500/10 text-red-700 text-[10px] font-bold uppercase">
                               <Lock className="w-3 h-3" /> Suspended
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-800 text-[10px] font-bold uppercase">
                               <Check className="w-3 h-3" /> Active
                             </span>
                           )}
@@ -617,7 +617,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           {/* ============================================================== */}
           {activeTab === 'oversight' && (
             <div className="space-y-6">
-              <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card space-y-4">
+              <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card space-y-4">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div>
                     <h2 className="text-xl font-serif font-bold text-botani-text">Finished Product Oversight</h2>
@@ -650,7 +650,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                           </td>
                           <td className="px-6 py-4">
                             <span
-                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                              className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                                 fp.qualityStatus === 'APPROVED'
                                   ? 'bg-emerald-500/10 text-emerald-800 border border-emerald-500/20'
                                   : fp.qualityStatus === 'ON_HOLD'
@@ -708,7 +708,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
               </div>
 
               {/* Raw Botanical Batches Table */}
-              <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card space-y-4">
+              <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card space-y-4">
                 <div>
                   <h3 className="text-lg font-serif font-bold text-botani-text">Raw Botanical Batches</h3>
                   <p className="text-xs text-botani-muted mt-0.5">
@@ -741,7 +741,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                             {b.remainingQuantityKg ?? b.quantityKg ?? 0} kg
                           </td>
                           <td className="px-6 py-4">
-                            <span className="px-2.5 py-0.5 rounded-full bg-botani-bg border border-botani-border text-[10px] font-bold uppercase text-botani-text">
+                            <span className="px-2.5 py-0.5 rounded-md bg-botani-bg border border-botani-border text-[10px] font-bold uppercase text-botani-text">
                               {b.status.replace(/_/g, ' ')}
                             </span>
                           </td>
@@ -772,7 +772,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           {/* TAB 4: PUBLIC QR CODES & SERIALIZATION                         */}
           {/* ============================================================== */}
           {activeTab === 'verifications' && (
-            <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card space-y-4">
+            <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card space-y-4">
               <div>
                 <h2 className="text-xl font-serif font-bold text-botani-text">Public Verification Projections</h2>
                 <p className="text-xs text-botani-muted mt-0.5">
@@ -784,7 +784,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                 {publicVerifications.map((v) => (
                   <div
                     key={v.verificationCode}
-                    className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3 flex flex-col justify-between"
+                    className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between">
@@ -793,7 +793,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                           <h4 className="font-bold text-sm text-botani-text mt-0.5">{v.productName}</h4>
                         </div>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${
+                          className={`px-2 py-0.5 rounded-md text-[9px] font-bold uppercase ${
                             v.qualityStatus === 'APPROVED'
                               ? 'bg-emerald-500/10 text-emerald-800'
                               : 'bg-amber-500/15 text-amber-900'
@@ -836,7 +836,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           {/* TAB 5: APPEND-ONLY AUDIT LOG                                   */}
           {/* ============================================================== */}
           {activeTab === 'audit' && (
-            <div className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card space-y-4">
+            <div className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card space-y-4">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-serif font-bold text-botani-text">Administrative Audit History</h2>
@@ -881,7 +881,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                           {new Date(log.timestamp).toLocaleString()}
                         </td>
                         <td className="px-6 py-4">
-                          <span className="px-2.5 py-0.5 rounded-full bg-botani-bg border border-botani-border text-[10px] font-bold uppercase text-botani-text">
+                          <span className="px-2.5 py-0.5 rounded-md bg-botani-bg border border-botani-border text-[10px] font-bold uppercase text-botani-text">
                             {log.actionType.replace(/_/g, ' ')}
                           </span>
                         </td>
@@ -917,7 +917,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
           {/* TAB 6: BLOCKCHAIN MONITORING & RECONCILIATION                  */}
           {/* ============================================================== */}
           {activeTab === 'blockchain' && (
-            <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-6">
+            <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-botani-border pb-6">
                 <div>
                   <h2 className="text-xl font-serif font-bold text-botani-text">Blockchain Reconciliation Node</h2>
@@ -929,7 +929,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                 <button
                   onClick={handleReconcileBlockchain}
                   disabled={reconciling}
-                  className="px-6 py-2.5 rounded-full bg-botani-green hover:bg-botani-green-dark text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-md bg-botani-green hover:bg-botani-green-dark text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50"
                 >
                   {reconciling ? (
                     <>
@@ -946,14 +946,14 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
               </div>
 
               {reconcileResult && (
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+                <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{reconcileResult}</span>
                 </div>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-2">
+                <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-2">
                   <div className="text-[10px] uppercase font-bold text-botani-muted">Contract Address</div>
                   <a
                     href={getExplorerAddressUrl(getContractAddress())}
@@ -966,12 +966,12 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                   </a>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-2">
+                <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-2">
                   <div className="text-[10px] uppercase font-bold text-botani-muted">Network Configuration</div>
                   <div className="text-xs font-bold text-botani-text">Ethereum Sepolia (Chain ID 11155111)</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-2">
+                <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-2">
                   <div className="text-[10px] uppercase font-bold text-botani-muted">Anchored Cryptographic Hashes</div>
                   <div className="text-xs font-bold text-botani-text">{batches.reduce((sum, b) => sum + (b.recordHashes?.length || 0), 0)} Total Hashes</div>
                 </div>
@@ -986,10 +986,10 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
       {/* ============================================================== */}
       {selectedUserForEdit && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-botani-surface border border-botani-border rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl relative space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
+          <div className="bg-botani-surface border border-botani-border rounded-lg max-w-lg w-full p-5 sm:p-8 shadow-2xl relative space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <button
               onClick={() => setSelectedUserForEdit(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-botani-bg text-botani-muted"
+              className="absolute top-5 right-5 p-2 rounded-md hover:bg-botani-bg text-botani-muted"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1087,16 +1087,16 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
       {/* ============================================================== */}
       {holdModalTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-botani-surface border border-botani-border rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl relative space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
+          <div className="bg-botani-surface border border-botani-border rounded-lg max-w-lg w-full p-5 sm:p-8 shadow-2xl relative space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <button
               onClick={() => setHoldModalTarget(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-botani-bg text-botani-muted"
+              className="absolute top-5 right-5 p-2 rounded-md hover:bg-botani-bg text-botani-muted"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-900 border border-amber-300 text-xs font-bold uppercase mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-500/10 text-amber-900 border border-amber-300 text-xs font-bold uppercase mb-2">
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
                 <span>Regulatory Action Workflow</span>
               </div>
@@ -1175,10 +1175,10 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
       {/* ============================================================== */}
       {correctionTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-botani-surface border border-botani-border rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl relative space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
+          <div className="bg-botani-surface border border-botani-border rounded-lg max-w-lg w-full p-5 sm:p-8 shadow-2xl relative space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
             <button
               onClick={() => setCorrectionTarget(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-botani-bg text-botani-muted"
+              className="absolute top-5 right-5 p-2 rounded-md hover:bg-botani-bg text-botani-muted"
             >
               <X className="w-5 h-5" />
             </button>

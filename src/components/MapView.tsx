@@ -58,7 +58,7 @@ export const MapView: React.FC<MapViewProps> = ({
   const position: [number, number] = [latitude, longitude];
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden border border-botani-border shadow-sm">
+    <div className="relative w-full rounded-xl overflow-hidden border border-botani-border shadow-card">
       <MapContainer
         center={position}
         zoom={13}
@@ -89,7 +89,7 @@ export const MapView: React.FC<MapViewProps> = ({
       </MapContainer>
 
       {interactive && (
-        <div className="absolute top-3 right-3 z-[400] bg-botani-surface/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-botani-border text-xs text-botani-muted shadow-sm">
+        <div className="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-md border border-botani-border text-[11px] font-medium text-[#302D2B] shadow-card">
           Click map to adjust GPS pin
         </div>
       )}

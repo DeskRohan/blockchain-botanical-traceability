@@ -185,7 +185,7 @@ export const QrCodeScannerModal: React.FC<QrCodeScannerModalProps> = ({
       QRCode.toDataURL(url, {
         width: 180,
         margin: 1,
-        color: { dark: '#1e3a1e', light: '#ffffff' },
+        color: { dark: '#302D2B', light: '#ffffff' },
       })
         .then((dataUrl) => {
           setSampleQrs((prev) => ({ ...prev, [prod.code]: dataUrl }));
@@ -394,7 +394,7 @@ export const QrCodeScannerModal: React.FC<QrCodeScannerModalProps> = ({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-botani-bg text-botani-muted hover:text-botani-text hover:bg-botani-border transition-colors z-20"
+          className="absolute top-5 right-5 p-2 rounded-md bg-botani-bg text-botani-muted hover:text-botani-text hover:bg-botani-border transition-colors z-20"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -494,38 +494,38 @@ export const QrCodeScannerModal: React.FC<QrCodeScannerModalProps> = ({
 
                 {/* Viewfinder Target Framing Overlay */}
                 <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
-                  <div className="relative w-56 h-56 md:w-64 md:h-64 border-2 border-emerald-500/40 rounded-3xl">
+                  <div className="relative w-56 h-56 md:w-64 md:h-64 border-2 border-[#0053E2]/60 rounded-2xl">
                     {/* Viewfinder Corners */}
-                    <div className="absolute -top-1 -left-1 w-6 h-6 border-t-4 border-l-4 border-emerald-400 rounded-tl-xl" />
-                    <div className="absolute -top-1 -right-1 w-6 h-6 border-t-4 border-r-4 border-emerald-400 rounded-tr-xl" />
-                    <div className="absolute -bottom-1 -left-1 w-6 h-6 border-b-4 border-l-4 border-emerald-400 rounded-bl-xl" />
-                    <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-emerald-400 rounded-br-xl" />
+                    <div className="absolute -top-1 -left-1 w-6 h-6 border-t-4 border-l-4 border-[#FFC220] rounded-tl-lg" />
+                    <div className="absolute -top-1 -right-1 w-6 h-6 border-t-4 border-r-4 border-[#FFC220] rounded-tr-lg" />
+                    <div className="absolute -bottom-1 -left-1 w-6 h-6 border-b-4 border-l-4 border-[#FFC220] rounded-bl-lg" />
+                    <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-[#FFC220] rounded-br-lg" />
 
                     {/* Animated Scanning Laser Line */}
-                    <div className="absolute inset-x-2 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#34d399] animate-bounce" />
+                    <div className="absolute inset-x-2 h-0.5 bg-gradient-to-r from-transparent via-[#FFC220] to-transparent shadow-[0_0_10px_#FFC220] animate-bounce" />
 
                     {/* Center Aim Crosshair */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-30">
-                      <div className="w-6 h-6 border border-white/60 rounded-full" />
+                      <div className="w-6 h-6 border border-white/60 rounded-md" />
                     </div>
                   </div>
 
-                  <p className="mt-4 px-3 py-1 rounded-full bg-black/60 text-white/90 text-[11px] font-medium backdrop-blur-sm border border-white/10">
+                  <p className="mt-4 px-3 py-1 rounded-md bg-black/60 text-white/90 text-[11px] font-medium backdrop-blur-sm border border-white/10">
                     Align QR code within the framing box
                   </p>
                 </div>
 
                 {/* Detected Success Overlay */}
                 {detectedCode && (
-                  <div className="absolute inset-0 bg-emerald-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-fadeIn z-10">
-                    <div className="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center mb-3 shadow-lg">
-                      <CheckCircle2 className="w-10 h-10" />
+                  <div className="absolute inset-0 bg-[#302D2B]/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-fadeIn z-10">
+                    <div className="w-16 h-16 rounded-2xl bg-[#0053E2] text-white flex items-center justify-center mb-3 shadow-lg">
+                      <CheckCircle2 className="w-9 h-9" />
                     </div>
                     <div className="text-white text-base font-bold">QR Code Verified!</div>
-                    <div className="font-mono text-emerald-200 text-sm mt-1 bg-emerald-900/60 px-3 py-1 rounded-lg border border-emerald-500/30">
+                    <div className="font-mono text-[#FFC220] text-sm mt-1 bg-white/10 px-3 py-1 rounded-lg border border-white/20">
                       {detectedCode}
                     </div>
-                    <div className="text-emerald-300/80 text-xs mt-2">Loading traceability proof...</div>
+                    <div className="text-white/75 text-xs mt-2">Loading traceability proof...</div>
                   </div>
                 )}
 
@@ -534,7 +534,7 @@ export const QrCodeScannerModal: React.FC<QrCodeScannerModalProps> = ({
                   <button
                     onClick={toggleCameraFacing}
                     title="Flip Camera (Front / Rear)"
-                    className="p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all shadow-md"
+                    className="p-2.5 rounded-md bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all shadow-md"
                   >
                     <SwitchCamera className="w-4 h-4" />
                   </button>
@@ -665,7 +665,7 @@ export const QrCodeScannerModal: React.FC<QrCodeScannerModalProps> = ({
                         <h4 className="font-serif font-bold text-xs text-botani-text truncate" title={prod.name}>
                           {prod.name}
                         </h4>
-                        <div className="text-[11px] text-[#4A5D4E] italic truncate">
+                        <div className="text-[11px] text-[#66635C] italic truncate">
                           {prod.herb}
                         </div>
                         <div className="text-[10px] text-botani-muted font-mono truncate">

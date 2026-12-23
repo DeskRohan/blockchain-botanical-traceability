@@ -411,11 +411,11 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
       />
 
       {/* Hero Welcome Card */}
-      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-br from-botani-green/10 via-transparent to-transparent pointer-events-none rounded-full blur-3xl"></div>
+      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-lg sm:rounded-lg border border-botani-border shadow-elevated flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-br from-botani-green/10 via-transparent to-transparent pointer-events-none rounded-md blur-3xl"></div>
 
         <div className="space-y-3 max-w-2xl relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-xs font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-xs font-semibold uppercase tracking-wider">
             <Factory className="w-3.5 h-3.5 text-emerald-600" />
             <span>Ayurvedic Manufacturing & Quality Operations Unit</span>
           </div>
@@ -443,7 +443,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               setShowCreateMfgModal(true);
             }}
             disabled={eligibleRawMaterials.length === 0}
-            className="w-full sm:w-auto px-4 sm:px-5 py-3 rounded-full bg-botani-green hover:bg-botani-green-dark text-white font-medium text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed touch-target"
+            className="w-full sm:w-auto px-4 sm:px-5 py-3 rounded-md bg-botani-green hover:bg-botani-green-dark text-white font-medium text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed touch-target"
           >
             <Plus className="w-4 h-4 shrink-0" />
             <span>Register Manufacturing Batch</span>
@@ -452,7 +452,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <button
             onClick={fetchData}
             title="Refresh Data"
-            className="p-3 rounded-full bg-botani-bg border border-botani-border text-botani-muted hover:text-botani-green transition-colors self-center touch-target"
+            className="p-3 rounded-md bg-botani-bg border border-botani-border text-botani-muted hover:text-botani-green transition-colors self-center touch-target"
           >
             <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -461,7 +461,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
 
       {/* KPI Stat Cards (PRD Section 7) */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Eligible Raw</span>
             <Boxes className="w-4 h-4 text-botani-green" />
@@ -470,7 +470,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <div className="text-[11px] text-botani-green font-medium mt-1">Available for use</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Incoming</span>
             <Inbox className="w-4 h-4 text-terracotta" />
@@ -479,7 +479,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <div className="text-[11px] text-terracotta font-medium mt-1">Pending accept</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Total Stock</span>
             <Scale className="w-4 h-4 text-gold" />
@@ -488,7 +488,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <div className="text-[11px] text-gold font-medium mt-1">Unconsumed weight</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Mfg Batches</span>
             <Factory className="w-4 h-4 text-forest" />
@@ -497,7 +497,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <div className="text-[11px] text-forest font-medium mt-1">In processing</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>QA Pending</span>
             <Clock className="w-4 h-4 text-stone" />
@@ -506,7 +506,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <div className="text-[11px] text-stone font-medium mt-1">Awaiting certificate</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Approved FP</span>
             <PackageCheck className="w-4 h-4 text-botani-green" />
@@ -558,18 +558,6 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
         </button>
 
         <button
-          onClick={() => setActiveTab('stages')}
-          className={`px-5 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-all flex items-center gap-2 ${
-            activeTab === 'stages'
-              ? 'border-botani-green text-botani-green'
-              : 'border-transparent text-botani-muted hover:text-botani-text'
-          }`}
-        >
-          <Layers className="w-4 h-4" />
-          <span>Processing Stages & Controls</span>
-        </button>
-
-        <button
           onClick={() => setActiveTab('finished-products')}
           className={`px-5 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-all flex items-center gap-2 ${
             activeTab === 'finished-products'
@@ -581,17 +569,6 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           <span>Finished Products ({finishedProducts.length})</span>
         </button>
 
-        <button
-          onClick={() => setActiveTab('genealogy')}
-          className={`px-5 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-all flex items-center gap-2 ${
-            activeTab === 'genealogy'
-              ? 'border-botani-green text-botani-green'
-              : 'border-transparent text-botani-muted hover:text-botani-text'
-          }`}
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>360° Traceability Tree</span>
-        </button>
       </div>
 
       {/* TAB 1: INVENTORY & ELIGIBLE RAW MATERIALS */}
@@ -610,7 +587,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                   setSelectedRawBatchId(eligibleRawMaterials[0].batchId);
                   setShowCreateMfgModal(true);
                 }}
-                className="px-4 py-2 rounded-full bg-botani-green text-white text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-botani-green-dark transition-all self-start"
+                className="px-4 py-2 rounded-md bg-botani-green text-white text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-botani-green-dark transition-all self-start"
               >
                 <Plus className="w-3.5 h-3.5" /> Use in Manufacturing Batch
               </button>
@@ -618,7 +595,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           </div>
 
           {eligibleRawMaterials.length === 0 ? (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-4">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-4">
               <Boxes className="w-12 h-12 mx-auto text-botani-muted opacity-40" />
               <div className="space-y-1">
                 <h3 className="font-serif text-lg font-bold text-botani-text">No Eligible Raw Materials Found</h3>
@@ -629,7 +606,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               {incomingTransfers.length > 0 && (
                 <button
                   onClick={() => setActiveTab('incoming')}
-                  className="px-4 py-2 rounded-full bg-botani-bg border border-botani-border text-xs font-semibold text-botani-green hover:bg-botani-green hover:text-white transition-all inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-md bg-botani-bg border border-botani-border text-xs font-semibold text-botani-green hover:bg-botani-green hover:text-white transition-all inline-flex items-center gap-1.5"
                 >
                   <span>View {incomingTransfers.length} Incoming Transfer(s)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -646,7 +623,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                 return (
                   <div
                     key={batch.batchId}
-                    className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card hover:border-botani-green/50 transition-all flex flex-col justify-between space-y-5"
+                    className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card hover:border-botani-green/50 transition-all flex flex-col justify-between space-y-5"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between">
@@ -655,20 +632,20 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                           <h3 className="text-lg font-serif font-bold text-botani-text">{batch.herbName}</h3>
                           <div className="text-xs font-serif italic text-botani-muted">{batch.species}</div>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
+                        <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
                           Ready for Mfg
                         </span>
                       </div>
 
                       {/* Remaining Quantity Bar */}
-                      <div className="space-y-1.5 p-3 rounded-2xl bg-botani-bg border border-botani-border">
+                      <div className="space-y-1.5 p-3 rounded-lg bg-botani-bg border border-botani-border">
                         <div className="flex justify-between text-xs">
                           <span className="text-botani-muted">Unconsumed Stock:</span>
                           <span className="font-bold text-botani-text">{remaining} kg / {total} kg</span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-botani-border overflow-hidden">
+                        <div className="w-full h-2 rounded-md bg-botani-border overflow-hidden">
                           <div
-                            className={`h-full rounded-full transition-all ${
+                            className={`h-full rounded-md transition-all ${
                               percentLeft > 40 ? 'bg-botani-green' : percentLeft > 15 ? 'bg-amber-500' : 'bg-red-500'
                             }`}
                             style={{ width: `${percentLeft}%` }}
@@ -730,7 +707,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           </div>
 
           {incomingTransfers.length === 0 ? (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
               <Inbox className="w-10 h-10 mx-auto text-botani-muted opacity-40" />
               <div className="font-serif text-lg font-bold text-botani-text">No Incoming Custody Transfers</div>
               <p className="text-xs text-botani-muted">When laboratories dispatch tested raw materials to you, they will appear here for signature.</p>
@@ -740,7 +717,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               {incomingTransfers.map((batch) => (
                 <div
                   key={batch.batchId}
-                  className="bg-botani-surface p-6 rounded-3xl border border-amber-500/30 shadow-card flex flex-col justify-between space-y-5 relative overflow-hidden"
+                  className="bg-botani-surface p-6 rounded-lg border border-amber-500/30 shadow-card flex flex-col justify-between space-y-5 relative overflow-hidden"
                 >
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>
 
@@ -751,12 +728,12 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                         <h3 className="text-lg font-serif font-bold text-botani-text">{batch.herbName}</h3>
                         <div className="text-xs text-botani-muted font-serif italic">{batch.species}</div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
                         Pending Accept
                       </span>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-botani-bg border border-botani-border space-y-1 text-xs">
+                    <div className="p-3 rounded-lg bg-botani-bg border border-botani-border space-y-1 text-xs">
                       <div className="text-botani-muted">From Sender:</div>
                       <div className="font-bold text-botani-text">{batch.currentOwnerName}</div>
                       <div className="text-[11px] text-botani-muted">{batch.currentOwnerRole} • {batch.currentOwnerOrg}</div>
@@ -771,7 +748,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                   <button
                     onClick={() => handleAcceptTransfer(batch)}
                     disabled={processingAcceptId === batch.batchId}
-                    className="w-full py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {processingAcceptId === batch.batchId ? (
                       <>
@@ -810,14 +787,14 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                 setShowCreateMfgModal(true);
               }}
               disabled={eligibleRawMaterials.length === 0}
-              className="px-4 py-2 rounded-full bg-botani-green text-white text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-botani-green-dark transition-all self-start disabled:opacity-50"
+              className="px-4 py-2 rounded-md bg-botani-green text-white text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-botani-green-dark transition-all self-start disabled:opacity-50"
             >
               <Plus className="w-3.5 h-3.5" /> Register New Batch
             </button>
           </div>
 
           {mfgBatches.length === 0 ? (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
               <Factory className="w-10 h-10 mx-auto text-botani-muted opacity-40" />
               <div className="font-serif text-lg font-bold text-botani-text">No Manufacturing Batches Created</div>
               <p className="text-xs text-botani-muted">Click "Register Manufacturing Batch" to convert verified raw herbs into Ayurvedic formulations.</p>
@@ -831,7 +808,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                     setSelectedMfgBatch(mfg);
                     setActiveTab('stages');
                   }}
-                  className={`bg-botani-surface p-6 rounded-3xl border shadow-card cursor-pointer transition-all flex flex-col justify-between space-y-4 ${
+                  className={`bg-botani-surface p-6 rounded-lg border shadow-card cursor-pointer transition-all flex flex-col justify-between space-y-4 ${
                     selectedMfgBatch?.manufacturingBatchId === mfg.manufacturingBatchId
                       ? 'border-botani-green ring-2 ring-botani-green/20'
                       : 'border-botani-border hover:border-botani-green/50'
@@ -844,7 +821,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                         <h3 className="text-lg font-serif font-bold text-botani-text">{mfg.productName}</h3>
                         <div className="text-xs text-botani-muted font-medium">{mfg.productCategory}</div>
                       </div>
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                         mfg.status === 'COMPLETED' ? 'bg-teal-500/10 text-teal-700 border border-teal-500/20' : 'bg-blue-500/10 text-blue-700 border border-blue-500/20'
                       }`}>
                         {mfg.status}
@@ -853,7 +830,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
 
                     <p className="text-xs text-botani-muted line-clamp-2">{mfg.description}</p>
 
-                    <div className="p-3 rounded-2xl bg-botani-bg border border-botani-border space-y-1.5 text-xs">
+                    <div className="p-3 rounded-lg bg-botani-bg border border-botani-border space-y-1.5 text-xs">
                       <div className="flex justify-between">
                         <span className="text-botani-muted">Target Batch Size:</span>
                         <strong className="text-botani-text">{mfg.targetBatchSize} {mfg.unit}</strong>
@@ -891,7 +868,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
       {activeTab === 'stages' && (
         <div className="space-y-6">
           {selectedMfgBatch ? (
-            <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-card space-y-8">
+            <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-card space-y-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-botani-border">
                 <div>
                   <div className="text-xs font-mono uppercase tracking-wider text-botani-muted">Active Production Batch</div>
@@ -908,7 +885,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowAddStepModal(true)}
-                    className="px-4 py-2.5 rounded-full bg-botani-green hover:bg-botani-green-dark text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-4 py-2.5 rounded-md bg-botani-green hover:bg-botani-green-dark text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm"
                   >
                     <Plus className="w-3.5 h-3.5" /> Log Next Stage
                   </button>
@@ -920,7 +897,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                       setFpCategory(selectedMfgBatch.productCategory);
                       setShowCreateFpModal(true);
                     }}
-                    className="px-4 py-2.5 rounded-full bg-botani-text hover:bg-botani-green text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm"
+                    className="px-4 py-2.5 rounded-md bg-botani-text hover:bg-botani-green text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm"
                   >
                     <PackageCheck className="w-3.5 h-3.5" /> Pack into Finished Product
                   </button>
@@ -938,8 +915,8 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                   <div className="absolute left-[11px] top-4 bottom-4 w-0.5 bg-botani-border"></div>
 
                   {(selectedMfgBatch.steps || []).map((step, idx) => (
-                    <div key={step.stepId || idx} className="relative z-10 bg-botani-bg p-5 rounded-2xl border border-botani-border space-y-3">
-                      <div className="absolute -left-[30px] top-5 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white text-white flex items-center justify-center text-[10px] font-bold">
+                    <div key={step.stepId || idx} className="relative z-10 bg-botani-bg p-5 rounded-lg border border-botani-border space-y-3">
+                      <div className="absolute -left-[30px] top-5 w-5 h-5 rounded-md bg-emerald-500 border-2 border-white text-white flex items-center justify-center text-[10px] font-bold">
                         {step.sequenceNumber || idx + 1}
                       </div>
 
@@ -950,7 +927,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                             Responsible: <strong className="text-botani-text">{step.responsibleUserName}</strong> • Equipment: {step.equipmentUsed}
                           </div>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 text-[10px] font-bold uppercase self-start">
+                        <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-800 text-[10px] font-bold uppercase self-start">
                           {step.status}
                         </span>
                       </div>
@@ -977,7 +954,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               </div>
             </div>
           ) : (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
               <Layers className="w-10 h-10 mx-auto text-botani-muted opacity-40" />
               <div className="font-serif text-lg font-bold text-botani-text">No Batch Selected</div>
               <p className="text-xs text-botani-muted">Select a manufacturing batch from the Manufacturing Batches tab to view and advance its production stages.</p>
@@ -1004,7 +981,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                   setFpCategory(mfgBatches[0].productCategory);
                   setShowCreateFpModal(true);
                 }}
-                className="px-4 py-2 rounded-full bg-botani-green text-white text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-botani-green-dark transition-all self-start"
+                className="px-4 py-2 rounded-md bg-botani-green text-white text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-botani-green-dark transition-all self-start"
               >
                 <Plus className="w-3.5 h-3.5" /> Pack New Product Batch
               </button>
@@ -1012,7 +989,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           </div>
 
           {finishedProducts.length === 0 ? (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
               <PackageCheck className="w-10 h-10 mx-auto text-botani-muted opacity-40" />
               <div className="font-serif text-lg font-bold text-botani-text">No Finished Product Batches Registered</div>
               <p className="text-xs text-botani-muted">After completing manufacturing processing, pack the formulation into a finished product batch.</p>
@@ -1022,7 +999,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               {finishedProducts.map((fp) => (
                 <div
                   key={fp.finishedProductBatchId}
-                  className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card flex flex-col justify-between space-y-4"
+                  className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between">
@@ -1031,7 +1008,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                         <h3 className="text-lg font-serif font-bold text-botani-text">{fp.productName}</h3>
                         <div className="text-xs text-botani-muted font-medium">{fp.productCategory} • SKU: {fp.sku}</div>
                       </div>
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                         fp.qualityStatus === 'APPROVED'
                           ? 'bg-emerald-500/10 text-emerald-800 border border-emerald-500/20'
                           : fp.qualityStatus === 'REJECTED'
@@ -1042,7 +1019,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-botani-bg border border-botani-border space-y-1.5 text-xs">
+                    <div className="p-3 rounded-lg bg-botani-bg border border-botani-border space-y-1.5 text-xs">
                       <div className="flex justify-between">
                         <span className="text-botani-muted">Production Quantity:</span>
                         <strong className="text-botani-text">{fp.productionQuantity} {fp.unit}</strong>
@@ -1058,7 +1035,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                     </div>
 
                     {fp.qaRecord ? (
-                      <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1">
+                      <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1">
                         <div className="font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                           <span>QA Certificate #{fp.qaRecord.certNumber}</span>
@@ -1068,7 +1045,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                         </div>
                       </div>
                     ) : (
-                      <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
+                      <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
                         <Clock className="w-4 h-4 text-amber-600 shrink-0" />
                         <span>Submitted for independent QA review. Distribution pending approval.</span>
                       </div>
@@ -1079,7 +1056,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                     <button
                       onClick={() => handleOpenQrModal(fp)}
                       disabled={qrLoadingId === fp.finishedProductBatchId}
-                      className="px-3 py-1.5 rounded-full bg-botani-green/10 hover:bg-botani-green/20 text-botani-green font-semibold flex items-center gap-1.5 transition-colors border border-botani-green/20"
+                      className="px-3 py-1.5 rounded-md bg-botani-green/10 hover:bg-botani-green/20 text-botani-green font-semibold flex items-center gap-1.5 transition-colors border border-botani-green/20"
                     >
                       <QrCode className="w-3.5 h-3.5" />
                       <span>{qrLoadingId === fp.finishedProductBatchId ? 'Generating...' : 'Packaging QR Label'}</span>
@@ -1131,12 +1108,12 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               value={genealogySearch}
               onChange={(e) => setGenealogySearch(e.target.value)}
               placeholder="Enter Batch ID (e.g. BTC-2026-..., MFG-2026-..., FP-2026-...)"
-              className="flex-1 px-4 py-3 rounded-2xl bg-botani-surface border border-botani-border focus:border-botani-green text-sm outline-none transition-all"
+              className="flex-1 px-4 py-3 rounded-lg bg-botani-surface border border-botani-border focus:border-botani-green text-sm outline-none transition-all"
             />
             <button
               type="submit"
               disabled={genealogyLoading}
-              className="px-6 py-3 rounded-2xl bg-botani-green hover:bg-botani-green-dark text-white font-medium text-xs transition-colors flex items-center gap-2"
+              className="px-6 py-3 rounded-lg bg-botani-green hover:bg-botani-green-dark text-white font-medium text-xs transition-colors flex items-center gap-2"
             >
               {genealogyLoading ? <Clock className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
               <span>Trace Provenance</span>
@@ -1144,17 +1121,17 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
           </form>
 
           {genealogyResult && (
-            <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-elevated space-y-8">
+            <div className="bg-botani-surface p-8 rounded-lg border border-botani-border shadow-elevated space-y-8">
               <div className="flex items-center justify-between pb-4 border-b border-botani-border">
                 <h3 className="font-serif text-xl font-bold text-botani-text">Complete Provenance Genealogy</h3>
-                <span className="px-3 py-1 rounded-full bg-botani-green/10 text-botani-green text-xs font-semibold">
+                <span className="px-3 py-1 rounded-md bg-botani-green/10 text-botani-green text-xs font-semibold">
                   Multi-Tier Parent-Child Linkage
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
                 {/* Stage 1: Agricultural Raw Material */}
-                <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+                <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-3">
                   <div className="text-xs font-mono uppercase text-emerald-800 font-bold">1. Botanical Raw Harvest</div>
                   {genealogyResult.rawMaterials.map((raw) => (
                     <div key={raw.batchId} className="space-y-1.5 text-xs">
@@ -1170,7 +1147,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                 </div>
 
                 {/* Stage 2: Manufacturing Batch */}
-                <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+                <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-3">
                   <div className="text-xs font-mono uppercase text-blue-700 font-bold">2. Manufacturing Processing</div>
                   {genealogyResult.manufacturingBatch ? (
                     <div className="space-y-1.5 text-xs">
@@ -1186,7 +1163,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
                 </div>
 
                 {/* Stage 3: Finished Products */}
-                <div className="p-5 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+                <div className="p-5 rounded-lg bg-botani-bg border border-botani-border space-y-3">
                   <div className="text-xs font-mono uppercase text-teal-700 font-bold">3. Packaged Finished Product</div>
                   {genealogyResult.finishedProducts.length > 0 ? (
                     genealogyResult.finishedProducts.map((fp) => (
@@ -1213,7 +1190,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
       {/* MODAL 1: REGISTER MANUFACTURING BATCH */}
       {showCreateMfgModal && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-xl w-full rounded-3xl border border-botani-border p-8 shadow-elevated space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="bg-botani-surface max-w-xl w-full rounded-lg border border-botani-border p-8 shadow-elevated space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Register Manufacturing Batch</h3>
@@ -1221,14 +1198,14 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               </div>
               <button
                 onClick={() => setShowCreateMfgModal(false)}
-                className="p-2 rounded-full hover:bg-botani-bg text-botani-muted"
+                className="p-2 rounded-md hover:bg-botani-bg text-botani-muted"
               >
                 ✕
               </button>
             </div>
 
             {createMfgError && (
-              <div className="p-3 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{createMfgError}</span>
               </div>
@@ -1281,7 +1258,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               </div>
 
               {/* Raw Material Selection & Consumption Validation (PRD Section 11) */}
-              <div className="p-4 rounded-2xl bg-botani-bg border border-botani-border space-y-3">
+              <div className="p-4 rounded-lg bg-botani-bg border border-botani-border space-y-3">
                 <div className="text-xs font-semibold uppercase tracking-wider text-botani-green flex items-center gap-1.5">
                   <Boxes className="w-3.5 h-3.5" />
                   <span>Select Input Raw Material to Consume *</span>
@@ -1383,7 +1360,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               <button
                 type="submit"
                 disabled={submittingMfg}
-                className="w-full py-3.5 rounded-2xl bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {submittingMfg ? <Clock className="w-4 h-4 animate-spin" /> : <Factory className="w-4 h-4" />}
                 <span>Register Batch & Record Consumption</span>
@@ -1396,13 +1373,13 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
       {/* MODAL 2: ADD MANUFACTURING STEP */}
       {showAddStepModal && selectedMfgBatch && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-lg w-full rounded-3xl border border-botani-border p-8 shadow-elevated space-y-5">
+          <div className="bg-botani-surface max-w-lg w-full rounded-lg border border-botani-border p-8 shadow-elevated space-y-5">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Record Processing Stage</h3>
                 <p className="text-xs text-botani-muted mt-0.5">Batch #{selectedMfgBatch.manufacturingBatchId}</p>
               </div>
-              <button onClick={() => setShowAddStepModal(false)} className="p-2 rounded-full hover:bg-botani-bg">✕</button>
+              <button onClick={() => setShowAddStepModal(false)} className="p-2 rounded-md hover:bg-botani-bg">✕</button>
             </div>
 
             <form onSubmit={handleAddStep} className="space-y-4">
@@ -1470,7 +1447,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               <button
                 type="submit"
                 disabled={submittingStep}
-                className="w-full py-3.5 rounded-2xl bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {submittingStep ? <Clock className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                 <span>Sign & Save Step Proof</span>
@@ -1483,13 +1460,13 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
       {/* MODAL 3: CREATE FINISHED PRODUCT */}
       {showCreateFpModal && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-lg w-full rounded-3xl border border-botani-border p-8 shadow-elevated space-y-5">
+          <div className="bg-botani-surface max-w-lg w-full rounded-lg border border-botani-border p-8 shadow-elevated space-y-5">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Create Finished Product Batch</h3>
                 <p className="text-xs text-botani-muted mt-0.5">Package manufactured batch for final QA release.</p>
               </div>
-              <button onClick={() => setShowCreateFpModal(false)} className="p-2 rounded-full hover:bg-botani-bg">✕</button>
+              <button onClick={() => setShowCreateFpModal(false)} className="p-2 rounded-md hover:bg-botani-bg">✕</button>
             </div>
 
             <form onSubmit={handleCreateFinishedProduct} className="space-y-4">
@@ -1571,7 +1548,7 @@ export const ManufacturerDashboard: React.FC<ManufacturerDashboardProps> = ({
               <button
                 type="submit"
                 disabled={submittingFp}
-                className="w-full py-3.5 rounded-2xl bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {submittingFp ? <Clock className="w-4 h-4 animate-spin" /> : <PackageCheck className="w-4 h-4" />}
                 <span>Create & Submit for QA Review</span>

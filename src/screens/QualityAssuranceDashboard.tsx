@@ -268,9 +268,9 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
       />
 
       {/* Hero Welcome Card */}
-      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
+      <div className="bg-botani-surface p-5 sm:p-8 md:p-10 rounded-lg sm:rounded-lg border border-botani-border shadow-elevated flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
         <div className="space-y-3 max-w-2xl relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 border border-botani-green/20 text-forest text-xs font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-botani-green/10 border border-botani-green/20 text-forest text-xs font-semibold uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5 text-botani-green" />
             <span>Independent Quality Assurance & Regulatory Compliance Portal</span>
           </div>
@@ -292,7 +292,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
         <button
           onClick={fetchData}
           title="Refresh Data"
-          className="p-3 rounded-full bg-ivory border border-parchment text-stone hover:text-forest transition-colors shrink-0 shadow-card touch-target"
+          className="p-3 rounded-md bg-ivory border border-parchment text-stone hover:text-forest transition-colors shrink-0 shadow-card touch-target"
         >
           <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -300,7 +300,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
 
       {/* Overview Stat Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Raw Inspections Pending</span>
             <Clock className="w-4 h-4 text-amber-600" />
@@ -309,7 +309,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
           <div className="text-[11px] text-amber-600 font-medium mt-1">Awaiting QA audit</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Raw Batches Approved</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -320,7 +320,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
           <div className="text-[11px] text-emerald-600 font-medium mt-1">Cleared for manufacture</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Products in QA Review</span>
             <PackageCheck className="w-4 h-4 text-purple-600" />
@@ -329,7 +329,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
           <div className="text-[11px] text-purple-600 font-medium mt-1">Pending release certificate</div>
         </div>
 
-        <div className="bg-botani-surface p-5 rounded-2xl border border-botani-border shadow-sm">
+        <div className="bg-botani-surface p-5 rounded-lg border border-botani-border shadow-sm">
           <div className="text-xs font-semibold uppercase tracking-wider text-botani-muted flex items-center justify-between">
             <span>Release Certificates Issued</span>
             <Award className="w-4 h-4 text-blue-600" />
@@ -406,7 +406,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
             {rawNeedingInspection.map((batch) => (
               <div
                 key={batch.batchId}
-                className="bg-botani-surface p-6 rounded-3xl border border-amber-500/30 shadow-card flex flex-col justify-between space-y-4 relative overflow-hidden"
+                className="bg-botani-surface p-6 rounded-lg border border-amber-500/30 shadow-card flex flex-col justify-between space-y-4 relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>
 
@@ -417,12 +417,12 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
                       <h3 className="text-lg font-serif font-bold text-botani-text">{batch.herbName}</h3>
                       <div className="text-xs text-botani-muted font-serif italic">{batch.species}</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
                       Needs QA Audit
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-botani-bg border border-botani-border space-y-1.5 text-xs">
+                  <div className="p-3 rounded-lg bg-botani-bg border border-botani-border space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-botani-muted">Available Weight:</span>
                       <strong className="text-botani-text">{batch.remainingQuantityKg ?? batch.quantityKg ?? 500} kg</strong>
@@ -459,7 +459,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
           </div>
 
           {rawNeedingInspection.length === 0 && (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
               <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-500 opacity-80" />
               <div className="font-serif text-lg font-bold text-botani-text">All Raw Materials Inspected</div>
               <p className="text-xs text-botani-muted">All active lab-tested raw materials have completed quality inspection.</p>
@@ -482,7 +482,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
             {mfgBatches.map((mfg) => (
               <div
                 key={mfg.manufacturingBatchId}
-                className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card space-y-4"
+                className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card space-y-4"
               >
                 <div className="flex items-start justify-between">
                   <div>
@@ -490,14 +490,14 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
                     <h3 className="text-lg font-serif font-bold text-botani-text">{mfg.productName}</h3>
                     <div className="text-xs text-botani-muted">{mfg.manufacturerOrg}</div>
                   </div>
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                     mfg.status === 'COMPLETED' ? 'bg-teal-500/10 text-teal-700' : 'bg-blue-500/10 text-blue-700'
                   }`}>
                     {mfg.status}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-botani-bg border border-botani-border space-y-1.5 text-xs">
+                <div className="p-3 rounded-lg bg-botani-bg border border-botani-border space-y-1.5 text-xs">
                   <div className="flex justify-between">
                     <span className="text-botani-muted">Batch Size:</span>
                     <strong className="text-botani-text">{mfg.targetBatchSize} {mfg.unit}</strong>
@@ -541,7 +541,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
             {fpNeedingReview.map((fp) => (
               <div
                 key={fp.finishedProductBatchId}
-                className="bg-botani-surface p-6 rounded-3xl border border-purple-500/30 shadow-card flex flex-col justify-between space-y-4 relative overflow-hidden"
+                className="bg-botani-surface p-6 rounded-lg border border-purple-500/30 shadow-card flex flex-col justify-between space-y-4 relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
 
@@ -552,12 +552,12 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
                       <h3 className="text-lg font-serif font-bold text-botani-text">{fp.productName}</h3>
                       <div className="text-xs text-botani-muted">{fp.productCategory} • SKU: {fp.sku}</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-800 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-800 text-[10px] font-bold uppercase tracking-wider">
                       Pending QA
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-botani-bg border border-botani-border space-y-1.5 text-xs">
+                  <div className="p-3 rounded-lg bg-botani-bg border border-botani-border space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-botani-muted">Production Qty:</span>
                       <strong className="text-botani-text">{fp.productionQuantity} {fp.unit}</strong>
@@ -575,7 +575,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
 
                 <button
                   onClick={() => setInspectingFp(fp)}
-                  className="w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2"
                 >
                   <Award className="w-4 h-4" />
                   <span>Review & Issue Release Certificate</span>
@@ -585,7 +585,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
           </div>
 
           {fpNeedingReview.length === 0 && (
-            <div className="p-12 rounded-3xl border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
+            <div className="p-12 rounded-lg border border-dashed border-botani-border text-center bg-botani-surface space-y-2">
               <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-500 opacity-80" />
               <div className="font-serif text-lg font-bold text-botani-text">No Finished Products Pending Review</div>
               <p className="text-xs text-botani-muted">All packaged batches have been audited and certified.</p>
@@ -608,7 +608,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
             {fpReviewed.map((fp) => (
               <div
                 key={fp.finishedProductBatchId}
-                className="bg-botani-surface p-6 rounded-3xl border border-botani-border shadow-card space-y-4"
+                className="bg-botani-surface p-6 rounded-lg border border-botani-border shadow-card space-y-4"
               >
                 <div className="flex items-start justify-between">
                   <div>
@@ -616,7 +616,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
                     <h3 className="text-lg font-serif font-bold text-botani-text mt-0.5">{fp.productName}</h3>
                     <div className="text-xs text-botani-muted">Batch #{fp.finishedProductBatchId}</div>
                   </div>
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                     fp.qualityStatus === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-800' : 'bg-red-500/10 text-red-800'
                   }`}>
                     {fp.qualityStatus}
@@ -624,7 +624,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
                 </div>
 
                 {fp.qaRecord && (
-                  <div className="p-4 rounded-2xl bg-botani-bg border border-botani-border space-y-2 text-xs">
+                  <div className="p-4 rounded-lg bg-botani-bg border border-botani-border space-y-2 text-xs">
                     <div className="flex justify-between">
                       <span className="text-botani-muted">Assay Potency:</span>
                       <strong className="text-botani-text">{fp.qaRecord.assayActiveCompoundPercent}% Withanolides</strong>
@@ -647,7 +647,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
                   <button
                     onClick={() => handleOpenQrModal(fp)}
                     disabled={qrLoadingId === fp.finishedProductBatchId}
-                    className="px-3 py-1.5 rounded-full bg-botani-green/10 hover:bg-botani-green/20 text-botani-green font-semibold flex items-center gap-1.5 transition-colors border border-botani-green/20 text-[11px]"
+                    className="px-3 py-1.5 rounded-md bg-botani-green/10 hover:bg-botani-green/20 text-botani-green font-semibold flex items-center gap-1.5 transition-colors border border-botani-green/20 text-[11px]"
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     <span>{qrLoadingId === fp.finishedProductBatchId ? 'Generating...' : 'Product QR Label'}</span>
@@ -679,13 +679,13 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
       {/* MODAL 1: RAW MATERIAL QA INSPECTION */}
       {inspectingRawBatch && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-lg w-full rounded-3xl border border-botani-border p-8 shadow-elevated space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="bg-botani-surface max-w-lg w-full rounded-lg border border-botani-border p-8 shadow-elevated space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Raw-Material QA Inspection</h3>
                 <p className="text-xs text-botani-muted mt-0.5">Batch #{inspectingRawBatch.batchId} ({inspectingRawBatch.herbName})</p>
               </div>
-              <button onClick={() => setInspectingRawBatch(null)} className="p-2 rounded-full hover:bg-botani-bg">✕</button>
+              <button onClick={() => setInspectingRawBatch(null)} className="p-2 rounded-md hover:bg-botani-bg">✕</button>
             </div>
 
             <form onSubmit={handleSubmitRawInspection} className="space-y-4">
@@ -800,7 +800,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
               <button
                 type="submit"
                 disabled={submittingRawInspection}
-                className="w-full py-3.5 rounded-2xl bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {submittingRawInspection ? <Clock className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
                 <span>Sign QA Inspection Record on Sepolia</span>
@@ -813,13 +813,13 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
       {/* MODAL 2: FINISHED PRODUCT RELEASE CERTIFICATE */}
       {inspectingFp && (
         <div className="fixed inset-0 bg-botani-text/60 backdrop-blur-sm flex items-center justify-center p-6 z-[200]">
-          <div className="bg-botani-surface max-w-lg w-full rounded-3xl border border-botani-border p-8 shadow-elevated space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="bg-botani-surface max-w-lg w-full rounded-lg border border-botani-border p-8 shadow-elevated space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-2xl font-bold text-botani-text">Finished-Product Release Audit</h3>
                 <p className="text-xs text-botani-muted mt-0.5">{inspectingFp.productName} (#{inspectingFp.finishedProductBatchId})</p>
               </div>
-              <button onClick={() => setInspectingFp(null)} className="p-2 rounded-full hover:bg-botani-bg">✕</button>
+              <button onClick={() => setInspectingFp(null)} className="p-2 rounded-md hover:bg-botani-bg">✕</button>
             </div>
 
             <form onSubmit={handleSubmitFpQa} className="space-y-4">
@@ -911,7 +911,7 @@ export const QualityAssuranceDashboard: React.FC<QualityAssuranceDashboardProps>
               <button
                 type="submit"
                 disabled={submittingFpQa}
-                className="w-full py-3.5 rounded-2xl bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg bg-botani-green hover:bg-botani-green-dark text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {submittingFpQa ? <Clock className="w-4 h-4 animate-spin" /> : <Award className="w-4 h-4" />}
                 <span>Issue Certificate & Anchor on Sepolia</span>

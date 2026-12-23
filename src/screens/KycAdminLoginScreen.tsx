@@ -20,12 +20,16 @@ export const KycAdminLoginScreen: React.FC<KycAdminLoginScreenProps> = ({ onLogi
     const cleanEmail = email.trim().toLowerCase();
 
     if (!cleanEmail.endsWith('@farmsgo.in')) {
-      setError('Access Restricted. Only official @farmsgo.in email accounts (e.g. kyc@farmsgo.in) are authorized for the KYC Admin Portal.');
+      setError(
+        'Access Restricted. Only official @farmsgo.in email accounts (e.g. kyc@farmsgo.in) are authorized for the KYC Admin Portal.'
+      );
       return;
     }
 
     if (cleanEmail !== 'kyc@farmsgo.in') {
-      setError('Access Denied. Only kyc@farmsgo.in is registered as the authorized KYC Verification Officer.');
+      setError(
+        'Access Denied. Only kyc@farmsgo.in is registered as the authorized KYC Verification Officer.'
+      );
       return;
     }
 
@@ -47,59 +51,55 @@ export const KycAdminLoginScreen: React.FC<KycAdminLoginScreenProps> = ({ onLogi
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md">
-        
-        {/* Header Badge */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-botani-green/10 border border-botani-green/20 text-botani-green text-xs font-semibold uppercase tracking-widest mb-3">
-            <Lock className="w-3.5 h-3.5" />
-            <span>FarmsGo Admin Portal • Restricted</span>
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 sm:px-6 py-12">
+      <div className="w-full max-w-md space-y-6">
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFC220]/25 border border-[#FFC220]/60 text-[#302D2B] text-[11px] font-semibold uppercase tracking-wider">
+            <Lock className="w-3 h-3" />
+            <span>Restricted • KYC Audit Portal</span>
           </div>
-          <h1 className="text-4xl font-serif font-bold text-botani-text">FarmsGo KYC Login</h1>
-          <p className="text-botani-muted text-sm mt-2">
-            Strictly restricted to official FarmsGo Quality Officers (@farmsgo.in) to evaluate farmer e-KYC submissions.
+          <h1 className="text-3xl font-serif font-bold text-[#302D2B]">FarmsGo KYC Login</h1>
+          <p className="text-[#66635C] text-sm">
+            Restricted to authorized FarmsGo Quality Officers (@farmsgo.in) evaluating e-KYC
+            submissions.
           </p>
         </div>
 
-        {/* Login Form Card */}
-        <div className="bg-botani-surface p-8 rounded-3xl border border-botani-border shadow-elevated">
-          
+        <div className="bg-white p-7 rounded-2xl border border-botani-border shadow-card">
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 shrink-0" />
+            <div
+              role="alert"
+              className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-2">
-                FarmsGo Officer Email (@farmsgo.in) *
-              </label>
+              <label className="fg-label">FarmsGo Officer Email (@farmsgo.in) *</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="kyc@farmsgo.in"
-                className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none font-mono"
+                className="fg-input px-3.5 py-2.5 font-mono text-xs"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-2">
-                Admin Password *
-              </label>
+              <label className="fg-label">Admin Password *</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="123456"
-                className="w-full px-4 py-3 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green text-sm text-botani-text outline-none"
+                className="fg-input px-3.5 py-2.5"
               />
-              <div className="text-[11px] text-botani-green font-mono mt-1.5 flex items-center gap-1">
+              <div className="text-[11px] text-[#0053E2] font-mono mt-1.5 flex items-center gap-1">
                 <KeyRound className="w-3 h-3" />
                 <span>Authorized Login: kyc@farmsgo.in / 123456</span>
               </div>
@@ -108,16 +108,16 @@ export const KycAdminLoginScreen: React.FC<KycAdminLoginScreenProps> = ({ onLogi
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 px-6 rounded-full bg-botani-green hover:bg-botani-green-dark text-white font-medium text-sm shadow-card flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-2"
+              className="w-full py-3 px-6 rounded-xl bg-[#0053E2] hover:bg-[#003EB0] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 mt-2 touch-target"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>{isSubmitting ? 'Verifying FarmsGo Credentials...' : 'Sign In to KYC Panel'}</span>
+              <span>
+                {isSubmitting ? 'Verifying FarmsGo Credentials...' : 'Sign In to KYC Panel'}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-
         </div>
-
       </div>
     </div>
   );

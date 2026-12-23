@@ -146,7 +146,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
         QRCode.toDataURL(vUrl, {
           width: 280,
           margin: 1.5,
-          color: { dark: '#1e3a1e', light: '#ffffff' },
+          color: { dark: '#302D2B', light: '#ffffff' },
         })
           .then((url) => setVerifiedQrUrl(url))
           .catch((err) => console.error('Failed to generate verification QR:', err));
@@ -211,7 +211,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
         QRCode.toDataURL(bUrl, {
           width: 280,
           margin: 1.5,
-          color: { dark: '#1e3a1e', light: '#ffffff' },
+          color: { dark: '#302D2B', light: '#ffffff' },
         })
           .then((url) => setVerifiedQrUrl(url))
           .catch(() => {});
@@ -430,14 +430,14 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
           <button
             onClick={() => onNavigate('landing')}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-forest hover:text-botani-green transition-colors mb-6 bg-soft-white/80 backdrop-blur-md px-4 py-2 rounded-full border border-parchment shadow-card"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-forest hover:text-botani-green transition-colors mb-6 bg-soft-white/80 backdrop-blur-md px-4 py-2 rounded-md border border-parchment shadow-card"
           >
             <ArrowLeft className="w-4 h-4 text-botani-green" />
             <span>Back to Gateway</span>
           </button>
 
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-botani-green/10 text-forest text-xs font-semibold uppercase tracking-wider mb-3 border border-botani-green/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-botani-green/10 text-forest text-xs font-semibold uppercase tracking-wider mb-3 border border-botani-green/20">
               <ShieldCheck className="w-3.5 h-3.5 text-botani-green" />
               <span>Consumer Verification Portal</span>
             </div>
@@ -450,29 +450,29 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
           </div>
 
           {/* Search & QR Scanner Box */}
-          <div className="bg-soft-white/95 backdrop-blur-xl p-3 md:p-3.5 rounded-3xl shadow-elevated max-w-3xl mx-auto border border-parchment space-y-3">
-            <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-center gap-2">
-              <div className="relative flex-grow w-full">
-                <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-botani-green" />
+          <div className="bg-white p-3.5 md:p-4 rounded-2xl shadow-elevated max-w-4xl mx-auto border border-botani-border space-y-3">
+            <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div className="relative flex-grow w-full min-w-0">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0053E2]" />
                 <input
                   type="text"
                   required
                   value={searchId}
                   onChange={(e) => setSearchId(e.target.value)}
                   placeholder="Enter Verification Code (e.g. VRF-2026-...) or Batch ID"
-                  className="w-full pl-12 pr-4 py-3 md:py-3.5 rounded-2xl bg-ivory/50 font-mono text-sm md:text-base outline-none text-forest focus:bg-soft-white transition-colors border border-transparent focus:border-botani-green/30"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FCFAF6] font-mono text-sm outline-none text-[#302D2B] focus:bg-white transition-colors border border-botani-border focus:border-[#0053E2]"
                 />
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                 {/* Dedicated QR Scanner Button */}
                 <button
                   type="button"
                   onClick={() => setIsScannerOpen(true)}
-                  className="flex-1 sm:flex-initial px-4 md:px-5 py-3 md:py-3.5 rounded-2xl bg-parchment/70 hover:bg-parchment text-forest border border-parchment-dark font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-all shadow-card shrink-0 touch-target"
+                  className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white hover:bg-[#F3F0E9] text-[#302D2B] border border-botani-border font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 touch-target"
                   title="Scan product QR with camera or upload image"
                 >
-                  <Camera className="w-4 h-4 text-terracotta" />
+                  <Camera className="w-4 h-4 text-[#0053E2] shrink-0" />
                   <span>Scan QR</span>
                 </button>
 
@@ -480,7 +480,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 sm:flex-initial px-6 md:px-7 py-3 md:py-3.5 rounded-2xl bg-forest hover:bg-forest-light text-soft-white font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50 shrink-0 shadow-card touch-target"
+                  className="flex-1 sm:flex-initial px-5 md:px-6 py-3 rounded-xl bg-[#0053E2] hover:bg-[#003EB0] text-white font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 touch-target"
                 >
                   {loading ? <Clock className="w-4 h-4 animate-spin" /> : <span>Verify Batch</span>}
                 </button>
@@ -488,12 +488,12 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
             </form>
 
             {/* Quick Demo QR Links & Triggers */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-1 px-2 text-xs border-t border-parchment">
-              <div className="flex items-center gap-1.5 text-stone text-[11px] font-medium">
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-2.5 px-1 text-xs border-t border-botani-border-subtle">
+              <div className="flex items-center gap-1.5 text-[#66635C] text-[11px] font-medium">
+                <Sparkles className="w-3.5 h-3.5 text-[#FFC220]" />
                 <span>Verified Specimen Lots:</span>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
                 {SAMPLE_QR_PRODUCTS.map((prod) => (
                   <button
                     key={prod.code}
@@ -502,7 +502,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
                       setSearchId(prod.code);
                       executeSearch(prod.code);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-parchment/50 hover:bg-parchment text-forest text-[11px] font-medium transition-colors border border-parchment hover:border-botani-green/40"
+                    className="px-2.5 py-1 rounded-md bg-[#FCFAF6] hover:bg-[#F3F0E9] text-[#302D2B] text-[11px] font-medium transition-colors border border-botani-border hover:border-[#0053E2]/40"
                   >
                     {prod.name.split(' ')[0]}
                   </button>
@@ -510,7 +510,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
                 <button
                   type="button"
                   onClick={() => setIsScannerOpen(true)}
-                  className="px-2.5 py-1 rounded-lg bg-botani-green hover:bg-forest text-soft-white text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-card"
+                  className="px-2.5 py-1 rounded-md bg-[#0053E2] hover:bg-[#003EB0] text-white text-[11px] font-semibold transition-colors flex items-center gap-1 whitespace-nowrap"
                 >
                   <QrCode className="w-3 h-3" />
                   <span>View All QRs</span>
@@ -583,7 +583,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
           <div className="bg-soft-white p-5 sm:p-8 rounded-3xl border border-parchment shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-botani-green/10 text-forest border border-botani-green/20 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-md bg-botani-green/10 text-forest border border-botani-green/20 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-botani-green" />
                   <span>
                     {publicVerif.qualityStatus === 'APPROVED'
@@ -626,7 +626,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
                     Generating QR...
                   </div>
                 )}
-                <div className="absolute -bottom-2 -right-2 bg-botani-green text-soft-white p-1 rounded-full shadow-md">
+                <div className="absolute -bottom-2 -right-2 bg-botani-green text-soft-white p-1 rounded-md shadow-md">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
               </div>
@@ -634,7 +634,7 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
               {/* QR Info */}
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-sage-subtle text-forest text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 border border-sage/40">
+                  <span className="px-2.5 py-0.5 rounded-md bg-sage-subtle text-forest text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 border border-sage/40">
                     <QrCode className="w-3 h-3 text-botani-green" />
                     <span>Official Packaging QR</span>
                   </span>
@@ -790,21 +790,21 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
           </div>
 
           {/* Cryptographic SHA-256 Audit Bar */}
-          <div className="bg-emerald-950 p-6 md:p-8 rounded-3xl text-white shadow-xl space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-800/80 pb-4">
+          <div className="bg-[#302D2B] p-6 md:p-8 rounded-2xl text-[#FCFAF6] border border-[#302D2B] shadow-elevated space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15 pb-4">
               <div>
-                <div className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
+                <div className="text-[10px] uppercase font-bold text-[#FFC220] tracking-wider">
                   Ethereum Sepolia Decentralized Ledger
                 </div>
                 <h3 className="text-lg md:text-xl font-serif font-bold text-white flex items-center gap-2 mt-0.5">
-                  <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                  <ShieldCheck className="w-5 h-5 text-[#FFC220]" />
                   <span>Tamper-Detection Cryptographic Audit</span>
                 </h3>
               </div>
               <button
                 onClick={handleVerifyHashes}
                 disabled={isVerifyingHashes}
-                className="px-6 py-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all disabled:opacity-50 shadow-md self-start md:self-auto"
+                className="px-5 py-2.5 rounded-xl bg-[#0053E2] hover:bg-[#003EB0] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50 self-start md:self-auto"
               >
                 {isVerifyingHashes ? (
                   <>
@@ -822,14 +822,16 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
 
             {/* Audit Status Display */}
             {verificationResult.overallStatus && (
-              <div className="p-4 rounded-2xl bg-black/30 border border-emerald-700/50 space-y-3">
+              <div className="p-4 rounded-xl bg-white/[0.06] border border-white/15 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-emerald-200">Cryptographic Verification Outcome:</span>
+                  <span className="text-[#FCFAF6]/80">Cryptographic Verification Outcome:</span>
                   <span
-                    className={`font-bold px-3 py-1 rounded-full text-[10px] uppercase tracking-wider ${
+                    className={`font-bold px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider ${
                       verificationResult.overallStatus === 'VERIFIED'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                        ? 'bg-[#0053E2]/30 text-[#93C5FD] border border-[#0053E2]/60'
+                        : verificationResult.overallStatus === 'MISMATCH_DETECTED'
+                        ? 'bg-red-500/20 text-red-200 border border-red-400/50'
+                        : 'bg-[#FFC220]/20 text-[#FFC220] border border-[#FFC220]/50'
                     }`}
                   >
                     {verificationResult.overallStatus.replace('_', ' ')}
@@ -837,26 +839,26 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
-                  <div className="p-2.5 rounded-xl bg-black/20 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-zinc-400 block">Harvest Record Hash</span>
-                    <span className="text-emerald-300 font-bold flex items-center gap-1 text-[11px]">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Deterministic Match
+                  <div className="p-2.5 rounded-lg bg-black/25 border border-white/10 space-y-1">
+                    <span className="text-[10px] text-[#FCFAF6]/60 block">Harvest Record Hash</span>
+                    <span className="text-[#FCFAF6] font-semibold flex items-center gap-1 text-[11px]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FFC220]" /> Deterministic Match
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-black/20 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-zinc-400 block">Lab CoA Hash</span>
-                    <span className="text-emerald-300 font-bold flex items-center gap-1 text-[11px]">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Deterministic Match
+                  <div className="p-2.5 rounded-lg bg-black/25 border border-white/10 space-y-1">
+                    <span className="text-[10px] text-[#FCFAF6]/60 block">Lab CoA Hash</span>
+                    <span className="text-[#FCFAF6] font-semibold flex items-center gap-1 text-[11px]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FFC220]" /> Deterministic Match
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-black/20 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-zinc-400 block">QA Certificate Hash</span>
+                  <div className="p-2.5 rounded-lg bg-black/25 border border-white/10 space-y-1">
+                    <span className="text-[10px] text-[#FCFAF6]/60 block">QA Certificate Hash</span>
                     {verificationResult.fpQaVerified || verificationResult.qaVerified || publicVerif?.qaCertificate ? (
-                      <span className="text-emerald-300 font-bold flex items-center gap-1 text-[11px]">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Deterministic Match
+                      <span className="text-[#FCFAF6] font-semibold flex items-center gap-1 text-[11px]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#FFC220]" /> Deterministic Match
                       </span>
                     ) : (
-                      <span className="text-amber-400 font-medium flex items-center gap-1 text-[11px]">
+                      <span className="text-[#FFC220] font-medium flex items-center gap-1 text-[11px]">
                         <Clock className="w-3.5 h-3.5" /> Pending QA Clearance
                       </span>
                     )}
@@ -866,52 +868,52 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
             )}
 
             {/* Blockchain Details */}
-            <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-emerald-200/80 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#FCFAF6]/75 pt-1">
               <div>
                 Sepolia Smart Contract:{' '}
                 <a
                   href={getExplorerAddressUrl(getContractAddress())}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-emerald-300 hover:underline"
+                  className="font-mono text-[#FFC220] hover:underline"
                 >
                   {getContractAddress().slice(0, 10)}...{getContractAddress().slice(-8)}
                 </a>
               </div>
-              <div className="text-[11px] text-zinc-300">
+              <div className="text-[11px] text-[#FCFAF6]/70">
                 Network: Ethereum Sepolia (Chain ID 11155111)
               </div>
             </div>
           </div>
 
           {/* Full Chronological Traceability Timeline */}
-          <div className="bg-white p-8 rounded-3xl border border-[#EAE4D3] shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-[#F0EBDC] pb-4">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-botani-border shadow-card space-y-6">
+            <div className="flex items-center justify-between border-b border-botani-border pb-4">
               <div>
-                <h3 className="text-xl font-serif font-bold text-[#2C3F2B] flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-[#4A6741]" />
+                <h3 className="text-xl font-serif font-bold text-[#302D2B] flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-[#0053E2]" />
                   <span>Farm-to-Bottle Traceability Timeline</span>
                 </h3>
-                <p className="text-xs text-[#4A5D4E] mt-0.5">
+                <p className="text-xs text-[#66635C] mt-0.5">
                   Complete sequence of verifiable physical custody, lab assays, and processing events.
                 </p>
               </div>
             </div>
 
-            <div className="relative pl-6 space-y-6 pt-2">
-              <div className="absolute left-[11px] top-4 bottom-4 w-0.5 bg-[#EAE4D3]"></div>
+            <div className="relative pl-6 space-y-4 pt-1">
+              <div className="absolute left-[11px] top-4 bottom-4 w-0.5 bg-botani-border"></div>
 
               {publicVerif.timelineEvents?.map((evt, idx) => (
-                <div key={evt.eventId || idx} className="relative z-10 bg-[#F9F7F1] p-5 rounded-2xl border border-[#EAE4D3] space-y-2">
-                  <div className="absolute -left-[30px] top-5 w-5 h-5 rounded-full bg-[#4A6741] border-2 border-white text-white flex items-center justify-center text-[10px] font-bold">
+                <div key={evt.eventId || idx} className="relative z-10 bg-[#FCFAF6] p-4 sm:p-5 rounded-xl border border-botani-border space-y-2">
+                  <div className="absolute -left-[30px] top-5 w-5 h-5 rounded-md bg-[#0053E2] border-2 border-white text-white flex items-center justify-center text-[10px] font-bold">
                     {idx + 1}
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h4 className="font-bold text-sm text-[#2C3F2B]">{evt.title}</h4>
-                      <div className="text-xs text-[#4A5D4E]">
-                        Role: <strong className="text-[#2C3F2B]">{evt.role}</strong>
+                      <h4 className="font-semibold text-sm text-[#302D2B]">{evt.title}</h4>
+                      <div className="text-xs text-[#66635C]">
+                        Role: <strong className="text-[#302D2B]">{evt.role}</strong>
                         {evt.organization && ` • Org: ${evt.organization}`}
                         <span> • Date: {evt.date}</span>
                       </div>
@@ -919,11 +921,11 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
 
                     <div className="flex items-center gap-2 self-start">
                       {evt.isAnchoredOnChain ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 text-[10px] font-bold uppercase border border-emerald-500/20">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#0053E2]/10 text-[#0053E2] text-[10px] font-semibold uppercase border border-[#0053E2]/20">
                           On-Chain Anchored
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-800 text-[10px] font-bold uppercase border border-blue-500/20">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#F3F0E9] text-[#302D2B] text-[10px] font-semibold uppercase border border-botani-border">
                           Database Validated
                         </span>
                       )}
@@ -931,19 +933,19 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
                   </div>
 
                   {evt.description && (
-                    <p className="text-xs text-[#4A5D4E] leading-relaxed pt-1">
+                    <p className="text-xs text-[#66635C] leading-relaxed pt-1">
                       {evt.description}
                     </p>
                   )}
 
                   {evt.txHash && (
-                    <div className="pt-2 border-t border-[#EAE4D3] flex items-center justify-between text-xs">
-                      <span className="text-[11px] text-[#4A5D4E]">Ethereum Sepolia Tx:</span>
+                    <div className="pt-2 border-t border-botani-border flex items-center justify-between text-xs">
+                      <span className="text-[11px] text-[#66635C]">Ethereum Sepolia Tx:</span>
                       <a
                         href={getExplorerTxUrl(evt.txHash)}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-mono text-[11px] text-emerald-700 hover:underline flex items-center gap-1"
+                        className="font-mono text-[11px] text-[#0053E2] hover:underline flex items-center gap-1"
                       >
                         <span>{evt.txHash.slice(0, 14)}...{evt.txHash.slice(-8)}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -956,9 +958,9 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
           </div>
 
           {/* Educational Consumer Disclaimer */}
-          <div className="p-6 rounded-2xl bg-[#F0EBDC]/50 border border-[#EAE4D3] text-xs text-[#4A5D4E] leading-relaxed space-y-2">
-            <div className="font-bold text-[#2C3F2B] flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#4A6741]" />
+          <div className="p-5 rounded-2xl bg-[#F3F0E9] border border-botani-border text-xs text-[#5C5954] leading-relaxed space-y-1.5">
+            <div className="font-semibold text-[#302D2B] flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#0053E2]" />
               <span>Ayurvedic Botanical Traceability Disclosure</span>
             </div>
             <p>
@@ -972,23 +974,23 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
       {/* SECTION 2: RAW BATCH FALLBACK (BACKWARD COMPATIBLE M1-M3)       */}
       {/* ============================================================== */}
       {!publicVerif && batch && (
-        <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
-          <div className="bg-white p-6 rounded-3xl border border-[#EAE4D3] shadow-sm flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+          <div className="bg-white p-6 rounded-2xl border border-botani-border shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-xs uppercase font-bold text-[#4A6741]">Botanical Raw Batch</span>
-              <h2 className="text-2xl font-serif font-bold text-[#2C3F2B]">{batch.herbName}</h2>
-              <div className="text-xs text-[#4A5D4E] italic">{batch.species} • ID: {batch.batchId}</div>
+              <span className="text-[11px] uppercase font-semibold tracking-wider text-[#0053E2]">Botanical Raw Batch</span>
+              <h2 className="text-2xl font-serif font-bold text-[#302D2B]">{batch.herbName}</h2>
+              <div className="text-xs text-[#66635C] italic">{batch.species} • ID: {batch.batchId}</div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-botani-bg border border-botani-border text-xs font-bold text-botani-text">
+            <span className="px-3 py-1 rounded-md bg-[#FCFAF6] border border-botani-border text-xs font-semibold text-[#302D2B] self-start sm:self-auto">
               Status: {batch.status.replace(/_/g, ' ')}
             </span>
           </div>
 
           {/* Legacy Timeline & Details */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-3xl border border-[#EAE4D3] shadow-sm space-y-3">
-              <h3 className="font-bold text-sm text-[#2C3F2B]">Harvest & Collection Intake</h3>
-              <div className="text-xs text-[#4A5D4E] space-y-1">
+          <div className="grid md:grid-cols-2 gap-5">
+            <div className="bg-white p-6 rounded-2xl border border-botani-border shadow-card space-y-3">
+              <h3 className="font-semibold text-sm text-[#302D2B]">Harvest &amp; Collection Intake</h3>
+              <div className="text-xs text-[#66635C] space-y-1.5">
                 <div>Quantity: {batch.collectionRecord?.collectionQuantity || `${batch.quantityKg || 0} kg`}</div>
                 <div>Collector: {batch.collectorName || 'Registered Harvester'}</div>
                 <div>Date: {batch.collectionDate}</div>
@@ -996,18 +998,18 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-3xl border border-[#EAE4D3] shadow-sm space-y-3">
-              <h3 className="font-bold text-sm text-[#2C3F2B]">Laboratory Analysis</h3>
+            <div className="bg-white p-6 rounded-2xl border border-botani-border shadow-card space-y-3">
+              <h3 className="font-semibold text-sm text-[#302D2B]">Laboratory Analysis</h3>
               {batch.labRecord ? (
-                <div className="text-xs text-[#4A5D4E] space-y-1">
+                <div className="text-xs text-[#66635C] space-y-1.5">
                   <div>Certificate #: {batch.labRecord.certNumber}</div>
                   <div>Purity: {batch.labRecord.purityPercent}%</div>
                   <div>Active Compound: {batch.labRecord.activeCompoundPercent}% {batch.labRecord.activeCompoundName}</div>
                   <div>Heavy Metals: {batch.labRecord.heavyMetalsStatus}</div>
-                  <div>Result: <strong className="text-emerald-700">{batch.labRecord.testResult}</strong></div>
+                  <div>Result: <strong className="text-[#0053E2]">{batch.labRecord.testResult}</strong></div>
                 </div>
               ) : (
-                <div className="text-xs text-amber-700">Lab testing pending.</div>
+                <div className="text-xs text-[#B45309]">Lab testing pending.</div>
               )}
             </div>
           </div>
@@ -1018,43 +1020,43 @@ export const BlockchainVerificationScreen: React.FC<BlockchainVerificationScreen
       {/* SECTION 3: HOW IT WORKS EDUCATION IF NO QUERY YET               */}
       {/* ============================================================== */}
       {!publicVerif && !batch && !loading && !error && (
-        <div className="max-w-5xl mx-auto px-6 py-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-[#2C3F2B] mb-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#302D2B] mb-2">
               Cryptographic Botanical Traceability
             </h2>
-            <p className="text-[#4A5D4E] max-w-2xl mx-auto text-sm leading-relaxed">
+            <p className="text-[#66635C] max-w-2xl mx-auto text-sm leading-relaxed">
               FarmsGo provides mathematical assurance for Ayurvedic herbs. By anchoring laboratory test certificates and stage events on the blockchain, tampering is rendered impossible.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#EAE4D3] text-center space-y-3">
-              <div className="w-12 h-12 bg-[#F4F1E1] rounded-2xl flex items-center justify-center mx-auto text-[#4A6741]">
-                <Tag className="w-6 h-6" />
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="bg-white p-6 rounded-2xl shadow-card border border-botani-border text-center space-y-3">
+              <div className="w-11 h-11 bg-[#0053E2]/10 rounded-xl flex items-center justify-center mx-auto text-[#0053E2]">
+                <Tag className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-[#2C3F2B]">1. Botanical Source Tagging</h3>
-              <p className="text-xs text-[#4A5D4E] leading-relaxed">
+              <h3 className="font-semibold text-sm text-[#302D2B]">1. Botanical Source Tagging</h3>
+              <p className="text-xs text-[#66635C] leading-relaxed">
                 When wild herbs are collected under Good Agricultural Practices (GAP), harvest coordinates, botanical species, and weights are cryptographically stamped.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#EAE4D3] text-center space-y-3">
-              <div className="w-12 h-12 bg-[#F4F1E1] rounded-2xl flex items-center justify-center mx-auto text-[#4A6741]">
-                <ShieldCheck className="w-6 h-6" />
+            <div className="bg-white p-6 rounded-2xl shadow-card border border-botani-border text-center space-y-3">
+              <div className="w-11 h-11 bg-[#0053E2]/10 rounded-xl flex items-center justify-center mx-auto text-[#0053E2]">
+                <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-[#2C3F2B]">2. Pharmacopoeial Assays</h3>
-              <p className="text-xs text-[#4A5D4E] leading-relaxed">
+              <h3 className="font-semibold text-sm text-[#302D2B]">2. Pharmacopoeial Assays</h3>
+              <p className="text-xs text-[#66635C] leading-relaxed">
                 Independent laboratories test active withanolides, heavy metals, and moisture. The certificates are SHA-256 hashed and anchored on Ethereum Sepolia.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#EAE4D3] text-center space-y-3">
-              <div className="w-12 h-12 bg-[#F4F1E1] rounded-2xl flex items-center justify-center mx-auto text-[#4A6741]">
-                <FileText className="w-6 h-6" />
+            <div className="bg-white p-6 rounded-2xl shadow-card border border-botani-border text-center space-y-3">
+              <div className="w-11 h-11 bg-[#0053E2]/10 rounded-xl flex items-center justify-center mx-auto text-[#0053E2]">
+                <FileText className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-[#2C3F2B]">3. Consumer Verification</h3>
-              <p className="text-xs text-[#4A5D4E] leading-relaxed">
+              <h3 className="font-semibold text-sm text-[#302D2B]">3. Consumer Verification</h3>
+              <p className="text-xs text-[#66635C] leading-relaxed">
                 Consumers scan the QR code to verify the origin farm, laboratory certificates, and production stages without requiring Web3 wallets or technical knowledge.
               </p>
             </div>

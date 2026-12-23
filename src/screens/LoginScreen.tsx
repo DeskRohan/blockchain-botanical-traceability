@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext.js';
-import { ArrowRight, AlertCircle, Lock, Leaf } from 'lucide-react';
+import { ArrowRight, AlertCircle, Lock, Leaf, ShieldCheck } from 'lucide-react';
 
 interface LoginScreenProps {
   onNavigate: (screen: string) => void;
@@ -29,85 +29,104 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onNavigate }) => {
       await login({ email, password });
       onNavigate('dashboard');
     } catch (err: any) {
-      setError(err?.message || 'Authentication failed. Please check credentials or register a new account.');
+      setError(
+        err?.message ||
+          'Authentication failed. Please check credentials or register a new account.'
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-[calc(100dvh-5rem)] flex items-center justify-center px-3.5 sm:px-6 lg:px-8 py-6 sm:py-10">
-      <div className="w-full max-w-md bg-botani-surface p-6 sm:p-10 rounded-2xl sm:rounded-3xl border border-botani-border shadow-elevated">
-        <div className="text-center mb-6 sm:mb-8">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-botani-green/10 text-botani-green flex items-center justify-center mx-auto mb-3 border border-botani-green/30">
-            <Leaf className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-botani-text">
-            Welcome Back
-          </h2>
-          <p className="text-sm text-botani-muted mt-1">
-            Sign in to access your FarmsGo botanical traceability portal.
-          </p>
-        </div>
-
-        {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-            <span className="leading-relaxed">{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-2">
-              Official Email (@farmsgo.in) or Phone
-            </label>
-            <input
-              type="text"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. stakeholder@farmsgo.in or phone number"
-              className="w-full px-4 py-3.5 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
-            />
+    <div className="min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 sm:px-6 py-10">
+      <div className="w-full max-w-md space-y-6">
+        <div className="bg-white p-7 sm:p-9 rounded-2xl border border-botani-border shadow-card">
+          <div className="mb-7 space-y-3">
+            <div className="inline-flex items-center gap-2">
+              <div className="relative w-10 h-10 rounded-xl bg-[#0053E2] text-white flex items-center justify-center shadow-sm">
+                <Leaf className="w-5 h-5" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FFC220] border-2 border-white" />
+              </div>
+              <div>
+                <div className="font-brand text-xl font-bold leading-none">
+                  FarmsGo
+                </div>
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#66635C] mt-0.5">
+                  Stakeholder Portal
+                </div>
+              </div>
+            </div>
+            <div>
+              <h1 className="text-2xl font-serif font-bold text-[#302D2B]">Sign in</h1>
+              <p className="text-sm text-[#66635C] mt-1">
+                Access your botanical supply-chain and verification workspace.
+              </p>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-botani-muted mb-2">
-              Password
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="w-full px-4 py-3.5 rounded-xl bg-botani-bg border border-botani-border focus:border-botani-green focus:ring-1 focus:ring-botani-green text-botani-text text-sm transition-all outline-none"
-            />
-          </div>
+          {error && (
+            <div
+              role="alert"
+              className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span className="leading-relaxed">{error}</span>
+            </div>
+          )}
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-4 px-6 rounded-xl bg-botani-green hover:bg-botani-green-dark text-white font-medium text-sm shadow-card flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-4 cursor-pointer"
-          >
-            <Lock className="w-4 h-4" />
-            <span>{isSubmitting ? 'Authenticating...' : 'Sign In to Portal'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="fg-label">Official Email (@farmsgo.in) or Phone</label>
+              <input
+                type="text"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="stakeholder@farmsgo.in or phone number"
+                className="fg-input px-3.5 py-2.5"
+              />
+            </div>
 
-        <div className="mt-8 pt-6 border-t border-botani-border text-center">
-          <p className="text-sm text-botani-muted">
+            <div>
+              <label className="fg-label">Password</label>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="fg-input px-3.5 py-2.5"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full py-3 px-4 rounded-xl bg-[#0053E2] hover:bg-[#003EB0] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 mt-2 touch-target"
+            >
+              <Lock className="w-4 h-4" />
+              <span>{isSubmitting ? 'Authenticating...' : 'Sign In to Portal'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+
+          <div className="mt-6 pt-5 border-t border-botani-border text-center text-xs text-[#66635C]">
             Need to onboard a new entity?{' '}
             <button
+              type="button"
               onClick={() => onNavigate('register')}
-              className="font-semibold text-botani-green hover:underline inline-flex items-center gap-1 mt-1 cursor-pointer"
+              className="font-semibold text-[#0053E2] hover:underline inline-flex items-center gap-1"
             >
               <span>Register Stakeholder Account</span>
               <ArrowRight className="w-3 h-3" />
             </button>
-          </p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-center gap-2 text-[11px] text-[#66635C]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#0053E2]" />
+          <span>Secured by Firebase Authentication &amp; Ethereum Sepolia</span>
         </div>
       </div>
     </div>

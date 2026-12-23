@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0053E2" />
+    <title>Offline — FarmsGo</title>
+    <style>
+      @font-face {
+        font-family: 'Waltograph';
+        src: url('/fonts/waltograph42.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --fg-blue: #0053E2;
+        --fg-blue-dark: #003EB0;
+        --fg-yellow: #FFC220;
+        --fg-ivory: #FCFAF6;
+        --fg-sage: #A3AA98;
+        --fg-charcoal: #302D2B;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        background-color: var(--fg-ivory);
+        color: var(--fg-charcoal);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: #FFFFFF;
+        border: 1px solid rgba(163, 170, 152, 0.45);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 12px 32px -8px rgba(48, 45, 43, 0.10);
+        text-align: center;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--fg-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .logo-dot {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--fg-yellow);
+      }
+
+      .brand-name {
+        font-family: 'Waltograph', Georgia, 'Lora', serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--fg-yellow);
+        letter-spacing: 0.06em;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(255, 194, 32, 0.18);
+        color: var(--fg-charcoal);
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #D97706;
+      }
+
+      h1 {
+        font-family: Georgia, 'Lora', serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--fg-charcoal);
+        margin-bottom: 0.75rem;
+      }
+
+      p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #5C5954;
+        margin-bottom: 1.25rem;
+      }
+
+      .notice-box {
+        background: var(--fg-ivory);
+        border: 1px solid rgba(163, 170, 152, 0.45);
+        border-radius: 1rem;
+        padding: 1rem 1.15rem;
+        text-align: left;
+        margin-bottom: 1.5rem;
+      }
+
+      .notice-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--fg-charcoal);
+        margin-bottom: 0.5rem;
+      }
+
+      .notice-list {
+        list-style: none;
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        color: #5C5954;
+      }
+
+      .notice-list li {
+        padding-left: 1rem;
+        position: relative;
+      }
+
+      .notice-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.48rem;
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--fg-blue);
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      button {
+        appearance: none;
+        border: none;
+        border-radius: 999px;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.1s ease;
+        min-height: 44px;
+      }
+
+      .btn-primary {
+        background: var(--fg-blue);
+        color: #FFFFFF;
+      }
+
+      .btn-primary:hover {
+        background: var(--fg-blue-dark);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.99);
+      }
+
+      .status-note {
+        font-size: 0.78rem;
+        color: #77786E;
+        min-height: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FCFAF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="#FCFAF6" fill-opacity="0.16" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+          <span class="logo-dot"></span>
+        </div>
+        <span class="brand-name">FarmsGo</span>
+      </div>
+
+      <div>
+        <span class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>Offline Mode</span>
+        </span>
+      </div>
+
+      <h1>You are currently offline</h1>
+      <p>
+        FarmsGo could not reach the network. Reconnect to the internet to continue using live botanical traceability and Ethereum Sepolia verification.
+      </p>
+
+      <div class="notice-box">
+        <div class="notice-title">Requires an active internet connection</div>
+        <ul class="notice-list">
+          <li>Firebase authentication, registration, and KYC submissions</li>
+          <li>Custody ownership transfers and QA inspection approvals</li>
+          <li>Laboratory report uploads and CoA PDF generation</li>
+          <li>MetaMask transactions and Sepolia blockchain anchoring</li>
+          <li>Anchor Verify, tamper detection, and live QR verification</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button id="retry-btn" class="btn-primary" type="button">Retry Connection</button>
+        <div id="status-note" class="status-note" aria-live="polite">
+          No offline transactions are queued or replayed automatically.
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var retryBtn = document.getElementById('retry-btn');
+        var statusNote = document.getElementById('status-note');
+
+        function attemptReconnect() {
+          statusNote.textContent = 'Checking connection...';
+          retryBtn.disabled = true;
+          fetch('/manifest.webmanifest', { cache: 'no-store' })
+            .then(function (res) {
+              if (res && res.ok) {
+                statusNote.textContent = 'Connection restored. Loading FarmsGo...';
+                window.location.href = '/';
+              } else {
+                throw new Error('Offline');
+              }
+            })
+            .catch(function () {
+              statusNote.textContent = 'Still offline. Please check Wi-Fi or mobile data and try again.';
+              retryBtn.disabled = false;
+            });
+        }
+
+        retryBtn.addEventListener('click', attemptReconnect);
+        window.addEventListener('online', function () {
+          statusNote.textContent = 'Back online. Reloading FarmsGo...';
+          window.location.href = '/';
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -2,40 +2,57 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { NotificationCenter } from './NotificationCenter.js';
 import { WalletConnectButton } from './WalletConnectButton.js';
+import { PwaInstallButton } from './PwaInstallButton.js';
 import {
   Leaf,
   LogOut,
   User as UserIcon,
-  MapPin,
+  LayoutDashboard,
   PlusCircle,
   ShieldCheck,
   Clock,
-  ShieldAlert,
   CheckCircle2,
   Lock,
   QrCode,
   Menu,
   X,
-  Building2,
-  FlaskConical,
-  Factory,
-  Boxes,
   Home,
   ChevronRight,
-  ExternalLink,
 } from 'lucide-react';
 
 interface HeaderProps {
   currentScreen: string;
   onNavigate: (screen: string) => void;
+  hasSidebar?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => {
+const SCREEN_TITLES: Record<string, { title: string; subtitle: string }> = {
+  dashboard: { title: 'Dashboard', subtitle: 'Supply-chain overview & active batches' },
+  'new-batch': { title: 'Register Batch', subtitle: 'Issue geo-tagged harvest origin record' },
+  'batch-details': { title: 'Batch Provenance', subtitle: 'Custody timeline & blockchain proofs' },
+  profile: { title: 'Profile & KYC', subtitle: 'Account identity, wallet & verification' },
+  'kyc-admin': { title: 'KYC Review Portal', subtitle: 'Stakeholder identity audit & approvals' },
+  verify: { title: 'Public QR Verifier', subtitle: 'Independent Sepolia integrity verification' },
+  landing: { title: 'FarmsGo', subtitle: 'Botanical Traceability & Verification' },
+};
+
+export const Header: React.FC<HeaderProps> = ({
+  currentScreen,
+  onNavigate,
+  hasSidebar = false,
+}) => {
   const { user, isAuthenticated, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isKycAdmin = isAuthenticated && user && (user.role === 'KYC Admin' || user.email === 'kyc@farmsgo.in' || user.isAdmin);
-  
+  const isKycAdmin =
+    isAuthenticated &&
+    user &&
+    (user.role === 'KYC Admin' || user.email === 'kyc@farmsgo.in' || user.isAdmin);
+  const isSystemAdmin =
+    isAuthenticated &&
+    user &&
+    (user.role === 'System Admin' || user.email === 'admin@farmsgo.in');
+
   let effectiveStatus = user?.verificationStatus || 'NOT_SUBMITTED';
   try {
     const kycMapRaw = localStorage.getItem('farmsgo_kyc_statuses') || '{}';
@@ -46,11 +63,16 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
     if (override?.verificationStatus) {
       effectiveStatus = override.verificationStatus;
     }
-  } catch (e) {}
+  } catch {
+    // Ignore storage errors
+  }
 
   const status = effectiveStatus;
+  const pageMeta = SCREEN_TITLES[currentScreen] || {
+    title: 'FarmsGo',
+    subtitle: 'Botanical Traceability',
+  };
 
-  // Close mobile drawer when pressing Escape or when route changes
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
@@ -59,13 +81,8 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Prevent body scrolling when mobile drawer is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -83,419 +100,422 @@ export const Header: React.FC<HeaderProps> = ({ currentScreen, onNavigate }) => 
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-16 sm:h-20 bg-botani-surface/95 backdrop-blur-md border-b border-botani-border transition-all">
-        <div className="max-w-7xl mx-auto h-full px-3.5 sm:px-6 md:px-12 flex items-center justify-between gap-2">
-          
-          {/* Brand Logo */}
-          <div 
-            onClick={() => handleNav('landing')}
-            className="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0"
-          >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-botani-green/10 border border-botani-green/30 flex items-center justify-center text-botani-green group-hover:bg-botani-green group-hover:text-white transition-all shrink-0">
-              <Leaf className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-            <div>
-              <div className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-botani-text group-hover:text-botani-green transition-colors flex items-center gap-1.5 sm:gap-2">
-                <span>FarmsGo</span>
-                {isKycAdmin && (
-                  <span className="hidden xs:inline px-2 py-0.5 rounded-full bg-botani-green text-white text-[9px] sm:text-[10px] font-sans font-bold uppercase tracking-wider">
-                    KYC Portal
-                  </span>
-                )}
+      <header className="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-botani-border transition-colors">
+        <div
+          className={`${
+            hasSidebar ? 'px-4 sm:px-6 lg:px-8' : 'max-w-7xl mx-auto px-4 sm:px-6 md:px-10'
+          } h-full flex items-center justify-between gap-3`}
+        >
+          {/* Left: Brand Logo (public / mobile) OR Page Title (desktop with sidebar) */}
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => handleNav('landing')}
+              className={`flex items-center gap-2.5 group shrink-0 text-left ${
+                hasSidebar ? 'lg:hidden' : ''
+              }`}
+            >
+              <div className="relative w-9 h-9 rounded-xl bg-[#0053E2] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <Leaf className="w-[18px] h-[18px]" />
+                <span
+                  className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FFC220] border-2 border-white"
+                  aria-hidden="true"
+                />
               </div>
-              <div className="hidden sm:block text-[10px] sm:text-[11px] uppercase tracking-widest text-botani-muted font-medium truncate max-w-[140px] md:max-w-none">
-                {isKycAdmin ? 'Government & Audit Unit' : 'Ayurvedic Traceability'}
+              <div>
+                <div className="font-brand text-xl sm:text-2xl font-bold tracking-wide flex items-center gap-2 leading-none">
+                  <span>FarmsGo</span>
+                  {isKycAdmin && (
+                    <span className="hidden xs:inline px-2 py-0.5 rounded-md bg-[#0053E2]/10 text-[#0053E2] text-[10px] font-sans font-semibold uppercase tracking-wider">
+                      KYC
+                    </span>
+                  )}
+                </div>
+                <div className="hidden sm:block text-[10px] uppercase tracking-wider text-[#66635C] font-medium mt-0.5">
+                  {isKycAdmin ? 'Verification Unit' : 'Herbal Traceability'}
+                </div>
               </div>
-            </div>
+            </button>
+
+            {hasSidebar && (
+              <div className="hidden lg:block min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <h1 className="font-serif text-lg font-bold text-[#302D2B] leading-tight truncate">
+                    {isSystemAdmin && currentScreen === 'dashboard'
+                      ? 'System Administration'
+                      : pageMeta.title}
+                  </h1>
+                  {user?.role && (
+                    <span className="px-2 py-0.5 rounded-md bg-[#F3F0E9] border border-botani-border text-[10px] font-semibold uppercase tracking-wider text-[#66635C] shrink-0">
+                      {user.role}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-[#66635C] truncate leading-tight">
+                  {pageMeta.subtitle}
+                </p>
+              </div>
+            )}
           </div>
 
-          {/* Action Controls & Navigation */}
-          <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
-            {/* Ethereum Sepolia / MetaMask Wallet Button */}
-            <WalletConnectButton />
-
-            {/* Notification Center (for authenticated users) */}
-            {isAuthenticated && user && (
-              <NotificationCenter userId={user.userId} onNavigate={onNavigate} />
-            )}
-
-            {/* Desktop Navigation Links */}
-            {isAuthenticated && user ? (
-              isKycAdmin ? (
-                /* KYC Officer Desktop Header */
-                <div className="hidden md:flex items-center gap-3">
-                  <div className="flex items-center gap-2.5 pr-2 border-r border-botani-border">
-                    <div className="w-8 h-8 rounded-xl bg-botani-green/15 border border-botani-green/30 text-botani-green flex items-center justify-center font-bold">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <div className="text-right">
-                      <div className="text-xs font-bold text-botani-text">KYC Officer</div>
-                      <div className="text-[10px] text-botani-muted font-mono">kyc@farmsgo.in</div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={handleLogout}
-                    className="px-3.5 py-1.5 rounded-full border border-botani-border text-botani-muted hover:text-red-600 hover:border-red-300 text-xs font-semibold flex items-center gap-1.5 transition-all touch-target"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Exit</span>
-                  </button>
-                </div>
-              ) : (
-                /* Standard Authenticated Desktop Header */
-                <div className="hidden md:flex items-center gap-2">
-                  <button
-                    onClick={() => handleNav('dashboard')}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
-                      currentScreen === 'dashboard'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
-                    }`}
-                  >
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Dashboard</span>
-                  </button>
-
-                  {(!user.role || user.role === 'Farmer' || user.role === 'Wild Collector') && (
-                    <button
-                      onClick={() => handleNav('new-batch')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
-                        currentScreen === 'new-batch'
-                          ? 'bg-botani-green text-white shadow-sm'
-                          : 'bg-botani-text text-white hover:bg-botani-green-dark shadow-card'
-                      }`}
-                    >
-                      <PlusCircle className="w-3.5 h-3.5" />
-                      <span>Register Batch</span>
-                    </button>
-                  )}
-
-                  <button
-                    onClick={() => handleNav('profile')}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
-                      currentScreen === 'profile'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg border border-botani-border'
-                    }`}
-                  >
-                    <UserIcon className="w-3.5 h-3.5" />
-                    <span>Profile & KYC</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleNav('verify')}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
-                      currentScreen === 'verify'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg border border-botani-border'
-                    }`}
-                    title="Open Public QR Code Verifier"
-                  >
-                    <QrCode className="w-3.5 h-3.5 text-botani-green" />
-                    <span>QR Verifier</span>
-                  </button>
-
-                  {/* User Profile Pill */}
-                  <div className="flex items-center gap-2 pl-2 border-l border-botani-border">
-                    <div className="text-right">
-                      <div className="text-xs font-semibold text-botani-text flex items-center gap-1 justify-end">
-                        <span className="truncate max-w-[100px]">{user.name}</span>
-                        {status === 'APPROVED' ? (
-                          <span title="Verified"><CheckCircle2 className="w-3.5 h-3.5 text-botani-green" /></span>
-                        ) : status === 'UNDER_REVIEW' ? (
-                          <span title="KYC Under Review"><Clock className="w-3.5 h-3.5 text-amber-600" /></span>
-                        ) : (
-                          <span title="Unverified"><ShieldAlert className="w-3.5 h-3.5 text-botani-muted" /></span>
-                        )}
-                      </div>
-                      <div className="text-[10px] text-botani-muted flex items-center justify-end gap-1">
-                        <span className={`inline-block w-1.5 h-1.5 rounded-full ${
-                          status === 'APPROVED' ? 'bg-botani-green' : status === 'UNDER_REVIEW' ? 'bg-amber-500' : 'bg-botani-muted'
-                        }`}></span>
-                        <span className="truncate max-w-[100px]">{user.role}</span>
-                      </div>
-                    </div>
-                    
-                    <button
-                      onClick={handleLogout}
-                      title="Logout"
-                      className="p-1.5 rounded-full text-botani-muted hover:text-red-600 hover:bg-botani-bg transition-colors"
-                      aria-label="Log out"
-                    >
-                      <LogOut className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )
-            ) : (
-              /* Unauthenticated Desktop Links */
-              <div className="hidden md:flex items-center gap-2">
+          {/* Right: Actions Toolbar */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* Public / unauthenticated desktop navigation */}
+            {!hasSidebar && !isAuthenticated && (
+              <nav className="hidden md:flex items-center gap-1 mr-1">
                 <button
+                  type="button"
                   onClick={() => handleNav('verify')}
-                  className="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-botani-forest bg-parchment/60 border border-botani-border hover:bg-parchment rounded-full transition-colors flex items-center gap-1.5"
-                  title="Public QR Code Verification"
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                    currentScreen === 'verify'
+                      ? 'bg-[#0053E2]/10 text-[#0053E2]'
+                      : 'text-[#4A4742] hover:bg-[#F3F0E9] hover:text-[#302D2B]'
+                  }`}
                 >
-                  <QrCode className="w-3.5 h-3.5 text-botani-green" />
-                  <span>Public QR</span>
+                  <QrCode className="w-3.5 h-3.5 text-[#0053E2]" />
+                  <span>Verify Product</span>
                 </button>
-                <div className="w-px h-5 bg-botani-border"></div>
+                <div className="w-px h-4 bg-botani-border mx-1.5" />
                 <button
+                  type="button"
                   onClick={() => handleNav('login')}
-                  className="px-4 py-1.5 text-xs font-semibold text-botani-forest hover:text-botani-green transition-colors"
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    currentScreen === 'login'
+                      ? 'text-[#0053E2] bg-[#0053E2]/10'
+                      : 'text-[#302D2B] hover:bg-[#F3F0E9]'
+                  }`}
                 >
                   Sign In
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleNav('register')}
-                  className="px-4 py-1.5 text-xs font-medium text-white bg-botani-forest hover:bg-botani-green rounded-full shadow-sm transition-all flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#0053E2] hover:bg-[#003EB0] transition-colors flex items-center gap-1.5"
                 >
                   <span>Register</span>
-                  <Leaf className="w-3 h-3 text-sage" />
                 </button>
-              </div>
+              </nav>
             )}
 
-            {/* Mobile Navigation Drawer Toggle Button (Always visible on mobile / tablet < md) */}
+            {/* Authenticated non-sidebar view (e.g., landing / verify while logged in) */}
+            {!hasSidebar && isAuthenticated && user && (
+              <nav className="hidden md:flex items-center gap-1.5 mr-1">
+                <button
+                  type="button"
+                  onClick={() => handleNav(isKycAdmin ? 'kyc-admin' : 'dashboard')}
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0053E2] hover:bg-[#003EB0] text-white transition-colors flex items-center gap-1.5"
+                >
+                  <LayoutDashboard className="w-3.5 h-3.5" />
+                  <span>Dashboard</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('verify')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
+                    currentScreen === 'verify'
+                      ? 'bg-[#0053E2]/10 border-[#0053E2]/30 text-[#0053E2]'
+                      : 'border-botani-border text-[#302D2B] hover:bg-[#F3F0E9]'
+                  }`}
+                >
+                  <QrCode className="w-3.5 h-3.5 text-[#0053E2]" />
+                  <span>QR Verifier</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  title="Sign out"
+                  aria-label="Sign out"
+                  className="p-2 rounded-lg text-[#66635C] hover:text-red-600 hover:bg-red-50 transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </nav>
+            )}
+
+            {/* Install App button (auto-hidden if installed or unsupported) */}
+            <PwaInstallButton variant="desktop" />
+
+            {/* MetaMask / Sepolia Wallet Control */}
+            <WalletConnectButton />
+
+            {/* Notification Center (authenticated users) */}
+            {isAuthenticated && user && (
+              <NotificationCenter userId={user.userId} onNavigate={onNavigate} />
+            )}
+
+            {/* Mobile Drawer Toggle */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl bg-botani-surface border border-botani-border hover:bg-botani-bg text-botani-text transition-colors flex items-center justify-center touch-target"
+              className={`${
+                hasSidebar ? 'lg:hidden' : 'md:hidden'
+              } p-2 rounded-lg bg-white border border-botani-border hover:bg-[#F3F0E9] text-[#302D2B] transition-colors flex items-center justify-center touch-target`}
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-botani-text" /> : <Menu className="w-5 h-5 text-botani-text" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
       </header>
 
-      {/* ============================================================== */}
-      {/* MOBILE NAVIGATION DRAWER (Slide-out with backdrop blur)        */}
-      {/* ============================================================== */}
+      {/* Responsive Slide-out Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex justify-end">
-          {/* Backdrop */}
+        <div
+          className={`fixed inset-0 z-50 flex justify-end ${
+            hasSidebar ? 'lg:hidden' : 'md:hidden'
+          }`}
+        >
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#302D2B]/40 backdrop-blur-[2px]"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
-          {/* Drawer Body */}
-          <div className="relative w-full max-w-sm bg-botani-surface border-l border-botani-border h-full flex flex-col shadow-2xl z-10 overflow-y-auto safe-top safe-bottom">
-            
-            {/* Drawer Header */}
-            <div className="p-5 border-b border-botani-border flex items-center justify-between">
+          <div className="relative w-full max-w-xs sm:max-w-sm bg-white border-l border-botani-border h-full flex flex-col shadow-2xl z-10 overflow-y-auto safe-top safe-bottom">
+            <div className="px-5 h-16 border-b border-botani-border flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-botani-green/10 border border-botani-green/20 text-botani-green flex items-center justify-center">
+                <div className="relative w-8 h-8 rounded-lg bg-[#0053E2] text-white flex items-center justify-center">
                   <Leaf className="w-4 h-4" />
+                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FFC220] border border-white" />
                 </div>
                 <div>
-                  <div className="font-serif font-bold text-lg text-botani-text">FarmsGo Menu</div>
-                  <div className="text-[10px] uppercase tracking-wider text-botani-muted">Traceability Ecosystem</div>
+                  <div className="font-brand text-lg font-bold leading-tight">
+                    FarmsGo
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#66635C]">
+                    Menu
+                  </div>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-full hover:bg-botani-bg text-botani-muted hover:text-botani-text transition-colors touch-target"
+                className="p-2 rounded-lg hover:bg-[#F3F0E9] text-[#66635C] hover:text-[#302D2B] transition-colors touch-target"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* User Profile Card (if authenticated) */}
             {isAuthenticated && user && (
-              <div className="p-4 mx-4 mt-4 rounded-2xl bg-botani-bg border border-botani-border space-y-2">
+              <div className="p-4 mx-4 mt-4 rounded-xl bg-[#FCFAF6] border border-botani-border space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-botani-muted">
-                    Logged in as
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#66635C]">
+                    Signed in as
                   </span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${
-                    status === 'APPROVED'
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : status === 'UNDER_REVIEW'
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-zinc-200 text-zinc-700'
-                  }`}>
-                    {status === 'APPROVED' ? <CheckCircle2 className="w-3 h-3 text-emerald-600" /> : <Clock className="w-3 h-3" />}
+                  <span
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-semibold flex items-center gap-1 ${
+                      status === 'APPROVED'
+                        ? 'bg-[#0053E2]/10 text-[#0053E2]'
+                        : status === 'UNDER_REVIEW'
+                        ? 'bg-[#FFC220]/25 text-[#302D2B]'
+                        : 'bg-[#F3F0E9] text-[#66635C]'
+                    }`}
+                  >
+                    {status === 'APPROVED' ? (
+                      <CheckCircle2 className="w-3 h-3" />
+                    ) : (
+                      <Clock className="w-3 h-3" />
+                    )}
                     <span>{status === 'APPROVED' ? 'Verified' : status}</span>
                   </span>
                 </div>
-
-                <div className="font-serif text-base font-bold text-botani-text truncate">
+                <div className="font-serif text-base font-bold text-[#302D2B] truncate">
                   {user.name}
                 </div>
-                <div className="text-xs text-botani-muted font-medium flex items-center justify-between">
-                  <span>{user.role}</span>
-                  <span className="font-mono text-[11px] truncate max-w-[150px]">{user.email}</span>
+                <div className="text-xs text-[#66635C] flex items-center justify-between gap-2">
+                  <span className="truncate">{user.role}</span>
+                  <span className="font-mono text-[10px] truncate">{user.email}</span>
                 </div>
               </div>
             )}
 
-            {/* Navigation Options List */}
-            <div className="p-4 flex-1 space-y-1.5">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-botani-muted px-3 py-1">
+            <div className="p-4 flex-1 space-y-1">
+              <div className="text-[10px] font-semibold uppercase tracking-widest text-[#827F77] px-3 py-1.5">
                 Navigation
               </div>
 
-              {/* Unauthenticated Links */}
-              {!isAuthenticated && (
+              {!isAuthenticated || !user ? (
                 <>
                   <button
+                    type="button"
                     onClick={() => handleNav('landing')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
                       currentScreen === 'landing'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
+                        ? 'bg-[#0053E2] text-white'
+                        : 'text-[#302D2B] hover:bg-[#F3F0E9]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <Home className="w-4 h-4" />
-                      <span>Home & Ecosystem</span>
+                      <span>Home &amp; Ecosystem</span>
                     </span>
                     <ChevronRight className="w-4 h-4 opacity-50" />
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleNav('verify')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
                       currentScreen === 'verify'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
+                        ? 'bg-[#0053E2] text-white'
+                        : 'text-[#302D2B] hover:bg-[#F3F0E9]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <QrCode className="w-4 h-4 text-botani-green" />
+                      <QrCode className="w-4 h-4" />
                       <span>Public QR Verifier</span>
                     </span>
                     <ChevronRight className="w-4 h-4 opacity-50" />
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleNav('login')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
                       currentScreen === 'login'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
+                        ? 'bg-[#0053E2] text-white'
+                        : 'text-[#302D2B] hover:bg-[#F3F0E9]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <Lock className="w-4 h-4" />
-                      <span>Sign In to Portal</span>
+                      <span>Sign In</span>
                     </span>
                     <ChevronRight className="w-4 h-4 opacity-50" />
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleNav('register')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
-                      currentScreen === 'register'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'bg-botani-text text-white hover:bg-botani-green-dark'
-                    }`}
+                    className="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold bg-[#0053E2] hover:bg-[#003EB0] text-white transition-colors flex items-center justify-between touch-target mt-2"
                   >
                     <span className="flex items-center gap-3">
                       <Leaf className="w-4 h-4" />
                       <span>Register Stakeholder</span>
                     </span>
-                    <ChevronRight className="w-4 h-4 opacity-50" />
+                    <ChevronRight className="w-4 h-4 opacity-70" />
                   </button>
                 </>
-              )}
-
-              {/* Authenticated Links */}
-              {isAuthenticated && user && (
+              ) : (
                 <>
                   <button
-                    onClick={() => handleNav('dashboard')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
-                      currentScreen === 'dashboard'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
+                    type="button"
+                    onClick={() => handleNav(isKycAdmin ? 'kyc-admin' : 'dashboard')}
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
+                      currentScreen === 'dashboard' || currentScreen === 'kyc-admin'
+                        ? 'bg-[#0053E2] text-white'
+                        : 'text-[#302D2B] hover:bg-[#F3F0E9]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <MapPin className="w-4 h-4" />
-                      <span>{user.role} Dashboard</span>
+                      {isKycAdmin ? (
+                        <ShieldCheck className="w-4 h-4" />
+                      ) : (
+                        <LayoutDashboard className="w-4 h-4" />
+                      )}
+                      <span>{isKycAdmin ? 'KYC Review Portal' : `${user.role} Dashboard`}</span>
                     </span>
                     <ChevronRight className="w-4 h-4 opacity-50" />
                   </button>
 
-                  {(!user.role || user.role === 'Farmer' || user.role === 'Wild Collector') && (
+                  {!isKycAdmin &&
+                    (!user.role || user.role === 'Farmer' || user.role === 'Wild Collector') && (
+                      <button
+                        type="button"
+                        onClick={() => handleNav('new-batch')}
+                        className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
+                          currentScreen === 'new-batch'
+                            ? 'bg-[#0053E2] text-white'
+                            : 'text-[#302D2B] hover:bg-[#F3F0E9]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <PlusCircle className="w-4 h-4" />
+                          <span>Register New Batch</span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 opacity-50" />
+                      </button>
+                    )}
+
+                  {!isKycAdmin && (
                     <button
-                      onClick={() => handleNav('new-batch')}
-                      className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
-                        currentScreen === 'new-batch'
-                          ? 'bg-botani-green text-white shadow-sm'
-                          : 'text-botani-text hover:bg-botani-bg'
+                      type="button"
+                      onClick={() => handleNav('profile')}
+                      className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
+                        currentScreen === 'profile'
+                          ? 'bg-[#0053E2] text-white'
+                          : 'text-[#302D2B] hover:bg-[#F3F0E9]'
                       }`}
                     >
                       <span className="flex items-center gap-3">
-                        <PlusCircle className="w-4 h-4 text-botani-green" />
-                        <span>Register New Batch</span>
+                        <UserIcon className="w-4 h-4" />
+                        <span>Profile &amp; KYC Status</span>
                       </span>
                       <ChevronRight className="w-4 h-4 opacity-50" />
                     </button>
                   )}
 
                   <button
-                    onClick={() => handleNav('profile')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
-                      currentScreen === 'profile'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <UserIcon className="w-4 h-4" />
-                      <span>Profile & KYC Status</span>
-                    </span>
-                    <ChevronRight className="w-4 h-4 opacity-50" />
-                  </button>
-
-                  <button
+                    type="button"
                     onClick={() => handleNav('verify')}
-                    className={`w-full px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between touch-target ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
                       currentScreen === 'verify'
-                        ? 'bg-botani-green text-white shadow-sm'
-                        : 'text-botani-text hover:bg-botani-bg'
+                        ? 'bg-[#0053E2] text-white'
+                        : 'text-[#302D2B] hover:bg-[#F3F0E9]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <QrCode className="w-4 h-4 text-botani-green" />
+                      <QrCode className="w-4 h-4" />
                       <span>Public QR Verifier</span>
                     </span>
                     <ChevronRight className="w-4 h-4 opacity-50" />
                   </button>
+
+                  {!isKycAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => handleNav('landing')}
+                      className={`w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors flex items-center justify-between touch-target ${
+                        currentScreen === 'landing'
+                          ? 'bg-[#0053E2] text-white'
+                          : 'text-[#302D2B] hover:bg-[#F3F0E9]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Home className="w-4 h-4" />
+                        <span>Overview</span>
+                      </span>
+                      <ChevronRight className="w-4 h-4 opacity-50" />
+                    </button>
+                  )}
                 </>
               )}
             </div>
 
-            {/* Drawer Footer with Logout button */}
-            <div className="p-4 border-t border-botani-border space-y-3 bg-botani-surface">
+            <div className="p-4 border-t border-botani-border space-y-2.5 bg-[#FCFAF6]">
+              <PwaInstallButton variant="mobile" onAction={() => setMobileMenuOpen(false)} />
+
               {isAuthenticated && (
                 <button
+                  type="button"
                   onClick={handleLogout}
-                  className="w-full py-3 px-4 rounded-xl border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 font-semibold text-sm flex items-center justify-center gap-2 transition-all touch-target"
+                  className="w-full py-2.5 px-4 rounded-xl border border-red-200 text-red-700 bg-white hover:bg-red-50 font-semibold text-sm flex items-center justify-center gap-2 transition-colors touch-target"
                 >
-                  <LogOut className="w-4 h-4 text-red-600" />
-                  <span>Sign Out of FarmsGo</span>
+                  <LogOut className="w-4 h-4" />
+                  <span>{isKycAdmin ? 'Exit KYC Portal' : 'Sign Out'}</span>
                 </button>
               )}
 
-              <div className="text-center text-[10px] text-botani-muted">
-                <span>FarmsGo Botanical Traceability</span> • <span>Ethereum Sepolia Anchored</span>
+              <div className="text-center text-[10px] text-[#66635C]">
+                FarmsGo • Ethereum Sepolia Traceability
               </div>
             </div>
-
           </div>
         </div>
       )}
     </>
   );
 };
-
-
