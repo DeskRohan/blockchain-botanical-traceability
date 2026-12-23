@@ -69,6 +69,7 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
   const [userSearch, setUserSearch] = useState('');
   const [userRoleFilter, setUserRoleFilter] = useState<string>('ALL');
   const [batchSearch, setBatchSearch] = useState('');
+  const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
   const [auditActionFilter, setAuditActionFilter] = useState<string>('ALL');
 
   // User Management Modal
@@ -716,9 +717,59 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                 </div>
 
                 <div className="overflow-x-auto">
+                  {selectedBatchIds.length > 0 && (
+                    <div className="px-6 py-3 bg-red-50 border-y border-red-200 flex items-center justify-between">
+                      <span className="text-xs font-semibold text-red-800">
+                        {selectedBatchIds.length} batch(es) selected
+                      </span>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (
+                            !window.confirm(
+                              `Delete ${selectedBatchIds.length} selected batch(es) and their full traceability trails?`
+                            )
+                          ) {
+                            return;
+                          }
+                          try {
+                            await Promise.all(
+                              selectedBatchIds.map((id) =>
+                                firebaseService.deleteBatchFullTrail(id)
+                              )
+                            );
+                            setBatches((prev) =>
+                              prev.filter((x) => !selectedBatchIds.includes(x.batchId))
+                            );
+                            setSelectedBatchIds([]);
+                          } catch (err: any) {
+                            setError(err?.message || 'Failed to delete selected batches');
+                          }
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Delete Selected ({selectedBatchIds.length})</span>
+                      </button>
+                    </div>
+                  )}
                   <table className="w-full text-left text-xs whitespace-nowrap">
                     <thead className="bg-botani-bg/60 border-y border-botani-border uppercase text-[10px] tracking-wider text-botani-muted font-bold">
                       <tr>
+                        <th className="px-4 py-3.5 w-10">
+                          <input
+                            type="checkbox"
+                            checked={
+                              batches.length > 0 && selectedBatchIds.length === batches.length
+                            }
+                            onChange={(e) =>
+                              setSelectedBatchIds(
+                                e.target.checked ? batches.map((b) => b.batchId) : []
+                              )
+                            }
+                            className="rounded border-botani-border"
+                          />
+                        </th>
                         <th className="px-6 py-3.5">Raw Batch ID</th>
                         <th className="px-6 py-3.5">Herb / Species</th>
                         <th className="px-6 py-3.5">Quantity (kg)</th>
@@ -729,6 +780,20 @@ export const SystemAdminDashboard: React.FC<SystemAdminDashboardProps> = ({ onNa
                     <tbody className="divide-y divide-botani-border">
                       {batches.map((b) => (
                         <tr key={b.batchId} className="hover:bg-botani-bg/40 transition-colors">
+                          <td className="px-4 py-4">
+                            <input
+                              type="checkbox"
+                              checked={selectedBatchIds.includes(b.batchId)}
+                              onChange={(e) =>
+                                setSelectedBatchIds((prev) =>
+                                  e.target.checked
+                                    ? [...prev, b.batchId]
+                                    : prev.filter((id) => id !== b.batchId)
+                                )
+                              }
+                              className="rounded border-botani-border"
+                            />
+                          </td>
                           <td className="px-6 py-4 font-mono font-semibold text-botani-green">
                             {b.batchId}
                           </td>

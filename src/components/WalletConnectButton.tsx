@@ -33,7 +33,7 @@ export const WalletConnectButton: React.FC = () => {
   };
 
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FCFAF6] border border-botani-border text-xs">
+    <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FCFAF6] border border-botani-border text-xs">
       <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Backend Relayer Active" />
       <Wallet className="w-3.5 h-3.5 text-[#2E6B4E] shrink-0" />
       <span className="font-mono font-medium text-[#302D2B]">
